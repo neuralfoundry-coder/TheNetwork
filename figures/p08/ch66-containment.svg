@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker>
+  <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker></defs>
+  <g fill="#1f5fa8"><rect x="20" y="10" width="110" height="32" rx="5"/><rect x="155" y="10" width="110" height="32" rx="5"/><rect x="290" y="10" width="110" height="32" rx="5"/><rect x="425" y="10" width="100" height="32" rx="5"/><rect x="545" y="10" width="100" height="32" rx="5"/></g>
+  <g fill="#fff" text-anchor="middle" font-weight="700"><text x="75" y="31">NDR 센서</text><text x="210" y="31">대응 에이전트</text><text x="345" y="31">정책 게이트</text><text x="475" y="31">NAC(RADIUS)</text><text x="595" y="31">액세스 스위치</text></g>
+  <g stroke="#888" stroke-dasharray="4 4"><line x1="75" y1="42" x2="75" y2="390"/><line x1="210" y1="42" x2="210" y2="390"/><line x1="345" y1="42" x2="345" y2="390"/><line x1="475" y1="42" x2="475" y2="390"/><line x1="595" y1="42" x2="595" y2="390"/></g>
+  <g stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#a)">
+    <line x1="75" y1="70" x2="208" y2="70"/><line x1="210" y1="120" x2="343" y2="120"/>
+    <line x1="345" y1="170" x2="212" y2="170"/><line x1="210" y1="210" x2="473" y2="210"/>
+    <line x1="475" y1="250" x2="593" y2="250"/><line x1="595" y1="290" x2="477" y2="290"/>
+  </g>
+  <g fill="#333" font-size="11">
+    <text x="85" y="64">비콘 의심 알림(호스트 X)</text>
+    <text x="220" y="100">조치 제안: 격리 VLAN 이동</text><text x="220" y="114">근거·신뢰도·영향 자산 첨부</text>
+    <text x="220" y="164">허용(L3 범위, 단말 1대)</text>
+    <text x="220" y="204">CoA 요청(RFC 5176)</text>
+    <text x="485" y="244">재인증 → 격리 VLAN</text>
+    <text x="485" y="284">CoA-ACK</text>
+  </g>
+  <rect x="215" y="310" width="250" height="40" rx="5" fill="#eef4fb" stroke="#2a7d4f"/>
+  <text x="340" y="327" text-anchor="middle" fill="#2a7d4f" font-weight="700">TTL 30분 · 분석가 통지 · 자동 해제</text>
+  <text x="340" y="343" text-anchor="middle" fill="#2a7d4f" font-size="11">승인 없으면 원복, 승인 시 연장</text>
+  <line x1="345" y1="370" x2="212" y2="370" stroke="#b3261e" stroke-width="1.6" marker-end="url(#r)"/>
+  <text x="220" y="388" fill="#b3261e" font-size="11">거부 예: 대상이 의료기기·PLC 태그 → 사람에게 이관</text>
+</svg>

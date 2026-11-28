@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" font-family="Pretendard, sans-serif" font-size="12">
+  <text x="20" y="28" font-weight="700" fill="#1f5fa8">사람 운영자 세션</text>
+  <line x1="20" y1="70" x2="660" y2="70" stroke="#888"/>
+  <g fill="#1f5fa8"><rect x="40" y="52" width="4" height="18"/><rect x="95" y="52" width="4" height="18"/><rect x="110" y="52" width="4" height="18"/><rect x="230" y="52" width="4" height="18"/><rect x="380" y="52" width="4" height="18"/><rect x="392" y="52" width="4" height="18"/><rect x="520" y="52" width="4" height="18"/><rect x="610" y="52" width="4" height="18"/></g>
+  <text x="20" y="92" font-size="11" fill="#555">불규칙 간격(읽고 생각하고 입력) · 소수 대상 반복 · 긴 휴지</text>
+  <text x="20" y="138" font-weight="700" fill="#b3261e">에이전트 주도 세션</text>
+  <line x1="20" y1="180" x2="660" y2="180" stroke="#888"/>
+  <g fill="#b3261e">
+  <rect x="40" y="162" width="3" height="18"/><rect x="52" y="162" width="3" height="18"/><rect x="64" y="162" width="3" height="18"/><rect x="76" y="162" width="3" height="18"/><rect x="88" y="162" width="3" height="18"/><rect x="100" y="162" width="3" height="18"/><rect x="112" y="162" width="3" height="18"/><rect x="124" y="162" width="3" height="18"/>
+  <rect x="190" y="162" width="3" height="18"/><rect x="202" y="162" width="3" height="18"/><rect x="214" y="162" width="3" height="18"/><rect x="226" y="162" width="3" height="18"/><rect x="238" y="162" width="3" height="18"/><rect x="250" y="162" width="3" height="18"/><rect x="262" y="162" width="3" height="18"/><rect x="274" y="162" width="3" height="18"/><rect x="286" y="162" width="3" height="18"/>
+  <rect x="350" y="162" width="3" height="18"/><rect x="362" y="162" width="3" height="18"/><rect x="374" y="162" width="3" height="18"/><rect x="386" y="162" width="3" height="18"/><rect x="398" y="162" width="3" height="18"/><rect x="410" y="162" width="3" height="18"/><rect x="422" y="162" width="3" height="18"/><rect x="434" y="162" width="3" height="18"/><rect x="446" y="162" width="3" height="18"/><rect x="458" y="162" width="3" height="18"/>
+  <rect x="520" y="162" width="3" height="18"/><rect x="532" y="162" width="3" height="18"/><rect x="544" y="162" width="3" height="18"/><rect x="556" y="162" width="3" height="18"/><rect x="568" y="162" width="3" height="18"/><rect x="580" y="162" width="3" height="18"/><rect x="592" y="162" width="3" height="18"/></g>
+  <g font-size="11" fill="#b3261e"><text x="60" y="155">LLM 응답 대기</text><text x="150" y="200">↔ 추론 지연</text></g>
+  <text x="20" y="225" font-size="11" fill="#555">짧고 균일한 버스트(도구 호출) + 일정한 추론 휴지 · 넓은 팬아웃 · 시간대 무관 지속</text>
+  <rect x="20" y="236" width="640" height="20" rx="4" fill="#eef4fb"/><text x="340" y="250" text-anchor="middle" font-size="11" fill="#2a7d4f">탐지 특징: 중앙값 간격 · 변동계수(CV) · 고유 대상 수 · 버스트 주기</text>
+</svg>

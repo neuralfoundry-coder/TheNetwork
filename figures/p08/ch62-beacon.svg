@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" font-family="Pretendard, sans-serif" font-size="12">
+  <rect x="0" y="0" width="640" height="230" fill="#fff"/>
+  <text x="20" y="40" font-weight="700" fill="#b3261e">비콘</text>
+  <line x1="80" y1="45" x2="620" y2="45" stroke="#888"/>
+  <g fill="#b3261e"><rect x="90" y="28" width="4" height="17"/><rect x="150" y="28" width="4" height="17"/><rect x="212" y="28" width="4" height="17"/><rect x="271" y="28" width="4" height="17"/><rect x="392" y="28" width="4" height="17"/><rect x="451" y="28" width="4" height="17"/><rect x="513" y="28" width="4" height="17"/><rect x="572" y="28" width="4" height="17"/></g>
+  <text x="330" y="70" text-anchor="middle" font-size="11" fill="#555">간격 ≈ 60초 ± 지터, 한 번 누락(120초) — 중앙값 60, MAD 작음</text>
+  <text x="20" y="120" font-weight="700" fill="#1f5fa8">사람</text>
+  <line x1="80" y1="125" x2="620" y2="125" stroke="#888"/>
+  <g fill="#1f5fa8"><rect x="95" y="108" width="4" height="17"/><rect x="105" y="108" width="4" height="17"/><rect x="118" y="108" width="4" height="17"/><rect x="240" y="108" width="4" height="17"/><rect x="250" y="108" width="4" height="17"/><rect x="330" y="108" width="4" height="17"/><rect x="500" y="108" width="4" height="17"/><rect x="507" y="108" width="4" height="17"/><rect x="520" y="108" width="4" height="17"/><rect x="590" y="108" width="4" height="17"/></g>
+  <text x="330" y="150" text-anchor="middle" font-size="11" fill="#555">버스트와 긴 휴지 — 변동계수(CV) 1 안팎</text>
+  <rect x="80" y="175" width="540" height="40" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="350" y="200" text-anchor="middle">점수 = ½·(1 − CV) + ½·(1 − 5·MAD/중앙값), 0~1로 자름</text>
+</svg>

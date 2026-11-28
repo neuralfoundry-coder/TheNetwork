@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker>
+  <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker></defs>
+  <text x="340" y="22" text-anchor="middle" font-size="13" font-weight="700">에이전틱 SOC 참조 아키텍처</text>
+  <g fill="#eef4fb" stroke="#1f5fa8">
+    <rect x="20" y="45" width="130" height="300" rx="6"/>
+    <rect x="180" y="45" width="140" height="300" rx="6"/>
+    <rect x="350" y="45" width="170" height="300" rx="6"/>
+    <rect x="550" y="45" width="115" height="300" rx="6"/>
+  </g>
+  <g font-weight="700" fill="#1f5fa8" text-anchor="middle">
+    <text x="85" y="65">① 텔레메트리</text><text x="250" y="65">② 데이터 파이프라인</text>
+    <text x="435" y="65">③ 에이전트 계층</text><text x="607" y="65">④ 대응 실행</text>
+  </g>
+  <g fill="#333" text-anchor="middle">
+    <text x="85" y="100">EDR·XDR</text><text x="85" y="130">NetFlow/IPFIX</text><text x="85" y="160">Zeek·NDR</text>
+    <text x="85" y="190">방화벽·프록시</text><text x="85" y="220">IdP·SaaS 감사</text><text x="85" y="250">클라우드 로그</text>
+    <text x="85" y="280">메일 게이트웨이</text>
+    <text x="250" y="100">수집·버퍼(Kafka)</text><text x="250" y="135">OCSF 정규화</text><text x="250" y="170">자산·ID 보강</text>
+    <text x="250" y="205">위협 인텔 결합</text><text x="250" y="240">핫/콜드 저장소</text><text x="250" y="275">탐지 규칙(Sigma)</text>
+  </g>
+  <g fill="#fff" stroke="#1f5fa8"><rect x="365" y="85" width="140" height="34" rx="4"/><rect x="365" y="135" width="140" height="34" rx="4"/><rect x="365" y="185" width="140" height="34" rx="4"/><rect x="365" y="235" width="140" height="34" rx="4"/></g>
+  <g text-anchor="middle" fill="#333"><text x="435" y="107">분류(Triage) 에이전트</text><text x="435" y="157">조사 에이전트</text><text x="435" y="207">헌팅 에이전트</text><text x="435" y="257">대응 계획 에이전트</text></g>
+  <rect x="365" y="285" width="140" height="44" rx="4" fill="#fbeaea" stroke="#b3261e"/>
+  <text x="435" y="303" text-anchor="middle" fill="#b3261e" font-weight="700">정책 게이트</text>
+  <text x="435" y="320" text-anchor="middle" fill="#b3261e" font-size="11">권한·폭발반경·승인</text>
+  <g fill="#333" text-anchor="middle"><text x="607" y="100">NAC 격리(CoA)</text><text x="607" y="135">SDN/ACL 차단</text><text x="607" y="170">EDR 호스트 격리</text><text x="607" y="205">IdP 세션 폐기</text><text x="607" y="240">DNS 싱크홀</text><text x="607" y="275">티켓·통지</text></g>
+  <g stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#a)"><line x1="150" y1="195" x2="178" y2="195"/><line x1="320" y1="195" x2="348" y2="195"/></g>
+  <line x1="505" y1="307" x2="548" y2="200" stroke="#b3261e" stroke-width="1.8" marker-end="url(#r)"/>
+  <rect x="200" y="370" width="300" height="50" rx="6" fill="#2a7d4f"/>
+  <text x="350" y="390" text-anchor="middle" fill="#fff" font-weight="700">인간 분석가 (승인·검토·피드백)</text>
+  <text x="350" y="408" text-anchor="middle" fill="#fff" font-size="11">감사 로그 · 판정 근거 · 되돌리기</text>
+  <g stroke="#2a7d4f" stroke-width="1.6" fill="none" marker-end="url(#a)"><path d="M435,345 L435,368"/><path d="M500,395 L607,395 L607,347"/></g>
+</svg>

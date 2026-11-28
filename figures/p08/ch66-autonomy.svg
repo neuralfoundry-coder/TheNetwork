@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 360" font-family="Pretendard, sans-serif" font-size="12">
+  <text x="330" y="22" text-anchor="middle" font-size="13" font-weight="700">자율성 수준과 조치의 폭발 반경</text>
+  <line x1="70" y1="310" x2="630" y2="310" stroke="#333"/><line x1="70" y1="310" x2="70" y2="40" stroke="#333"/>
+  <text x="350" y="345" text-anchor="middle">자율성 수준 (L0 → L4)</text>
+  <text x="25" y="175" text-anchor="middle" transform="rotate(-90 25 175)">조치의 폭발 반경·비가역성</text>
+  <g text-anchor="middle" fill="#333"><text x="130" y="327">L0 수동</text><text x="240" y="327">L1 제안</text><text x="350" y="327">L2 승인 후 실행</text><text x="460" y="327">L3 제한적 자율</text><text x="570" y="327">L4 완전 자율</text></g>
+  <rect x="70" y="40" width="560" height="270" fill="#eef4fb"/>
+  <path d="M190,40 L190,60 L300,60 L300,150 L410,150 L410,230 L520,230 L520,270 L630,270 L630,40 Z" fill="#fbeaea"/>
+  <polyline points="190,40 190,60 300,60 300,150 410,150 410,230 520,230 520,270 630,270" fill="none" stroke="#b3261e" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="480" y="80" fill="#b3261e" font-weight="700">자율 실행 금지 영역</text>
+  <text x="480" y="98" fill="#b3261e" font-size="11">(사람 승인 필수)</text>
+  <g fill="#2a7d4f"><circle cx="130" cy="80" r="5"/><circle cx="240" cy="140" r="5"/><circle cx="350" cy="200" r="5"/><circle cx="460" cy="260" r="5"/><circle cx="570" cy="290" r="5"/></g>
+  <g fill="#333" font-size="11"><text x="140" y="84">핵심 라우터 ACL·BGP 변경</text><text x="250" y="144">VLAN 전체 격리</text><text x="360" y="204">서버 호스트 격리</text><text x="470" y="264">단말 NAC 격리</text><text x="500" y="305">IOC 차단·티켓</text></g>
+  <text x="90" y="300" fill="#1f5fa8" font-weight="700">허용 영역</text>
+</svg>

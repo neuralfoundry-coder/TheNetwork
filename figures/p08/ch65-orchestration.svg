@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker>
+  <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker></defs>
+  <rect x="20" y="20" width="150" height="56" rx="6" fill="#b3261e"/><text x="95" y="44" fill="#fff" text-anchor="middle" font-weight="700">인간 운영자</text><text x="95" y="62" fill="#fff" text-anchor="middle" font-size="11">결정점 승인(소수)</text>
+  <rect x="230" y="20" width="220" height="56" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="340" y="44" text-anchor="middle" font-weight="700">오케스트레이터(에이전트 루프)</text><text x="340" y="62" text-anchor="middle" font-size="11">작업 분해 · 상태 유지 · 재시도</text>
+  <rect x="510" y="20" width="150" height="56" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="585" y="44" text-anchor="middle" font-weight="700">LLM API</text><text x="585" y="62" text-anchor="middle" font-size="11">추론 · 코드 생성</text>
+  <line x1="170" y1="48" x2="228" y2="48" stroke="#b3261e" stroke-width="1.6" marker-end="url(#r)"/>
+  <line x1="450" y1="42" x2="508" y2="42" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#a)"/><line x1="508" y1="56" x2="452" y2="56" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#a)"/>
+  <g font-size="11">
+  <rect x="60" y="140" width="130" height="44" rx="5" fill="#fff" stroke="#1f5fa8"/><text x="125" y="160" text-anchor="middle" font-weight="700">정찰 도구</text><text x="125" y="176" text-anchor="middle">스캐너 · 검색</text>
+  <rect x="210" y="140" width="130" height="44" rx="5" fill="#fff" stroke="#1f5fa8"/><text x="275" y="160" text-anchor="middle" font-weight="700">취약점 검증</text><text x="275" y="176" text-anchor="middle">테스트 · 확인</text>
+  <rect x="360" y="140" width="130" height="44" rx="5" fill="#fff" stroke="#1f5fa8"/><text x="425" y="160" text-anchor="middle" font-weight="700">자격증명 수집</text><text x="425" y="176" text-anchor="middle">수평 이동</text>
+  <rect x="510" y="140" width="130" height="44" rx="5" fill="#fff" stroke="#1f5fa8"/><text x="575" y="160" text-anchor="middle" font-weight="700">데이터 분류</text><text x="575" y="176" text-anchor="middle">반출 · 보고서</text>
+  </g>
+  <text x="340" y="118" text-anchor="middle" font-size="11" fill="#555">도구 호출 계층 (예: MCP 서버로 감싼 일반 도구)</text>
+  <g stroke="#1f5fa8" stroke-width="1.3" marker-end="url(#a)"><line x1="300" y1="76" x2="125" y2="138"/><line x1="320" y1="76" x2="275" y2="138"/><line x1="360" y1="76" x2="425" y2="138"/><line x1="380" y1="76" x2="575" y2="138"/></g>
+  <rect x="40" y="250" width="600" height="60" rx="6" fill="#fff" stroke="#b3261e" stroke-dasharray="5 4"/>
+  <text x="340" y="274" text-anchor="middle" font-weight="700" fill="#b3261e">피해 조직 네트워크</text><text x="340" y="294" text-anchor="middle" font-size="11">외부 노출 서비스 · 내부 서비스 · DB · 클라우드 콘솔</text>
+  <g stroke="#b3261e" stroke-width="1.3" marker-end="url(#r)"><line x1="125" y1="184" x2="125" y2="248"/><line x1="275" y1="184" x2="275" y2="248"/><line x1="425" y1="184" x2="425" y2="248"/><line x1="575" y1="184" x2="575" y2="248"/></g>
+  <rect x="40" y="335" width="600" height="46" rx="6" fill="#2a7d4f"/><text x="340" y="355" fill="#fff" text-anchor="middle" font-weight="700">방어자 관측점</text><text x="340" y="372" fill="#fff" text-anchor="middle" font-size="11">요청 속도·병렬성 · 비인간적 타이밍 · 탐색 폭 · 반출 볼륨 · LLM API로의 egress</text>
+</svg>

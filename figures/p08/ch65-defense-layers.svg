@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" font-family="Pretendard, sans-serif" font-size="12">
+  <rect x="20" y="20" width="640" height="320" rx="10" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="40" y="44" font-weight="700" fill="#1f5fa8">1. 노출면 축소 — 자산 인벤토리 · 패치 속도 · 외부 공격 표면 관리</text>
+  <rect x="45" y="60" width="590" height="265" rx="9" fill="#fff" stroke="#1f5fa8"/>
+  <text x="65" y="84" font-weight="700" fill="#1f5fa8">2. 신원 — 피싱 저항 MFA(FIDO2) · 세션 바인딩 · 조건부 접근</text>
+  <rect x="70" y="100" width="540" height="210" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="90" y="124" font-weight="700" fill="#1f5fa8">3. 네트워크 — 세분화 · 동서 트래픽 통제 · egress 허용 목록</text>
+  <rect x="95" y="140" width="490" height="155" rx="7" fill="#fff" stroke="#2a7d4f"/>
+  <text x="115" y="164" font-weight="700" fill="#2a7d4f">4. 탐지 — 속도·병렬성·타이밍 이상, 기만 자산(허니토큰)</text>
+  <rect x="120" y="180" width="440" height="100" rx="6" fill="#2a7d4f"/>
+  <text x="340" y="210" fill="#fff" text-anchor="middle" font-weight="700">5. 대응 자동화 — 기계 속도에는 기계 속도로</text>
+  <text x="340" y="232" fill="#fff" text-anchor="middle" font-size="11">자동 격리 · 자격증명 회수 · 인간 승인 지점</text>
+  <text x="340" y="254" fill="#fff" text-anchor="middle" font-size="11">AI 제공자 · ISAC 와 지표 공유</text>
+  <text x="590" y="350" text-anchor="end" font-size="11" fill="#b3261e">AI는 각 층을 "더 빨리, 더 넓게" 두드린다</text>
+</svg>

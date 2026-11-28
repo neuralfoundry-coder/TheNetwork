@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Pretendard, sans-serif" font-size="12">
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker>
+  </defs>
+  <rect width="640" height="300" fill="#fff"/>
+  <rect x="20" y="110" width="130" height="50" rx="6" fill="#1f5fa8"/><text x="85" y="132" fill="#fff" text-anchor="middle" font-weight="700">송신 NIC</text><text x="85" y="150" fill="#fff" text-anchor="middle" font-size="11">반응점(RP)</text>
+  <rect x="255" y="100" width="130" height="70" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="320" y="122" text-anchor="middle" font-weight="700">스위치</text><text x="320" y="140" text-anchor="middle" font-size="11">혼잡점(CP)</text><text x="320" y="157" text-anchor="middle" font-size="11">큐 &gt; Kmin → ECN 표시</text>
+  <rect x="490" y="110" width="130" height="50" rx="6" fill="#1f5fa8"/><text x="555" y="132" fill="#fff" text-anchor="middle" font-weight="700">수신 NIC</text><text x="555" y="150" fill="#fff" text-anchor="middle" font-size="11">통지점(NP)</text>
+  <line x1="150" y1="125" x2="253" y2="125" stroke="#1f5fa8" stroke-width="2" marker-end="url(#b)"/>
+  <line x1="385" y1="125" x2="488" y2="125" stroke="#1f5fa8" stroke-width="2" marker-end="url(#b)"/>
+  <text x="200" y="117" text-anchor="middle" font-size="11">RoCEv2 데이터</text><text x="437" y="117" text-anchor="middle" font-size="11">CE 표시 패킷</text>
+  <path d="M555,160 C555,240 85,240 85,162" fill="none" stroke="#2a7d4f" stroke-width="2" marker-end="url(#g)"/>
+  <text x="320" y="232" text-anchor="middle" fill="#2a7d4f">② CNP(혼잡 통지 패킷) → ③ 송신률 감소 후 점진 회복</text>
+  <path d="M255,150 C200,190 170,175 152,152" fill="none" stroke="#b3261e" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#r)"/>
+  <text x="190" y="200" text-anchor="middle" fill="#b3261e" font-size="11">PFC PAUSE (최후 수단, 홉 단위)</text>
+  <text x="320" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">DCQCN: ECN이 먼저, PFC는 버퍼 넘침 직전의 안전망</text>
+  <text x="320" y="62" text-anchor="middle" font-size="11" fill="#333">① 스위치가 큐 길이에 비례한 확률로 ECN CE 비트를 표시</text>
+  <text x="320" y="280" text-anchor="middle" font-size="11" fill="#333">ECN 임계값(Kmin/Kmax)은 PFC Xoff 임계값보다 충분히 낮아야 PAUSE 폭풍을 피한다</text>
+</svg>

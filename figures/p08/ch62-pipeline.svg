@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker>
+  <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker></defs>
+  <rect x="0" y="0" width="680" height="300" fill="#fff"/>
+  <g font-weight="700" text-anchor="middle">
+    <rect x="10" y="40" width="110" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="65" y="66">라우터·스위치</text><text x="65" y="84" font-weight="400" font-size="11">IPFIX / sFlow</text>
+    <rect x="10" y="130" width="110" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="65" y="156">TAP·미러</text><text x="65" y="174" font-weight="400" font-size="11">Zeek·Suricata</text>
+    <rect x="160" y="85" width="110" height="60" rx="6" fill="#1f5fa8"/><text x="215" y="111" fill="#fff">수집·정규화</text><text x="215" y="129" fill="#fff" font-weight="400" font-size="11">플로 레코드</text>
+    <rect x="300" y="85" width="110" height="60" rx="6" fill="#1f5fa8"/><text x="355" y="111" fill="#fff">특징 추출</text><text x="355" y="129" fill="#fff" font-weight="400" font-size="11">윈도·집계·JA4</text>
+    <rect x="440" y="30" width="110" height="50" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="495" y="52">지도 학습</text><text x="495" y="68" font-weight="400" font-size="11">알려진 패턴</text>
+    <rect x="440" y="90" width="110" height="50" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="495" y="112">비지도·이상</text><text x="495" y="128" font-weight="400" font-size="11">IF·오토인코더</text>
+    <rect x="440" y="150" width="110" height="50" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="495" y="172">규칙·통계</text><text x="495" y="188" font-weight="400" font-size="11">비콘·임계</text>
+    <rect x="575" y="85" width="95" height="60" rx="6" fill="#b3261e"/><text x="622" y="111" fill="#fff">경보 융합</text><text x="622" y="129" fill="#fff" font-weight="400" font-size="11">SOC 큐</text>
+    <rect x="300" y="230" width="250" height="50" rx="6" fill="#fff" stroke="#2a7d4f" stroke-width="1.5"/><text x="425" y="252" fill="#2a7d4f">분석가 판정 → 라벨 저장소</text><text x="425" y="268" fill="#2a7d4f" font-weight="400" font-size="11">드리프트 감시·재학습</text>
+  </g>
+  <g stroke="#1f5fa8" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M120,70 L158,105"/><path d="M120,160 L158,125"/><path d="M270,115 L298,115"/>
+    <path d="M410,108 L438,55"/><path d="M410,115 L438,115"/><path d="M410,122 L438,175"/>
+    <path d="M550,55 L573,105"/><path d="M550,115 L573,115"/><path d="M550,175 L573,125"/>
+  </g>
+  <g stroke="#2a7d4f" stroke-width="1.6" fill="none" marker-end="url(#g)" stroke-dasharray="5 3">
+    <path d="M622,145 L622,255 L552,255"/><path d="M300,255 L355,255 L355,147"/>
+  </g>
+</svg>
