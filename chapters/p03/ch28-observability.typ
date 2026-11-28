@@ -468,7 +468,7 @@ exporters:
     endpoint: https://otel-gw.noc.example:4318
   kafka:
     brokers: [ kafka1:9092 ]
-    topic: otel-network
+    topic: otel-network   # 최근 버전은 logs: { topic: ... } 신호별 블록 권장
 
 service:
   pipelines:
@@ -722,7 +722,7 @@ service:
       exporters: [ prometheusremotewrite, otlphttp/longterm ]
 ```
 
-`transform` 프로세서는 OTTL(OpenTelemetry Transformation Language)로 속성을 바꾸며, 장비 이름 규칙에서 역할 라벨을 뽑아내는 것처럼 인벤토리 조인이 어려운 경우에 유용하다. 정확한 키 이름과 기본값은 Collector 버전에 따라 바뀌므로(예: Kafka 수신기의 토픽 지정 방식은 2025년 이후 신호별 설정으로 재편 중), 배포하는 contrib 버전의 README를 기준으로 검증하고 `otelcol validate --config` 로 문법을 먼저 확인한다.
+`transform` 프로세서는 OTTL(OpenTelemetry Transformation Language)로 속성을 바꾸며, 장비 이름 규칙에서 역할 라벨을 뽑아내는 것처럼 인벤토리 조인이 어려운 경우에 유용하다. 정확한 키 이름과 기본값은 Collector 버전에 따라 바뀌므로(예: Kafka 수출기·수신기의 최상위 `topic` 키는 최근 버전에서 폐지 예정(deprecated)으로 바뀌고 `logs`·`metrics`·`traces` 신호별 블록 안의 `topic` 으로 옮겨졌다), 배포하는 contrib 버전의 README를 기준으로 검증하고 `otelcol validate --config` 로 문법을 먼저 확인한다.
 
 === 4단계: 파이프라인 자체를 관측하기
 
