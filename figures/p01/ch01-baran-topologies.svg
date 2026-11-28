@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Pretendard" font-size="12">
+<rect width="760" height="300" fill="#fff"/>
+<text x="130" y="26" text-anchor="middle" font-weight="700" font-size="13" fill="#1f5fa8">(가) 중앙 집중형</text>
+<text x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" fill="#1f5fa8">(나) 분산(계층)형</text>
+<text x="630" y="26" text-anchor="middle" font-weight="700" font-size="13" fill="#1f5fa8">(다) 분산 메시형</text>
+<rect x="20" y="40" width="720" height="200" fill="#eef4fb" opacity="0.5"/>
+<line x1="130" y1="140" x2="210" y2="140" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="210" cy="140" r="5" fill="#1f5fa8"/>
+<line x1="130" y1="140" x2="199" y2="180" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="199" cy="180" r="5" fill="#1f5fa8"/>
+<line x1="130" y1="140" x2="170" y2="209" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="170" cy="209" r="5" fill="#1f5fa8"/>
+<line x1="130" y1="140" x2="130" y2="220" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="130" cy="220" r="5" fill="#1f5fa8"/>
+<line x1="130" y1="140" x2="90" y2="209" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="90" cy="209" r="5" fill="#1f5fa8"/>
+<line x1="130" y1="140" x2="61" y2="180" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="61" cy="180" r="5" fill="#1f5fa8"/>
+<line x1="130" y1="140" x2="50" y2="140" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="50" cy="140" r="5" fill="#1f5fa8"/>
+<line x1="130" y1="140" x2="61" y2="100" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="61" cy="100" r="5" fill="#1f5fa8"/>
+<line x1="130" y1="140" x2="90" y2="71" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="90" cy="71" r="5" fill="#1f5fa8"/>
+<line x1="130" y1="140" x2="130" y2="60" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="130" cy="60" r="5" fill="#1f5fa8"/>
+<line x1="130" y1="140" x2="170" y2="71" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="170" cy="71" r="5" fill="#1f5fa8"/>
+<line x1="130" y1="140" x2="199" y2="100" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="199" cy="100" r="5" fill="#1f5fa8"/>
+<circle cx="130" cy="140" r="9" fill="#b3261e"/>
+<line x1="330" y1="110" x2="430" y2="110" stroke="#2a7d4f" stroke-width="1.4"/>
+<line x1="430" y1="110" x2="380" y2="185" stroke="#2a7d4f" stroke-width="1.4"/>
+<line x1="380" y1="185" x2="330" y2="110" stroke="#2a7d4f" stroke-width="1.4"/>
+<line x1="330" y1="110" x2="365" y2="134" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="365" cy="134" r="5" fill="#1f5fa8"/>
+<line x1="330" y1="110" x2="306" y2="145" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="306" cy="145" r="5" fill="#1f5fa8"/>
+<line x1="330" y1="110" x2="295" y2="86" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="295" cy="86" r="5" fill="#1f5fa8"/>
+<line x1="330" y1="110" x2="354" y2="75" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="354" cy="75" r="5" fill="#1f5fa8"/>
+<circle cx="330" cy="110" r="8" fill="#2a7d4f"/>
+<line x1="430" y1="110" x2="465" y2="134" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="465" cy="134" r="5" fill="#1f5fa8"/>
+<line x1="430" y1="110" x2="406" y2="145" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="406" cy="145" r="5" fill="#1f5fa8"/>
+<line x1="430" y1="110" x2="395" y2="86" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="395" cy="86" r="5" fill="#1f5fa8"/>
+<line x1="430" y1="110" x2="454" y2="75" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="454" cy="75" r="5" fill="#1f5fa8"/>
+<circle cx="430" cy="110" r="8" fill="#2a7d4f"/>
+<line x1="380" y1="185" x2="415" y2="209" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="415" cy="209" r="5" fill="#1f5fa8"/>
+<line x1="380" y1="185" x2="356" y2="220" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="356" cy="220" r="5" fill="#1f5fa8"/>
+<line x1="380" y1="185" x2="345" y2="161" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="345" cy="161" r="5" fill="#1f5fa8"/>
+<line x1="380" y1="185" x2="404" y2="150" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="404" cy="150" r="5" fill="#1f5fa8"/>
+<circle cx="380" cy="185" r="8" fill="#2a7d4f"/>
+<line x1="560" y1="70" x2="595" y2="70" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="560" y1="70" x2="577" y2="106" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="595" y1="70" x2="630" y2="70" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="595" y1="70" x2="612" y2="106" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="630" y1="70" x2="665" y2="70" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="630" y1="70" x2="647" y2="106" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="665" y1="70" x2="682" y2="106" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="577" y1="106" x2="612" y2="106" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="577" y1="106" x2="560" y2="142" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="577" y1="106" x2="595" y2="142" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="612" y1="106" x2="647" y2="106" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="612" y1="106" x2="595" y2="142" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="612" y1="106" x2="630" y2="142" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="647" y1="106" x2="682" y2="106" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="647" y1="106" x2="630" y2="142" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="647" y1="106" x2="665" y2="142" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="682" y1="106" x2="665" y2="142" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="560" y1="142" x2="595" y2="142" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="560" y1="142" x2="577" y2="178" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="595" y1="142" x2="630" y2="142" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="595" y1="142" x2="612" y2="178" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="630" y1="142" x2="665" y2="142" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="630" y1="142" x2="647" y2="178" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="665" y1="142" x2="682" y2="178" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="577" y1="178" x2="612" y2="178" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="577" y1="178" x2="560" y2="214" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="577" y1="178" x2="595" y2="214" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="612" y1="178" x2="647" y2="178" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="612" y1="178" x2="595" y2="214" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="612" y1="178" x2="630" y2="214" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="647" y1="178" x2="682" y2="178" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="647" y1="178" x2="630" y2="214" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="647" y1="178" x2="665" y2="214" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="682" y1="178" x2="665" y2="214" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="560" y1="214" x2="595" y2="214" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="595" y1="214" x2="630" y2="214" stroke="#1f5fa8" stroke-width="1.4"/>
+<line x1="630" y1="214" x2="665" y2="214" stroke="#1f5fa8" stroke-width="1.4"/>
+<circle cx="560" cy="70" r="5" fill="#1f5fa8"/>
+<circle cx="595" cy="70" r="5" fill="#1f5fa8"/>
+<circle cx="630" cy="70" r="5" fill="#1f5fa8"/>
+<circle cx="665" cy="70" r="5" fill="#1f5fa8"/>
+<circle cx="577" cy="106" r="5" fill="#1f5fa8"/>
+<circle cx="612" cy="106" r="5" fill="#1f5fa8"/>
+<circle cx="647" cy="106" r="5" fill="#1f5fa8"/>
+<circle cx="682" cy="106" r="5" fill="#1f5fa8"/>
+<circle cx="560" cy="142" r="5" fill="#1f5fa8"/>
+<circle cx="595" cy="142" r="5" fill="#1f5fa8"/>
+<circle cx="630" cy="142" r="5" fill="#1f5fa8"/>
+<circle cx="665" cy="142" r="5" fill="#1f5fa8"/>
+<circle cx="577" cy="178" r="5" fill="#1f5fa8"/>
+<circle cx="612" cy="178" r="5" fill="#1f5fa8"/>
+<circle cx="647" cy="178" r="5" fill="#1f5fa8"/>
+<circle cx="682" cy="178" r="5" fill="#1f5fa8"/>
+<circle cx="560" cy="214" r="5" fill="#1f5fa8"/>
+<circle cx="595" cy="214" r="5" fill="#1f5fa8"/>
+<circle cx="630" cy="214" r="5" fill="#1f5fa8"/>
+<circle cx="665" cy="214" r="5" fill="#1f5fa8"/>
+<text x="130" y="262" text-anchor="middle" fill="#b3261e">중심 하나 파괴 → 전체 단절</text>
+<text x="380" y="262" text-anchor="middle" fill="#2a7d4f">허브 파괴 → 일부 고립</text>
+<text x="630" y="262" text-anchor="middle" fill="#1f5fa8">다수 노드 파괴에도 우회 경로</text>
+<text x="380" y="288" text-anchor="middle" font-size="11" fill="#555">배런, On Distributed Communications (RAND, 1964)의 그림을 재구성. 노드당 3–4개 링크(중복도 3–4)면 생존성이 급격히 좋아진다.</text>
+</svg>
