@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="g" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1f5fa8"/></marker></defs>
+<rect width="760" height="340" fill="white"/>
+<text x="380" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#222">에이전트 변경 제안의 가드레일 계층</text>
+<rect x="16" y="120" width="92" height="56" rx="8" fill="white" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="62" y="144" text-anchor="middle" font-weight="700" fill="#1f5fa8">LLM</text><text x="62" y="162" text-anchor="middle" font-size="11" fill="#222">변경 제안</text>
+<g font-size="12">
+<rect x="128" y="104" width="92" height="88" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="174" y="132" text-anchor="middle" font-weight="700" fill="#1f5fa8">1 권한</text><text x="174" y="152" text-anchor="middle" font-size="11" fill="#222">도구 허용 목록</text><text x="174" y="168" text-anchor="middle" font-size="11" fill="#222">읽기 전용 기본</text>
+<rect x="232" y="104" width="92" height="88" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="278" y="132" text-anchor="middle" font-weight="700" fill="#1f5fa8">2 스키마</text><text x="278" y="152" text-anchor="middle" font-size="11" fill="#222">형식·필수 필드</text><text x="278" y="168" text-anchor="middle" font-size="11" fill="#222">SoT 대상 확인</text>
+<rect x="336" y="104" width="92" height="88" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="382" y="132" text-anchor="middle" font-weight="700" fill="#1f5fa8">3 정책</text><text x="382" y="152" text-anchor="middle" font-size="11" fill="#222">변경 창·보호 대상</text><text x="382" y="168" text-anchor="middle" font-size="11" fill="#222">영향 반경 (OPA)</text>
+<rect x="440" y="104" width="92" height="88" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="486" y="132" text-anchor="middle" font-weight="700" fill="#1f5fa8">4 트윈</text><text x="486" y="152" text-anchor="middle" font-size="11" fill="#222">Batfish 도달성</text><text x="486" y="168" text-anchor="middle" font-size="11" fill="#222">변경 전후 차이</text>
+<rect x="544" y="104" width="92" height="88" rx="6" fill="#eef4fb" stroke="#2a7d4f"/><text x="590" y="132" text-anchor="middle" font-weight="700" fill="#2a7d4f">5 카나리</text><text x="590" y="152" text-anchor="middle" font-size="11" fill="#222">1대 먼저</text><text x="590" y="168" text-anchor="middle" font-size="11" fill="#222">확인 커밋 5분</text>
+<rect x="648" y="104" width="96" height="88" rx="6" fill="#eef4fb" stroke="#2a7d4f"/><text x="696" y="132" text-anchor="middle" font-weight="700" fill="#2a7d4f">6 사후 감시</text><text x="696" y="152" text-anchor="middle" font-size="11" fill="#222">의도·부작용 지표</text><text x="696" y="168" text-anchor="middle" font-size="11" fill="#222">감사 로그</text>
+</g>
+<g stroke="#1f5fa8" stroke-width="1.4"><line x1="108" y1="148" x2="125" y2="148" marker-end="url(#g)"/><line x1="220" y1="148" x2="229" y2="148" marker-end="url(#g)"/><line x1="324" y1="148" x2="333" y2="148" marker-end="url(#g)"/><line x1="428" y1="148" x2="437" y2="148" marker-end="url(#g)"/><line x1="532" y1="148" x2="541" y2="148" marker-end="url(#g)"/><line x1="636" y1="148" x2="645" y2="148" marker-end="url(#g)"/></g>
+<g fill="none" stroke="#b3261e" stroke-width="1.3" stroke-dasharray="4,3"><path d="M174,192 L174,236"/><path d="M278,192 L278,236"/><path d="M382,192 L382,236"/><path d="M486,192 L486,236"/><path d="M590,192 L590,236"/><path d="M696,192 L696,236"/></g>
+<rect x="128" y="236" width="616" height="34" rx="6" fill="white" stroke="#b3261e" stroke-width="1.4"/>
+<text x="436" y="258" text-anchor="middle" fill="#b3261e">실패 시: 거부 · 반려 · 사람 승인(A1–A3)으로 승격 · 자동 롤백 · 자동화 일시 중지</text>
+<path d="M382,104 L382,72" stroke="#7a5c00" stroke-width="1.3" fill="none" marker-end="url(#g)"/>
+<rect x="300" y="44" width="164" height="28" rx="6" fill="white" stroke="#7a5c00"/>
+<text x="382" y="62" text-anchor="middle" font-size="11" fill="#7a5c00">고위험 → 사람 승인 대기열</text>
+<text x="380" y="304" text-anchor="middle" font-size="11" fill="#555">어느 한 층이 뚫려도 다음 층이 막는다. LLM의 설명이 아니라 결정론적 검사 결과가 실행을 결정한다.</text>
+</svg>

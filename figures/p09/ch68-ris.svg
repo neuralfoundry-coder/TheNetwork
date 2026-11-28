@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Pretendard" font-size="12">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f5fa8"/></marker>
+<marker id="g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2a7d4f"/></marker></defs>
+<rect width="760" height="340" fill="white"/>
+<text x="380" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#222">RIS 보조 링크: 위상 정렬과 이중 경로 손실</text>
+<rect x="40" y="150" width="90" height="70" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="85" y="182" text-anchor="middle" fill="#222">기지국</text><text x="85" y="198" text-anchor="middle" font-size="11" fill="#555">gNB</text>
+<rect x="300" y="150" width="70" height="150" fill="#ddd" stroke="#888"/>
+<text x="335" y="230" text-anchor="middle" fill="#333">건물</text><text x="335" y="246" text-anchor="middle" font-size="11" fill="#333">(차단)</text>
+<g fill="#eef4fb" stroke="#1f5fa8">
+<rect x="330" y="56" width="14" height="14"/><rect x="346" y="56" width="14" height="14"/><rect x="362" y="56" width="14" height="14"/><rect x="378" y="56" width="14" height="14"/><rect x="394" y="56" width="14" height="14"/><rect x="410" y="56" width="14" height="14"/>
+<rect x="330" y="72" width="14" height="14"/><rect x="346" y="72" width="14" height="14"/><rect x="362" y="72" width="14" height="14"/><rect x="378" y="72" width="14" height="14"/><rect x="394" y="72" width="14" height="14"/><rect x="410" y="72" width="14" height="14"/>
+</g>
+<text x="377" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5fa8">RIS (N개 단위 셀, 위상 θₙ)</text>
+<line x1="130" y1="160" x2="330" y2="80" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="200" y="108" font-size="12" fill="#1f5fa8">hₙ, 거리 d₁</text>
+<line x1="424" y1="80" x2="620" y2="180" stroke="#2a7d4f" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="530" y="116" font-size="12" fill="#2a7d4f">gₙ, 거리 d₂</text>
+<line x1="130" y1="200" x2="300" y2="220" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="150" y="240" font-size="12" fill="#b3261e">직접 경로 차단</text>
+<rect x="620" y="170" width="100" height="56" rx="6" fill="#eef4fb" stroke="#2a7d4f" stroke-width="1.5"/>
+<text x="670" y="195" text-anchor="middle" fill="#222">단말</text><text x="670" y="211" text-anchor="middle" font-size="11" fill="#555">음영 지역</text>
+<rect x="420" y="250" width="320" height="74" rx="6" fill="#fff" stroke="#888"/>
+<text x="432" y="270" font-size="12" fill="#222">최적 위상: θₙ = −(arg hₙ + arg gₙ)</text>
+<text x="432" y="288" font-size="12" fill="#222">수신 전력 ∝ N² / (d₁² · d₂²)</text>
+<text x="432" y="306" font-size="11" fill="#555">셀 수 2배 → +6 dB, 거리 곱이 커지면 급감</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Pretendard" font-size="12">
+<defs><marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f5fa8"/></marker></defs>
+<rect width="760" height="330" fill="white"/>
+<text x="380" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#222">PQC 전환 플레이북</text>
+<g>
+<rect x="20" y="50" width="130" height="80" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5"/><text x="85" y="76" text-anchor="middle" font-weight="700" fill="#1f5fa8">0 거버넌스</text><text x="85" y="96" text-anchor="middle" font-size="11" fill="#222">책임·예산</text><text x="85" y="112" text-anchor="middle" font-size="11" fill="#222">조달 요건</text>
+<rect x="168" y="50" width="130" height="80" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5"/><text x="233" y="76" text-anchor="middle" font-weight="700" fill="#1f5fa8">1 발견</text><text x="233" y="96" text-anchor="middle" font-size="11" fill="#222">핸드셰이크 관찰</text><text x="233" y="112" text-anchor="middle" font-size="11" fill="#222">CBOM 작성</text>
+<rect x="316" y="50" width="130" height="80" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5"/><text x="381" y="76" text-anchor="middle" font-weight="700" fill="#1f5fa8">2 우선순위</text><text x="381" y="96" text-anchor="middle" font-size="11" fill="#222">모스카 X+Y &gt; Z</text><text x="381" y="112" text-anchor="middle" font-size="11" fill="#222">HNDL 대상 선별</text>
+<rect x="464" y="50" width="130" height="80" rx="6" fill="#eef4fb" stroke="#2a7d4f" stroke-width="1.8"/><text x="529" y="76" text-anchor="middle" font-weight="700" fill="#2a7d4f">3 키 교환</text><text x="529" y="96" text-anchor="middle" font-size="11" fill="#222">TLS·SSH·IKE</text><text x="529" y="112" text-anchor="middle" font-size="11" fill="#222">하이브리드 KEM</text>
+<rect x="612" y="50" width="130" height="80" rx="6" fill="#eef4fb" stroke="#b3261e" stroke-width="1.5"/><text x="677" y="76" text-anchor="middle" font-weight="700" fill="#b3261e">4 서명·PKI</text><text x="677" y="96" text-anchor="middle" font-size="11" fill="#222">ML-DSA·복합 인증서</text><text x="677" y="112" text-anchor="middle" font-size="11" fill="#222">펌웨어 서명 키</text>
+<line x1="150" y1="90" x2="166" y2="90" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#m)"/><line x1="298" y1="90" x2="314" y2="90" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#m)"/><line x1="446" y1="90" x2="462" y2="90" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#m)"/><line x1="594" y1="90" x2="610" y2="90" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#m)"/>
+</g>
+<rect x="464" y="150" width="278" height="44" rx="6" fill="white" stroke="#b3261e" stroke-width="1.5"/><text x="603" y="170" text-anchor="middle" font-weight="700" fill="#b3261e">5 고전 단독 협상 제거</text><text x="603" y="186" text-anchor="middle" font-size="11" fill="#222">RSA·ECDH 단독 비활성화, 레거시 교체</text>
+<path d="M677,130 L677,148" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="20" y="150" width="426" height="44" rx="6" fill="white" stroke="#2a7d4f" stroke-dasharray="5,3" stroke-width="1.5"/><text x="233" y="170" text-anchor="middle" font-weight="700" fill="#2a7d4f">상시: 암호 민첩성</text><text x="233" y="186" text-anchor="middle" font-size="11" fill="#222">설정으로 교체 가능한 구조 · 라이브러리 중앙화 · CI에서 CBOM 재생성</text>
+<line x1="20" y1="240" x2="742" y2="240" stroke="#444" stroke-width="1.2"/>
+<g font-size="11" fill="#222" text-anchor="middle">
+<circle cx="60" cy="240" r="5" fill="#1f5fa8"/><text x="60" y="262">2024-08</text><text x="60" y="278">FIPS 203–205</text>
+<circle cx="200" cy="240" r="5" fill="#1f5fa8"/><text x="200" y="262">2025</text><text x="200" y="278">OpenSSL 3.5 · OpenSSH 10.0</text>
+<circle cx="350" cy="240" r="5" fill="#2a7d4f"/><text x="350" y="262">2026-11</text><text x="350" y="278">국내 개정 양자법 시행</text>
+<circle cx="520" cy="240" r="5" fill="#b3261e"/><text x="520" y="262">2030</text><text x="520" y="278">RSA·ECC 비권고(IR 8547)</text>
+<circle cx="690" cy="240" r="5" fill="#b3261e"/><text x="690" y="262">2035</text><text x="690" y="278">금지 · 국내 전환 목표</text>
+</g>
+<text x="380" y="312" text-anchor="middle" font-size="11" fill="#555">HNDL 대상 키 교환(3단계)은 기한을 기다리지 않고 지금 착수한다</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1f5fa8"/></marker></defs>
+<rect width="760" height="360" fill="white"/>
+<text x="380" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#222">의도 하나가 만드는 네 종류의 산출물</text>
+<rect x="20" y="70" width="190" height="150" rx="8" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="115" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">의도 (INTENT-fin-pay)</text>
+<text x="34" y="120" font-size="11" fill="#222">기대 a: finance → payment:443 허용</text>
+<text x="34" y="142" font-size="11" fill="#222">기대 b: finance → 내부망 차단</text>
+<text x="34" y="164" font-size="11" fill="#222">기대 c: p95 RTT ≤ 20 ms</text>
+<text x="34" y="190" font-size="11" fill="#555">맥락: seoul-hq, busan-branch</text>
+<text x="34" y="208" font-size="11" fill="#555">우선순위: 3</text>
+<line x1="210" y1="145" x2="262" y2="145" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="266" y="60" width="200" height="170" rx="8" fill="white" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="366" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">번역기</text>
+<text x="282" y="110" font-size="12" fill="#222">① 분해: 기대 a·b·c</text>
+<text x="282" y="134" font-size="12" fill="#222">② 자원 선택: SoT 조회</text>
+<text x="282" y="158" font-size="12" fill="#222">③ 구성 생성: YANG 모델</text>
+<text x="282" y="182" font-size="12" fill="#222">④ 충돌 검사: 기존 의도</text>
+<text x="282" y="210" font-size="11" fill="#b3261e">충돌 시 → 실현 가능성 보고</text>
+<g font-size="12">
+<rect x="520" y="50" width="220" height="46" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="532" y="70" font-weight="700" fill="#1f5fa8">구성</text><text x="532" y="87" font-size="11" fill="#222">ACL INTENT-fin-pay (장비 5대)</text>
+<rect x="520" y="108" width="220" height="46" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="532" y="128" font-weight="700" fill="#1f5fa8">텔레메트리 구독</text><text x="532" y="145" font-size="11" fill="#222">TWAMP RTT, ACL 히트 카운터</text>
+<rect x="520" y="166" width="220" height="46" rx="6" fill="#eef4fb" stroke="#2a7d4f"/>
+<text x="532" y="186" font-weight="700" fill="#2a7d4f">보증 규칙</text><text x="532" y="203" font-size="11" fill="#222">p95 &gt; 20 ms 1분 지속 → 위반</text>
+<rect x="520" y="224" width="220" height="46" rx="6" fill="#eef4fb" stroke="#2a7d4f"/>
+<text x="532" y="244" font-weight="700" fill="#2a7d4f">이행 보고</text><text x="532" y="261" font-size="11" fill="#222">기대별 FULFILLED / NOT_FULFILLED</text>
+</g>
+<path d="M466,110 C495,110 495,73 516,73" fill="none" stroke="#1f5fa8" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M466,130 C495,130 495,131 516,131" fill="none" stroke="#1f5fa8" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M466,170 C495,170 495,189 516,189" fill="none" stroke="#1f5fa8" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M466,195 C495,195 495,247 516,247" fill="none" stroke="#1f5fa8" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M630,270 L630,320 L115,320 L115,224" fill="none" stroke="#2a7d4f" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<text x="372" y="312" text-anchor="middle" font-size="11" fill="#2a7d4f">보고가 의도 소유자에게 돌아가 루프를 닫는다 (모든 산출물은 의도 ID로 묶임)</text>
+</svg>
