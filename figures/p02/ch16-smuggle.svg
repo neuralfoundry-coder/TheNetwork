@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 240" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="m1f5fa8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker><marker id="m2a7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker><marker id="m555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555555"/></marker></defs>
+<rect width="660" height="240" fill="#ffffff"/>
+<rect x="20" y="90" width="120" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="80.0" y="124.0" text-anchor="middle" fill="#222" font-weight="700">클라이언트</text>
+<rect x="230" y="80" width="170" height="80" rx="6" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="315.0" y="116.5" text-anchor="middle" fill="#fff" font-weight="700">프런트엔드 프록시</text>
+<text x="315.0" y="131.5" text-anchor="middle" fill="#fff">경계 해석 A</text>
+<rect x="490" y="80" width="150" height="80" rx="6" fill="#b3261e" stroke="#b3261e" stroke-width="1.2"/>
+<text x="565.0" y="116.5" text-anchor="middle" fill="#fff" font-weight="700">백엔드</text>
+<text x="565.0" y="131.5" text-anchor="middle" fill="#fff">경계 해석 B</text>
+<line x1="140" y1="120" x2="228" y2="120" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<line x1="400" y1="110" x2="488" y2="110" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<text x="444.0" y="105.0" text-anchor="middle" font-size="11" fill="#1f5fa8" stroke="#ffffff" stroke-width="3" paint-order="stroke">재사용 연결</text>
+<text x="330" y="200" font-size="12" fill="#b3261e" text-anchor="middle">A와 B가 메시지 끝을 다르게 보면, 남은 바이트가 다음 요청 앞에 붙는다</text>
+<text x="330" y="225" font-size="12" fill="#333" text-anchor="middle">방어: 모호한 메시지 거부 · 정규화 · 백엔드 HTTP/2</text>
+</svg>

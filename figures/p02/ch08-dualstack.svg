@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="m1f5fa8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker><marker id="m2a7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker><marker id="m555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555555"/></marker></defs>
+<rect width="660" height="250" fill="#ffffff"/>
+<rect x="20" y="90" width="130" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="85.0" y="116.5" text-anchor="middle" fill="#222" font-weight="700">IPv6 전용 단말</text>
+<text x="85.0" y="131.5" text-anchor="middle" fill="#222">CLAT(464XLAT)</text>
+<rect x="220" y="30" width="160" height="50" rx="6" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="300.0" y="51.5" text-anchor="middle" fill="#fff" font-weight="700">DNS64</text>
+<text x="300.0" y="66.5" text-anchor="middle" fill="#fff">AAAA 합성</text>
+<rect x="220" y="150" width="160" height="60" rx="6" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="300.0" y="176.5" text-anchor="middle" fill="#fff" font-weight="700">NAT64 / PLAT</text>
+<text x="300.0" y="191.5" text-anchor="middle" fill="#fff">64:ff9b::/96</text>
+<rect x="470" y="150" width="170" height="60" rx="6" fill="#2a7d4f" stroke="#2a7d4f" stroke-width="1.2"/>
+<text x="555.0" y="176.5" text-anchor="middle" fill="#fff" font-weight="700">IPv4 전용 서버</text>
+<text x="555.0" y="191.5" text-anchor="middle" fill="#fff">192.0.2.10</text>
+<line x1="150" y1="105" x2="218" y2="60" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<text x="184.0" y="77.5" text-anchor="middle" font-size="11" fill="#1f5fa8" stroke="#ffffff" stroke-width="3" paint-order="stroke">AAAA?</text>
+<line x1="150" y1="130" x2="218" y2="175" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<text x="184.0" y="147.5" text-anchor="middle" font-size="11" fill="#1f5fa8" stroke="#ffffff" stroke-width="3" paint-order="stroke">합성 AAAA</text>
+<line x1="380" y1="180" x2="468" y2="180" stroke="#2a7d4f" stroke-width="1.6" marker-end="url(#m2a7d4f)"/>
+<text x="424.0" y="175.0" text-anchor="middle" font-size="11" fill="#2a7d4f" stroke="#ffffff" stroke-width="3" paint-order="stroke">IPv4 192.0.2.10</text>
+<text x="330" y="240" font-size="12" fill="#333" text-anchor="middle">IPv6-only 망에서 IPv4 서비스 접근 (RFC 6146/6147/6877)</text>
+</svg>

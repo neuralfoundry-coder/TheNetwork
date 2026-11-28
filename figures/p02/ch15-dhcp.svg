@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="m1f5fa8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker><marker id="m2a7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker><marker id="m555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555555"/></marker></defs>
+<rect width="640" height="260" fill="#ffffff"/>
+<rect x="30" y="20" width="140" height="46" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="100.0" y="47.0" text-anchor="middle" fill="#222" font-weight="700">클라이언트</text>
+<rect x="470" y="20" width="140" height="46" rx="6" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="540.0" y="47.0" text-anchor="middle" fill="#fff" font-weight="700">DHCP 서버</text>
+<line x1="100" y1="66" x2="100" y2="250" stroke="#888" stroke-dasharray="4 4"/>
+<line x1="540" y1="66" x2="540" y2="250" stroke="#888" stroke-dasharray="4 4"/>
+<line x1="100" y1="90" x2="538" y2="100" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<text x="319.0" y="90.0" text-anchor="middle" font-size="11" fill="#1f5fa8" stroke="#ffffff" stroke-width="3" paint-order="stroke">DISCOVER (브로드캐스트)</text>
+<line x1="538" y1="130" x2="102" y2="140" stroke="#2a7d4f" stroke-width="1.6" marker-end="url(#m2a7d4f)"/>
+<text x="320.0" y="130.0" text-anchor="middle" font-size="11" fill="#2a7d4f" stroke="#ffffff" stroke-width="3" paint-order="stroke">OFFER 10.0.5.23</text>
+<line x1="100" y1="170" x2="538" y2="180" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<text x="319.0" y="170.0" text-anchor="middle" font-size="11" fill="#1f5fa8" stroke="#ffffff" stroke-width="3" paint-order="stroke">REQUEST</text>
+<line x1="538" y1="210" x2="102" y2="220" stroke="#2a7d4f" stroke-width="1.6" marker-end="url(#m2a7d4f)"/>
+<text x="320.0" y="210.0" text-anchor="middle" font-size="11" fill="#2a7d4f" stroke="#ffffff" stroke-width="3" paint-order="stroke">ACK (리스 8h)</text>
+</svg>

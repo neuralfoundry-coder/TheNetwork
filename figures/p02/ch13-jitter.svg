@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="m1f5fa8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker><marker id="m2a7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker><marker id="m555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555555"/></marker></defs>
+<rect width="640" height="240" fill="#ffffff"/>
+<text x="320" y="20" font-size="13" fill="#1f5fa8" text-anchor="middle">지터 버퍼: 불규칙 도착 → 일정 재생</text>
+<rect x="20" y="70" width="150" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="95.0" y="96.5" text-anchor="middle" fill="#222" font-weight="700">송신</text>
+<text x="95.0" y="111.5" text-anchor="middle" fill="#222">20 ms 간격</text>
+<rect x="250" y="70" width="150" height="60" rx="6" fill="#b3261e" stroke="#b3261e" stroke-width="1.2"/>
+<text x="325.0" y="96.5" text-anchor="middle" fill="#fff" font-weight="700">네트워크</text>
+<text x="325.0" y="111.5" text-anchor="middle" fill="#fff">가변 지연</text>
+<rect x="470" y="70" width="150" height="60" rx="6" fill="#2a7d4f" stroke="#2a7d4f" stroke-width="1.2"/>
+<text x="545.0" y="96.5" text-anchor="middle" fill="#fff" font-weight="700">지터 버퍼</text>
+<text x="545.0" y="111.5" text-anchor="middle" fill="#fff">+재생 지연</text>
+<line x1="170" y1="100" x2="248" y2="100" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<line x1="400" y1="100" x2="468" y2="100" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<text x="320" y="180" font-size="12" fill="#333" text-anchor="middle">버퍼 길이 = 지연 ↑ 대신 끊김 ↓. 적응형 버퍼는 RFC 3550 지터 추정치로 조절</text>
+</svg>

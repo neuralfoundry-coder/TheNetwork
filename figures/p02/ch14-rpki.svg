@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 240" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="m1f5fa8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker><marker id="m2a7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker><marker id="m555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555555"/></marker></defs>
+<rect width="660" height="240" fill="#ffffff"/>
+<rect x="20" y="30" width="160" height="60" rx="6" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="100.0" y="56.5" text-anchor="middle" fill="#fff" font-weight="700">RIR (APNIC/KRNIC)</text>
+<text x="100.0" y="71.5" text-anchor="middle" fill="#fff">트러스트 앵커</text>
+<rect x="250" y="30" width="160" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="330.0" y="56.5" text-anchor="middle" fill="#222" font-weight="700">ROA 발행</text>
+<text x="330.0" y="71.5" text-anchor="middle" fill="#222">prefix, maxLength, AS</text>
+<rect x="480" y="30" width="160" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="560.0" y="56.5" text-anchor="middle" fill="#222" font-weight="700">RP 검증기</text>
+<text x="560.0" y="71.5" text-anchor="middle" fill="#222">Routinator 등</text>
+<rect x="480" y="150" width="160" height="60" rx="6" fill="#2a7d4f" stroke="#2a7d4f" stroke-width="1.2"/>
+<text x="560.0" y="176.5" text-anchor="middle" fill="#fff" font-weight="700">라우터</text>
+<text x="560.0" y="191.5" text-anchor="middle" fill="#fff">RTR(RFC 8210)</text>
+<line x1="180" y1="60" x2="248" y2="60" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<line x1="410" y1="60" x2="478" y2="60" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<line x1="560" y1="90" x2="560" y2="148" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<text x="30" y="150" font-size="13" fill="#1f5fa8">검증 결과</text>
+<text x="30" y="175" font-size="12" fill="#2a7d4f">Valid → 수용</text>
+<text x="30" y="195" font-size="12" fill="#b3261e">Invalid → 거부(ROV)</text>
+<text x="30" y="215" font-size="12" fill="#333">NotFound → 정책에 따름</text>
+</svg>

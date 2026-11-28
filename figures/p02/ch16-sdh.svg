@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="m1f5fa8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker><marker id="m2a7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker><marker id="m555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555555"/></marker></defs>
+<rect width="660" height="250" fill="#ffffff"/>
+<text x="330" y="25" font-size="13" fill="#1f5fa8" text-anchor="middle">레거시 WAN 계층과 속도</text>
+<rect x="20" y="50" width="140" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="90.0" y="69.0" text-anchor="middle" fill="#222" font-weight="700">X.25 (1976)</text>
+<text x="90.0" y="84.0" text-anchor="middle" fill="#222">64 kbps급</text>
+<text x="90.0" y="99.0" text-anchor="middle" fill="#222">홉별 오류 복구</text>
+<rect x="180" y="50" width="140" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="250.0" y="69.0" text-anchor="middle" fill="#222" font-weight="700">Frame Relay</text>
+<text x="250.0" y="84.0" text-anchor="middle" fill="#222">DLCI·CIR</text>
+<text x="250.0" y="99.0" text-anchor="middle" fill="#222">~45 Mbps</text>
+<rect x="340" y="50" width="140" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="410.0" y="69.0" text-anchor="middle" fill="#222" font-weight="700">ATM</text>
+<text x="410.0" y="84.0" text-anchor="middle" fill="#222">53B 셀·VPI/VCI</text>
+<text x="410.0" y="99.0" text-anchor="middle" fill="#222">155/622 Mbps</text>
+<rect x="500" y="50" width="140" height="60" rx="6" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="570.0" y="69.0" text-anchor="middle" fill="#fff" font-weight="700">SONET/SDH</text>
+<text x="570.0" y="84.0" text-anchor="middle" fill="#fff">STM-1 155M</text>
+<text x="570.0" y="99.0" text-anchor="middle" fill="#fff">~STM-64 10G</text>
+<line x1="160" y1="80" x2="178" y2="80" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<line x1="320" y1="80" x2="338" y2="80" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<line x1="480" y1="80" x2="498" y2="80" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<rect x="20" y="150" width="620" height="60" rx="6" fill="#b3261e" stroke="#b3261e" stroke-width="1.2"/>
+<text x="330.0" y="184.0" text-anchor="middle" fill="#fff" font-weight="700">현재: MPLS·이더넷 전용회선·SD-WAN이 대체 → 남은 곳: 철도·전력·국방 전송망, 해저/장거리 OTN의 클라이언트 신호</text>
+</svg>

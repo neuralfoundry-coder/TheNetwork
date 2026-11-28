@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 240" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="m1f5fa8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker><marker id="m2a7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker><marker id="m555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555555"/></marker></defs>
+<rect width="660" height="240" fill="#ffffff"/>
+<rect x="20" y="90" width="90" height="50" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="65.0" y="119.0" text-anchor="middle" fill="#222" font-weight="700">출발지</text>
+<rect x="160" y="90" width="90" height="50" rx="6" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="205.0" y="119.0" text-anchor="middle" fill="#fff" font-weight="700">R1</text>
+<rect x="300" y="90" width="90" height="50" rx="6" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="345.0" y="119.0" text-anchor="middle" fill="#fff" font-weight="700">R2</text>
+<rect x="440" y="90" width="90" height="50" rx="6" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="485.0" y="119.0" text-anchor="middle" fill="#fff" font-weight="700">R3</text>
+<rect x="570" y="90" width="80" height="50" rx="6" fill="#2a7d4f" stroke="#2a7d4f" stroke-width="1.2"/>
+<text x="610.0" y="119.0" text-anchor="middle" fill="#fff" font-weight="700">목적지</text>
+<line x1="110" y1="105" x2="158" y2="105" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<text x="134.0" y="100.0" text-anchor="middle" font-size="11" fill="#1f5fa8" stroke="#ffffff" stroke-width="3" paint-order="stroke">TTL=1</text>
+<line x1="158" y1="125" x2="112" y2="125" stroke="#b3261e" stroke-width="1.6" marker-end="url(#mb3261e)"/>
+<text x="135.0" y="120.0" text-anchor="middle" font-size="11" fill="#b3261e" stroke="#ffffff" stroke-width="3" paint-order="stroke">ICMP 11</text>
+<line x1="250" y1="105" x2="298" y2="105" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<text x="274.0" y="100.0" text-anchor="middle" font-size="11" fill="#1f5fa8" stroke="#ffffff" stroke-width="3" paint-order="stroke">TTL=2</text>
+<line x1="390" y1="105" x2="438" y2="105" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<text x="414.0" y="100.0" text-anchor="middle" font-size="11" fill="#1f5fa8" stroke="#ffffff" stroke-width="3" paint-order="stroke">TTL=3</text>
+<line x1="530" y1="105" x2="568" y2="105" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<text x="549.0" y="100.0" text-anchor="middle" font-size="11" fill="#1f5fa8" stroke="#ffffff" stroke-width="3" paint-order="stroke">TTL=4</text>
+<text x="330" y="190" font-size="12" fill="#333" text-anchor="middle">각 홉이 TTL 0에서 ICMP Type 11 반환 → 목적지는 Port Unreachable(UDP) 또는 Echo Reply</text>
+</svg>

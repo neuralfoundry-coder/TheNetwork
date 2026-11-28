@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="m1f5fa8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker><marker id="m2a7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker><marker id="m555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555555"/></marker></defs>
+<rect width="660" height="260" fill="#ffffff"/>
+<rect x="20" y="100" width="120" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="80.0" y="126.5" text-anchor="middle" fill="#222" font-weight="700">단말 A</text>
+<text x="80.0" y="141.5" text-anchor="middle" fill="#222">NAT 뒤</text>
+<rect x="520" y="100" width="120" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="580.0" y="126.5" text-anchor="middle" fill="#222" font-weight="700">단말 B</text>
+<text x="580.0" y="141.5" text-anchor="middle" fill="#222">NAT 뒤</text>
+<rect x="270" y="20" width="120" height="50" rx="6" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="330.0" y="49.0" text-anchor="middle" fill="#fff" font-weight="700">STUN</text>
+<rect x="270" y="190" width="120" height="50" rx="6" fill="#b3261e" stroke="#b3261e" stroke-width="1.2"/>
+<text x="330.0" y="219.0" text-anchor="middle" fill="#fff" font-weight="700">TURN 중계</text>
+<line x1="140" y1="110" x2="268" y2="50" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<text x="204.0" y="75.0" text-anchor="middle" font-size="11" fill="#1f5fa8" stroke="#ffffff" stroke-width="3" paint-order="stroke">내 공인 주소?</text>
+<line x1="140" y1="130" x2="518" y2="130" stroke="#2a7d4f" stroke-width="1.6" marker-end="url(#m2a7d4f)"/>
+<text x="329.0" y="125.0" text-anchor="middle" font-size="11" fill="#2a7d4f" stroke="#ffffff" stroke-width="3" paint-order="stroke">① 직접(홀펀칭)</text>
+<line x1="140" y1="150" x2="268" y2="210" stroke="#b3261e" stroke-width="1.6" marker-end="url(#mb3261e)"/>
+<text x="204.0" y="175.0" text-anchor="middle" font-size="11" fill="#b3261e" stroke="#ffffff" stroke-width="3" paint-order="stroke">③ 실패 시</text>
+<line x1="390" y1="210" x2="518" y2="155" stroke="#b3261e" stroke-width="1.6" marker-end="url(#mb3261e)"/>
+<text x="330" y="95" font-size="11" fill="#333" text-anchor="middle">② 후보 교환(시그널링)</text>
+</svg>

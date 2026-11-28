@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="m1f5fa8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker><marker id="m2a7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker><marker id="m555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555555"/></marker></defs>
+<rect width="660" height="230" fill="#ffffff"/>
+<rect x="20" y="80" width="110" height="50" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="75.0" y="101.5" text-anchor="middle" fill="#222" font-weight="700">호스트</text>
+<text x="75.0" y="116.5" text-anchor="middle" fill="#222">MTU 1500</text>
+<rect x="200" y="80" width="110" height="50" rx="6" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="255.0" y="109.0" text-anchor="middle" fill="#fff" font-weight="700">R1</text>
+<rect x="380" y="80" width="110" height="50" rx="6" fill="#b3261e" stroke="#b3261e" stroke-width="1.2"/>
+<text x="435.0" y="101.5" text-anchor="middle" fill="#fff" font-weight="700">R2 (터널)</text>
+<text x="435.0" y="116.5" text-anchor="middle" fill="#fff">MTU 1400</text>
+<rect x="550" y="80" width="90" height="50" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="595.0" y="109.0" text-anchor="middle" fill="#222" font-weight="700">서버</text>
+<line x1="130" y1="95" x2="198" y2="95" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<text x="164.0" y="90.0" text-anchor="middle" font-size="11" fill="#1f5fa8" stroke="#ffffff" stroke-width="3" paint-order="stroke">1500B DF=1</text>
+<line x1="310" y1="95" x2="378" y2="95" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<text x="344.0" y="90.0" text-anchor="middle" font-size="11" fill="#1f5fa8" stroke="#ffffff" stroke-width="3" paint-order="stroke">1500B</text>
+<line x1="378" y1="120" x2="132" y2="120" stroke="#b3261e" stroke-width="1.6" marker-end="url(#mb3261e)"/>
+<text x="255.0" y="115.0" text-anchor="middle" font-size="11" fill="#b3261e" stroke="#ffffff" stroke-width="3" paint-order="stroke">ICMP 3/4 next-hop MTU 1400</text>
+<text x="330" y="180" font-size="12" fill="#b3261e" text-anchor="middle">중간 방화벽이 ICMP 3/4를 버리면 → 큰 패킷만 사라지는 PMTU 블랙홀</text>
+<text x="330" y="205" font-size="12" fill="#333" text-anchor="middle">대책: ICMP 3/4 허용 · MSS 클램핑 · PLPMTUD(RFC 8899)</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 170" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="m1f5fa8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker><marker id="m2a7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker><marker id="m555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555555"/></marker></defs>
+<rect width="660" height="170" fill="#ffffff"/>
+<rect x="10" y="60" width="80" height="46" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="50.0" y="87.0" text-anchor="middle" fill="#222" font-weight="700">Down</text>
+<rect x="100" y="60" width="80" height="46" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="140.0" y="87.0" text-anchor="middle" fill="#222" font-weight="700">Init</text>
+<rect x="190" y="60" width="80" height="46" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="230.0" y="87.0" text-anchor="middle" fill="#222" font-weight="700">2-Way</text>
+<rect x="280" y="60" width="90" height="46" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="325.0" y="87.0" text-anchor="middle" fill="#222" font-weight="700">ExStart</text>
+<rect x="380" y="60" width="90" height="46" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="425.0" y="87.0" text-anchor="middle" fill="#222" font-weight="700">Exchange</text>
+<rect x="480" y="60" width="80" height="46" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="520.0" y="87.0" text-anchor="middle" fill="#222" font-weight="700">Loading</text>
+<rect x="570" y="60" width="80" height="46" rx="6" fill="#2a7d4f" stroke="#2a7d4f" stroke-width="1.2"/>
+<text x="610.0" y="87.0" text-anchor="middle" fill="#fff" font-weight="700">Full</text>
+<line x1="90" y1="83" x2="98" y2="83" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<line x1="180" y1="83" x2="188" y2="83" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<line x1="270" y1="83" x2="278" y2="83" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<line x1="370" y1="83" x2="378" y2="83" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<line x1="470" y1="83" x2="478" y2="83" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<line x1="560" y1="83" x2="568" y2="83" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<text x="330" y="30" font-size="13" fill="#1f5fa8" text-anchor="middle">OSPF 이웃 상태 기계 (RFC 2328 §10)</text>
+<text x="330" y="140" font-size="12" fill="#333" text-anchor="middle">Hello(2-Way) → DBD 교환(MTU 불일치 시 ExStart 고착) → LSR/LSU → Full</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="m1f5fa8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker><marker id="m2a7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker><marker id="m555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555555"/></marker></defs>
+<rect width="640" height="280" fill="#ffffff"/>
+<text x="320" y="20" font-size="13" fill="#1f5fa8" text-anchor="middle">cwnd 변화: 슬로 스타트 → 혼잡 회피 → 손실</text>
+<line x1="50" y1="250" x2="620" y2="250" stroke="#555555" stroke-width="1.6" marker-end="url(#m555555)"/>
+<line x1="50" y1="250" x2="50" y2="40" stroke="#555555" stroke-width="1.6" marker-end="url(#m555555)"/>
+<text x="560" y="270" font-size="11" fill="#555">시간(RTT)</text>
+<text x="55" y="50" font-size="11" fill="#555">cwnd</text>
+<text x="0" y="0" font-size="12" fill="#222"></text>
+<line x1="50" y1="250" x2="150" y2="140" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<text x="100.0" y="190.0" text-anchor="middle" font-size="11" fill="#1f5fa8" stroke="#ffffff" stroke-width="3" paint-order="stroke">지수 증가</text>
+<line x1="150" y1="140" x2="300" y2="90" stroke="#2a7d4f" stroke-width="1.6" marker-end="url(#m2a7d4f)"/>
+<text x="225.0" y="110.0" text-anchor="middle" font-size="11" fill="#2a7d4f" stroke="#ffffff" stroke-width="3" paint-order="stroke">선형 증가</text>
+<line x1="300" y1="90" x2="300" y2="170" stroke="#b3261e" stroke-width="1.6" marker-end="url(#mb3261e)"/>
+<text x="306.0" y="134.0" font-size="11" fill="#b3261e" stroke="#ffffff" stroke-width="3" paint-order="stroke">3 dupACK</text>
+<line x1="300" y1="170" x2="450" y2="120" stroke="#2a7d4f" stroke-width="1.6" marker-end="url(#m2a7d4f)"/>
+<line x1="450" y1="120" x2="450" y2="240" stroke="#b3261e" stroke-width="1.6" marker-end="url(#mb3261e)"/>
+<text x="456.0" y="184.0" font-size="11" fill="#b3261e" stroke="#ffffff" stroke-width="3" paint-order="stroke">RTO</text>
+<line x1="450" y1="240" x2="520" y2="170" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+</svg>

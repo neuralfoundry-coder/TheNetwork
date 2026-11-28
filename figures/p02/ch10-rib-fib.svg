@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 240" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="m1f5fa8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker><marker id="m2a7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker><marker id="m555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555555"/></marker></defs>
+<rect width="660" height="240" fill="#ffffff"/>
+<rect x="20" y="30" width="150" height="50" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="95.0" y="51.5" text-anchor="middle" fill="#222" font-weight="700">OSPF</text>
+<text x="95.0" y="66.5" text-anchor="middle" fill="#222">후보 경로</text>
+<rect x="20" y="95" width="150" height="50" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="95.0" y="116.5" text-anchor="middle" fill="#222" font-weight="700">BGP</text>
+<text x="95.0" y="131.5" text-anchor="middle" fill="#222">후보 경로</text>
+<rect x="20" y="160" width="150" height="50" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="95.0" y="181.5" text-anchor="middle" fill="#222" font-weight="700">Static</text>
+<text x="95.0" y="196.5" text-anchor="middle" fill="#222">후보 경로</text>
+<rect x="250" y="80" width="150" height="80" rx="6" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="325.0" y="116.5" text-anchor="middle" fill="#fff" font-weight="700">RIB</text>
+<text x="325.0" y="131.5" text-anchor="middle" fill="#fff">AD·메트릭으로 선택</text>
+<rect x="480" y="80" width="160" height="80" rx="6" fill="#2a7d4f" stroke="#2a7d4f" stroke-width="1.2"/>
+<text x="560.0" y="116.5" text-anchor="middle" fill="#fff" font-weight="700">FIB + 인접성</text>
+<text x="560.0" y="131.5" text-anchor="middle" fill="#fff">ASIC/TCAM</text>
+<line x1="170" y1="55" x2="248" y2="100" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<line x1="170" y1="120" x2="248" y2="120" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<line x1="170" y1="185" x2="248" y2="140" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m1f5fa8)"/>
+<line x1="400" y1="120" x2="478" y2="120" stroke="#2a7d4f" stroke-width="1.6" marker-end="url(#m2a7d4f)"/>
+<text x="439.0" y="115.0" text-anchor="middle" font-size="11" fill="#2a7d4f" stroke="#ffffff" stroke-width="3" paint-order="stroke">다운로드</text>
+<text x="330" y="230" font-size="12" fill="#333" text-anchor="middle">제어 평면(초 단위)  →  데이터 평면(나노초 단위)</text>
+</svg>

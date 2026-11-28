@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="m1f5fa8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker><marker id="m2a7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker><marker id="m555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555555"/></marker></defs>
+<rect width="640" height="230" fill="#ffffff"/>
+<text x="20" y="30" font-size="13" fill="#1f5fa8">목적지 10.1.2.77 에 대한 최장 접두사 일치</text>
+<rect x="20" y="50" width="600" height="30" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="320.0" y="69.0" text-anchor="middle" fill="#222" font-weight="700">0.0.0.0/0  → ISP (AD 1, static)</text>
+<rect x="20" y="85" width="600" height="30" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="320.0" y="104.0" text-anchor="middle" fill="#222" font-weight="700">10.0.0.0/8 → R2 (OSPF 110)</text>
+<rect x="20" y="120" width="600" height="30" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="320.0" y="139.0" text-anchor="middle" fill="#222" font-weight="700">10.1.0.0/16 → R3 (EIGRP 90)</text>
+<rect x="20" y="155" width="600" height="30" rx="6" fill="#2a7d4f" stroke="#2a7d4f" stroke-width="1.2"/>
+<text x="320.0" y="174.0" text-anchor="middle" fill="#fff" font-weight="700">10.1.2.0/24 → R4 (OSPF 110)   ← 선택(가장 긴 /24)</text>
+<text x="20" y="215" font-size="12" fill="#333">규칙: ① 가장 긴 접두사 → ② 관리 거리(AD) → ③ 메트릭 → ④ ECMP</text>
+</svg>
