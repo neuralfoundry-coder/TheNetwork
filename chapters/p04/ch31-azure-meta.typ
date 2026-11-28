@@ -138,6 +138,125 @@ $ az network nic list-effective-nsg -g rg-net -n vm1-nic -o table
 $ az network nic show-effective-route-table -g rg-net -n vm1-nic -o table
 ```
 
+=== Ananta 패킷 흐름 따라가기
+
+#fig("/figures/p04/ch31-ananta.svg", [Ananta 계열 L4 로드밸런서: 라우터 ECMP가 VIP 트래픽을 Mux 풀에 뿌리고, Mux는 IP-in-IP로 DIP 호스트에 전달, 응답은 호스트 에이전트가 DSR로 직접 반환], width: 95%)
+
+Ananta의 동작을 단계별로 보면 "어디서 상태를 가지는가"가 분명해진다.
+
++ *VIP 광고*: Mux들은 BGP로 같은 VIP(/32)를 라우터에 광고한다. 라우터는 ECMP로 패킷을 Mux들에 해시 분산한다. Mux 하나가 죽으면 BGP 세션이 끊겨 자동으로 빠진다.
++ *DIP 선택*: Mux는 5-튜플 해시로 백엔드 DIP를 고르고, 해당 연결을 플로 테이블에 기록한다. 백엔드 집합이 바뀌어도 기존 연결은 같은 DIP로 간다.
++ *캡슐화*: Mux는 원 패킷을 IP-in-IP로 감싸 DIP가 있는 호스트로 보낸다. 바깥 헤더 목적지는 호스트, 안쪽은 그대로 VIP다.
++ *호스트 에이전트*: 호스트(오늘날의 VFP)가 캡슐을 벗기고 VIP→DIP NAT를 수행해 VM에 넘긴다.
++ *DSR 반환*: VM의 응답은 호스트에서 DIP→VIP 역 NAT를 거쳐 Mux를 *거치지 않고* 라우터로 바로 나간다. 응답 트래픽이 요청보다 훨씬 큰 웹 서비스에서 Mux 용량을 크게 아낀다.
++ *SNAT*: 아웃바운드 연결은 호스트가 Ananta 관리자에게 포트 범위를 미리 할당받아 처리한다. 이 "포트 할당" 개념이 오늘날 Azure SNAT 포트 고갈 문제의 뿌리다.
+
+논문에 따르면 이 설계로 Mux는 패킷의 일부(인바운드)만 처리하고, 상태 대부분은 수만 대 호스트에 흩어진다. 수평 확장과 장애 격리는 쉬워지지만, 연결 추적이 Mux와 호스트 양쪽에 걸쳐 있어 Mux 풀 변경 시 일부 연결이 다른 Mux로 해시되는 문제가 남는다. 이를 줄이려 Mux 간 플로 상태 공유와 일관 해싱이 쓰인다. 같은 문제와 해법은 Meta의 Katran, Google의 Maglev에서도 반복된다(35장 참조).
+
+== Azure 가상망을 코드로 다루기
+
+Azure의 내부 계층을 이해했다면 이제 고객 측 구성을 코드로 표현해 보자. 다음은 국내 서비스에서 흔한 "허브-스포크 + NAT Gateway + Private Endpoint" 구성을 Terraform(azurerm 4.x)으로 축약한 것이다.
+
+```hcl
+resource "azurerm_virtual_network" "hub" {
+  name                = "vnet-hub-krc"
+  location            = "koreacentral"
+  resource_group_name = azurerm_resource_group.net.name
+  address_space       = ["10.0.0.0/20"]
+}
+
+resource "azurerm_subnet" "app" {
+  name                 = "snet-app"
+  resource_group_name  = azurerm_resource_group.net.name
+  virtual_network_name = azurerm_virtual_network.hub.name
+  address_prefixes     = ["10.0.1.0/24"]
+  private_endpoint_network_policies = "Enabled"   # PE에도 NSG/UDR 적용
+}
+
+# 아웃바운드 SNAT를 LB 대신 NAT Gateway로: 공인 IP당 64,512 포트
+resource "azurerm_nat_gateway" "egress" {
+  name                    = "ng-app"
+  location                = "koreacentral"
+  resource_group_name     = azurerm_resource_group.net.name
+  sku_name                = "Standard"
+  idle_timeout_in_minutes = 4
+}
+resource "azurerm_subnet_nat_gateway_association" "app" {
+  subnet_id      = azurerm_subnet.app.id
+  nat_gateway_id = azurerm_nat_gateway.egress.id
+}
+
+resource "azurerm_network_security_group" "app" {
+  name                = "nsg-app"
+  location            = "koreacentral"
+  resource_group_name = azurerm_resource_group.net.name
+  security_rule {
+    name                       = "allow-https-from-agw"
+    priority                   = 100
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_address_prefix      = "10.0.2.0/24"   # Application Gateway 서브넷
+    source_port_range          = "*"
+    destination_address_prefix = "*"
+    destination_port_range     = "443"
+  }
+}
+
+# 스토리지를 공용 엔드포인트 대신 VNet 사설 IP로
+resource "azurerm_private_endpoint" "blob" {
+  name                = "pe-st-blob"
+  location            = "koreacentral"
+  resource_group_name = azurerm_resource_group.net.name
+  subnet_id           = azurerm_subnet.app.id
+  private_service_connection {
+    name                           = "psc-blob"
+    private_connection_resource_id = azurerm_storage_account.data.id
+    subresource_names              = ["blob"]
+    is_manual_connection           = false
+  }
+  private_dns_zone_group {
+    name                 = "default"
+    private_dns_zone_ids = [azurerm_private_dns_zone.blob.id]
+  }
+}
+```
+
+각 리소스가 내부 어디에 대응하는지 정리하면 다음과 같다.
+
+#table(
+  columns: (auto, 1fr, 1fr),
+  [리소스], [내부 구현(앞 절 대응)], [흔한 실수],
+  [VNet 피어링], [VFP VNET 레이어 매핑 테이블 확장], [주소 중복, 전이 라우팅 기대(피어링은 비전이)],
+  [NSG], [VFP ACL 레이어], [서비스 태그 대신 IP 하드코딩],
+  [UDR], [VFP 라우팅 레이어], [0.0.0.0/0을 NVA로 보내며 대칭성 깨짐],
+  [NAT Gateway], [호스트 SNAT의 전용 공인 IP 풀], [LB 아웃바운드 규칙과 혼용],
+  [Private Endpoint], [VNet 안 NIC + 서비스 측 Private Link 매핑], [사설 DNS 영역 미연결로 공인 IP 해석],
+)
+
+마지막 행은 국내 현장에서 특히 자주 만나는 문제다. Private Endpoint를 만들어도 `privatelink.blob.core.windows.net` 사설 DNS 영역이 VNet(또는 온프레미스 DNS 전달자)에 연결되지 않으면 클라이언트는 여전히 공인 IP를 받는다. 트래픽이 사설 경로로 갈 거라 믿고 스토리지 방화벽에서 공용 접근을 막는 순간 장애가 난다.
+
+=== Network Watcher로 진단하기
+
+```sh
+# 1) VM에서 목적지까지 다음 홉: UDR·피어링·게이트웨이 중 무엇이 선택되는가
+$ az network watcher show-next-hop -g rg-net --vm vm1 \
+    --source-ip 10.0.1.4 --dest-ip 10.20.0.10 -o table
+
+# 2) IP 흐름 검증: 이 5-튜플을 어떤 NSG 규칙이 허용/거부하는가
+$ az network watcher test-ip-flow -g rg-net --vm vm1 --direction Outbound \
+    --protocol TCP --local 10.0.1.4:50000 --remote 10.20.0.10:443
+
+# 3) 연결 문제 해결: 홉별 지연과 실패 지점
+$ az network watcher test-connectivity -g rg-net --source-resource vm1 \
+    --dest-address st-data.blob.core.windows.net --dest-port 443
+
+# 4) Private Endpoint DNS 확인: privatelink CNAME과 사설 IP가 보여야 정상
+$ nslookup st-data.blob.core.windows.net
+```
+
+`show-next-hop` 은 VFP 라우팅 레이어의 결정을, `test-ip-flow` 는 ACL 레이어의 결정을 그대로 보여 주는 창구라고 생각하면 된다. 문제를 계층별로 쪼개 "주소 해석 → 경로 → 정책 → 목적지" 순으로 확인하는 습관이 진단 시간을 줄인다.
+
 == Meta 데이터센터 패브릭
 
 Meta(당시 Facebook)는 2014년 엔지니어링 블로그 「Introducing data center fabric」(Andreyev)에서 클러스터 중심 설계를 버리고 *Pod 기반 패브릭* 으로 옮긴다고 발표했다. 이전에는 수백 개 랙을 대형 섀시 클러스터 스위치 몇 대로 묶었는데, 클러스터 스위치가 커질수록 공급사가 제한되고 장애 영향 범위가 커졌다.
@@ -303,6 +422,74 @@ router bgp 65010
 
 (커뮤니티 값은 Microsoft 문서의 리전별 BGP 커뮤니티 표에서 최신 값을 확인해야 한다. 위 값은 형식을 보여 주는 예시다.)
 
+=== ExpressRoute 회선 설계 패턴
+
+ExpressRoute 회선 하나는 이미 *두 개의 BGP 세션* (MSEE 기본·보조 라우터)으로 구성된다. 그러나 이 이중화는 같은 피어링 위치, 대개 같은 통신사 회선 안에서의 이중화다. 국내 기업이 흔히 겪는 문제는 "회선은 두 개인데 장애는 동시에 난다"는 것이다.
+
+#table(
+  columns: (auto, 1fr, 1fr),
+  [패턴], [구성], [보호하는 장애],
+  [단일 회선(기본·보조 세션)], [한 피어링 위치, 두 MSEE], [라우터 1대 장애],
+  [두 피어링 위치], [서울·부산 등 서로 다른 위치의 회선 2개], [피어링 위치·통신사 국사 장애],
+  [ExpressRoute + VPN 백업], [VPN Gateway를 낮은 우선순위로 공존], [전용회선 전체 장애(대역은 감소)],
+  [Global Reach], [두 ExpressRoute 회선을 Microsoft 백본으로 연결], [온프레미스 사이트 간 경로를 Azure 백본으로],
+  [FastPath], [게이트웨이를 우회해 VM으로 직접 전달], [게이트웨이 처리량 병목(장애 보호는 아님)],
+)
+
+능동-능동 이중 회선에서는 BFD로 장애 감지 시간을 줄이고, AS-path prepend로 주 경로를 지정한다. Azure 측에서 들어오는 경로의 선호도는 Connection weight로, 나가는 경로는 고객 측 광고 조작으로 제어한다.
+
+```text
+! 고객 라우터: 서울 회선을 주, 부산 회선을 보조로 (사설 피어링)
+router bgp 65010
+ neighbor 10.255.0.1 remote-as 12076         ! 서울 MSEE 기본
+ neighbor 10.255.0.1 fall-over bfd
+ neighbor 10.255.1.1 remote-as 12076         ! 부산 MSEE 기본
+ neighbor 10.255.1.1 fall-over bfd
+ address-family ipv4
+  neighbor 10.255.0.1 route-map PRIMARY-OUT out
+  neighbor 10.255.1.1 route-map BACKUP-OUT out
+  neighbor 10.255.1.1 route-map BACKUP-IN in
+!
+route-map PRIMARY-OUT permit 10
+ match ip address prefix-list ONPREM
+route-map BACKUP-OUT permit 10
+ match ip address prefix-list ONPREM
+ set as-path prepend 65010 65010 65010      ! Azure → 온프레미스는 서울 선호
+route-map BACKUP-IN permit 10
+ set local-preference 90                     ! 온프레미스 → Azure도 서울 선호
+```
+
+```sh
+# Azure 측: 회선이 학습한 경로와 각 피어링 상태 확인
+$ az network express-route list-route-tables -g rg-er -n er-seoul \
+    --path primary --peering-name AzurePrivatePeering -o table
+$ az network express-route get-stats -g rg-er -n er-seoul -o table
+```
+
+주의할 점은 비대칭이다. 방화벽 같은 상태 기반 장비가 경로 중간에 있으면 요청은 서울, 응답은 부산으로 흘러 세션이 끊긴다. 양방향 선호도를 *같은 회선* 으로 맞추는 것이 위 설정의 목적이다.
+
+=== Azure의 AI 망: 고객이 받는 백엔드
+
+Meta가 자체 AI 백엔드를 짓는다면, Azure는 그 백엔드를 VM 형태로 판다. 공식 문서에 따르면 ND H100 v5 시리즈는 VM당 GPU 8개와 GPU당 400 Gb/s NVIDIA Quantum-2 InfiniBand, 합계 3.2 Tb/s의 백엔드 대역을 제공한다. 프런트엔드(VNet) 트래픽은 앞 절의 VFP/MANA 경로를, GPU 간 집합 통신은 별도의 InfiniBand 패브릭을 쓴다. 즉 Meta 논문의 "프런트엔드·백엔드 분리"가 클라우드 상품 구조에도 그대로 드러난다.
+
+#table(
+  columns: (auto, 1fr, 1fr),
+  [구분], [프런트엔드], [백엔드],
+  [물리 망], [Clos 이더넷, VFP·MANA], [InfiniBand(ND 시리즈) 또는 RoCE],
+  [트래픽], [스토리지·API·데이터 적재], [all-reduce 등 집합 통신],
+  [격리 단위], [VNet·NSG], [IB 파티션(P_Key), 테넌트별 할당],
+  [고객 확인 도구], [Network Watcher, 플로 로그], [NCCL 테스트, `ibstat`, `ibv_devinfo`],
+)
+
+```sh
+# ND 계열 VM 안에서 백엔드 상태 점검(개념 예)
+$ ibstat | grep -E "State|Rate"          # 8개 포트 모두 Active, 400 Gb/s 확인
+$ all_reduce_perf -b 1G -e 8G -f 2 -g 8   # 노드 내 NCCL busbw 기준선
+$ mpirun -np 16 -H vm1:8,vm2:8 all_reduce_perf -b 8G -e 8G -g 1   # 노드 간
+```
+
+여기서도 앞의 운영 교훈이 적용된다. 노드 간 busbw가 기준선보다 낮으면 포트 하나가 낮은 속도로 협상되었거나 링크 오류가 있는지부터 본다. 대규모 학습 작업은 가장 느린 링크 하나에 묶인다.
+
 == 운영 지표와 문제 진단
 
 두 회사의 설계를 공부하는 이유는 결국 자기 환경을 진단하기 위해서다. 클라우드 이용자와 자체 GPU 클러스터 운영자가 공통적으로 봐야 할 지표를 정리하면 다음과 같다.
@@ -319,6 +506,24 @@ router bgp 65010
 )
 
 Azure에서 아웃바운드 연결 실패가 간헐적으로 발생하면 가장 먼저 SNAT 포트 고갈을 의심한다. 로드 밸런서 뒤 VM이 공인 IP 없이 외부로 나갈 때 소수의 프런트엔드 IP를 공유하기 때문이다. NAT Gateway를 붙이거나 아웃바운드 규칙에서 프런트엔드 IP를 늘리고, 애플리케이션 측에서 연결을 재사용(keep-alive, 커넥션 풀)하는 것이 해법이다. 이 역시 VFP의 SNAT가 *호스트에서* 수행된다는 구조를 알면 이해가 쉽다.
+
+#practice("국내 사례: 데이터센터 단위 장애와 망 설계")[
+  2022년 10월 판교 데이터센터 화재로 카카오의 주요 서비스가 장시간 중단된 사건은, 국내에서 "데이터센터 하나가 통째로 사라지는" 장애 도메인을 현실로 보여 주었다. 카카오가 이후 공개한 원인 분석과 재발 방지 대책(2022년 12월 발표, if(kakao) 컨퍼런스 발표)의 핵심은 서비스·데이터·운영 도구를 여러 데이터센터에 다중화하고, 장애 대응 도구 자체가 단일 데이터센터에 의존하지 않게 하는 것이었다. 이 장의 관점에서 보면 Meta의 2021년 장애와 같은 교훈이다. 관리·복구 경로(대역 외 관리망, 인증, 내부 DNS)가 서비스망과 같은 장애 도메인에 있으면 복구가 지연된다. 한편 네이버 계열 LY Corporation(舊 LINE)은 사내 프라이빗 클라우드 Verda의 데이터센터 망에 SRv6 기반 멀티테넌시를 도입한 사례를 JANOG 등 공개 행사와 기술 블로그에서 소개했는데, 호스트·스위치 경계에서 테넌트 정보를 캡슐화하는 접근이라는 점에서 VFP·VL2와 같은 계보에 있다. 두 사례 모두 "하이퍼스케일러의 원칙은 수천 대 규모에서도 그대로 적용된다"는 점을 보여 준다.
+]
+
+=== 공개 장애 사례로 보는 운영 위험
+
+두 회사의 대형 장애는 대부분 *소프트웨어로 제어되는 망의 변경 작업* 에서 비롯되었다. 공개된 사후 분석을 요약한다.
+
+#table(
+  columns: (auto, 1fr, 1fr),
+  [사건], [보고된 원인], [교훈],
+  [Meta 2021년 10월 4일], [백본 용량 점검 명령이 DC 간 연결을 모두 끊고, DNS 서버가 BGP 광고를 철회], [감사 도구의 버그 방지, 대역 외 복구 경로],
+  [Azure 2023년 1월 25일], [WAN 라우터 IP 변경 명령이 다수 라우터의 재계산을 유발해 전역 연결 장애], [변경의 폭발 반경 제한, 단계 배포],
+  [Azure Front Door 2025년 10월], [잘못된 구성 변경이 전역 엣지에 배포], [구성 검증과 자동 롤백, 엣지 의존 서비스의 대체 경로],
+)
+
+공통 패턴은 "한 번의 명령이 전역으로 퍼진다"는 것이다. 중앙 컨트롤러와 전역 구성 배포는 효율을 주지만 장애 반경도 전역이 된다. 그래서 두 회사 모두 변경을 지역·링 단위로 나눠 배포하고, 이전 상태로 되돌리는 경로를 변경 시스템과 독립적으로 유지하는 방향을 강조한다. 이용자 입장에서는 Front Door·DNS 같은 전역 엣지 서비스에 대해서도 대체 진입 경로(다른 CDN, 리전 직접 엔드포인트)를 준비하는 것이 같은 원칙의 적용이다.
 
 == 두 회사의 설계 철학 비교
 
@@ -359,5 +564,7 @@ Azure에서 아웃바운드 연결 실패가 간헐적으로 발생하면 가장
   [Edge Fabric이 높은 LOCAL_PREF 경로를 주입하는 방식의 장점과, 컨트롤러가 오동작했을 때의 위험을 비교하라.],
   [SONiC의 CONFIG_DB·APPL_DB·ASIC_DB 구조가 경로 미설치 장애의 원인 위치를 좁히는 데 어떻게 도움이 되는지 설명하라.],
   [2021년 10월 Meta 장애에서 DNS 서버의 자동 BGP 철회가 피해를 키운 메커니즘을 설명하고, 대안 설계를 제시하라.],
+  [Ananta에서 응답 트래픽이 Mux를 거치지 않는 DSR 구조가 Mux 용량 산정에 주는 영향을, 요청 1 KB·응답 100 KB 웹 서비스로 계산하라.],
+  [Private Endpoint를 만든 뒤에도 클라이언트가 공인 IP로 접속하는 원인을 DNS 관점에서 설명하고 확인 명령을 제시하라.],
   [Meta가 AI 백엔드에서 DCQCN을 쓰지 않을 수 있었던 전제 조건은 무엇인가? 같은 선택을 범용 멀티테넌트 클라우드에 적용하면 어떤 문제가 생기겠는가?],
 )

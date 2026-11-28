@@ -204,9 +204,9 @@ Pod의 `/etc/resolv.conf`에는 `search shop.svc.cluster.local svc.cluster.local
 
 == Ingress에서 Gateway API로
 
-Ingress(2015년 베타, 1.19 GA)는 HTTP 호스트·경로 기반 라우팅을 표준화했지만 표현력이 부족했다. 헤더 기반 라우팅, 가중치 분배, TCP/UDP, gRPC 같은 기능은 모두 컨트롤러별 어노테이션(`nginx.ingress.kubernetes.io/...`)으로 흩어졌고, 같은 YAML이 컨트롤러를 바꾸면 동작하지 않았다. 게다가 가장 널리 쓰인 ingress-nginx 프로젝트는 2025년 CVE-2025-1974(IngressNightmare, 인증 없이 어드미션 웹훅을 통해 원격 코드 실행) 등 심각한 취약점을 겪은 뒤, 쿠버네티스 SIG Network가 2026년 3월 유지 보수 종료를 발표했다. 신규 구축이라면 Gateway API를 기본으로 고려해야 하는 이유다.
+Ingress(2015년 베타, 1.19 GA)는 HTTP 호스트·경로 기반 라우팅을 표준화했지만 표현력이 부족했다. 헤더 기반 라우팅, 가중치 분배, TCP/UDP, gRPC 같은 기능은 모두 컨트롤러별 어노테이션(`nginx.ingress.kubernetes.io/...`)으로 흩어졌고, 같은 YAML이 컨트롤러를 바꾸면 동작하지 않았다. 게다가 가장 널리 쓰인 ingress-nginx 프로젝트는 2025년 CVE-2025-1974(IngressNightmare, 인증 없이 어드미션 웹훅을 통해 원격 코드 실행) 등 심각한 취약점을 겪은 뒤, 쿠버네티스 SIG Network와 보안 대응 위원회는 2025년 11월 유지 보수 인력 부족을 이유로 프로젝트 은퇴를 발표했고, 최선 노력(best-effort) 유지 보수는 2026년 3월로 끝났다. 이후에는 보안 패치도 나오지 않는다. 2026년 1월 운영 위원회는 별도 성명에서 "대체 구현 중 그대로 끼워 넣을 수 있는(drop-in) 것은 없다"고 경고했다. F5가 만드는 상용 NGINX Ingress Controller는 이와 별개 프로젝트다. 신규 구축이라면 Gateway API를 기본으로 고려해야 하는 이유다.
 
-Gateway API는 2023년 10월 v1.0 GA를 맞았고 이후 v1.2–v1.4로 이어지며 GRPCRoute, BackendTLSPolicy 등을 표준 채널로 승격시켰다. 핵심 설계는 *역할 분리* 다.
+Gateway API는 2023년 10월 v1.0 GA를 맞았고 이후 v1.1(2024, GRPCRoute 표준화), v1.4(2025년 10월, BackendTLSPolicy 표준화), v1.5(2026년 2월, ListenerSet·TLSRoute 표준화, ReferenceGrant의 v1 승격)로 이어지며 실험 채널 기능을 차례로 표준 채널로 옮겼다. 핵심 설계는 *역할 분리* 다.
 
 #fig("/figures/p04/ch34-gateway.svg", [Gateway API의 역할 분리. 인프라 제공자, 클러스터 운영자, 애플리케이션 개발자가 각자의 리소스를 소유한다.], width: 90%)
 
@@ -353,6 +353,267 @@ networking:
   serviceSubnet: 10.96.0.0/16,fd00:10:96::/112
 ```
 
+== 패킷 한 개의 일생: Pod에서 Service를 거쳐 다른 노드의 Pod까지
+
+지금까지 본 부품을 하나의 요청으로 꿰어 보자. 노드 A의 `web` Pod(10.244.1.7)가 `http://orders.shop/` 을 호출하고, 실제 백엔드는 노드 B의 Pod(10.244.2.9:8080)라고 하자. CNI는 VXLAN 오버레이를 쓰는 Flannel 또는 Calico VXLAN 모드, kube-proxy는 iptables 모드를 가정한다.
+
++ *이름 해석* : glibc 리졸버가 `/etc/resolv.conf`의 `search shop.svc.cluster.local svc.cluster.local cluster.local` 과 `ndots:5` 때문에 `orders.shop.shop.svc.cluster.local` 부터 차례로 질의한다. 두 번째 시도 `orders.shop.svc.cluster.local` 에서 CoreDNS가 ClusterIP 10.96.40.12를 돌려준다. A와 AAAA를 동시에 묻기 때문에 실패 시도마다 질의가 두 개씩 생긴다.
++ *소켓 연결* : 커널이 SYN을 만든다. 목적지는 10.96.40.12:80이다. 이 주소는 어떤 인터페이스에도 없다.
++ *veth 통과* : Pod의 `eth0` 은 veth 쌍의 한쪽이며 반대쪽은 노드 루트 네임스페이스의 `vethXXXX` 다. 패킷은 노드의 netfilter `PREROUTING` 훅에 들어간다.
++ *DNAT* : `KUBE-SERVICES` → `KUBE-SVC-…` → 확률 규칙으로 고른 `KUBE-SEP-…` 체인에서 목적지가 10.244.2.9:8080으로 바뀐다. conntrack 항목이 생기고, 이후 같은 흐름의 패킷은 규칙을 다시 타지 않는다.
++ *라우팅* : 노드 A의 라우팅 표에서 10.244.2.0/24는 `flannel.1` 장치(또는 `vxlan.calico`) 경유로 노드 B(192.168.10.12)에 있다. 커널 VXLAN 장치가 원래 프레임을 UDP 8472(Flannel 기본) 또는 4789로 감싼다. 바깥 헤더는 노드 A → 노드 B다.
++ *언더레이* : 물리 스위치와 클라우드 VPC는 노드 간 UDP 패킷만 본다. 바깥 헤더 50바이트가 붙으므로 Pod MTU가 1450이어야 단편화가 없다.
++ *디캡슐레이션* : 노드 B의 VXLAN 장치가 바깥 헤더를 벗기고, `cni0` 브리지 또는 호스트 라우트를 통해 목적지 Pod의 veth로 보낸다.
++ *응답* : 응답 패킷의 출발지는 10.244.2.9:8080이다. 노드 A로 돌아오면 conntrack이 역변환(un-DNAT)해 출발지를 10.96.40.12:80으로 되돌린다. 클라이언트 소켓은 자기가 연결한 주소에서 응답이 왔다고 믿는다.
+
+마지막 단계가 중요하다. 역변환은 *요청이 DNAT된 노드* 의 conntrack에서만 일어난다. 그래서 비대칭 경로(응답이 다른 노드로 빠져나가는 경우)가 생기면 클라이언트는 낯선 출발지 주소의 SYN-ACK를 받고 RST로 끊는다. 직접 라우팅 모드에서 노드 간 소스 검증(AWS의 source/dest check, 물리망의 uRPF)을 끄지 않아 생기는 "가끔 연결이 안 되는" 장애의 단골 원인이다.
+
+각 단계는 명령 하나로 확인할 수 있다.
+
+```sh
+# 1) DNS: Pod 안에서 실제 질의 순서를 본다
+$ kubectl debug -it web-7d9c -n shop --image=nicolaka/netshoot -- \
+    dig +search +showsearch orders A
+# 2) Service와 엔드포인트
+$ kubectl get svc orders -n shop -o wide
+$ kubectl get endpointslice -n shop -l kubernetes.io/service-name=orders \
+    -o jsonpath='{range .items[*].endpoints[*]}{.addresses[0]} {.conditions.ready}{"\n"}{end}'
+# 3) 노드 A에서 DNAT 규칙과 conntrack 항목
+$ sudo iptables -t nat -S KUBE-SERVICES | grep 10.96.40.12
+$ sudo conntrack -L -d 10.96.40.12 -p tcp --dport 80
+# 4) 노드 간 캡슐화 패킷 (바깥 헤더 확인)
+$ sudo tcpdump -ni eth0 'udp port 8472 or udp port 4789' -c 5
+# 5) 목적지 Pod의 veth 찾기
+$ kubectl get pod -n shop -o wide | grep 10.244.2.9
+$ sudo ip route get 10.244.2.9
+```
+
+nftables 모드라면 3번이 `sudo nft list chain ip kube-proxy services`, Cilium kube-proxy 대체 모드라면 `cilium-dbg service list`와 `cilium-dbg bpf lb list` 로 바뀐다(35장). 도구는 달라도 "이름 → 가상 IP → 실제 엔드포인트 → 캡슐화 → 역변환"이라는 다섯 단계 사고 틀은 같다.
+
+== MTU, 캡슐화, 그리고 숫자 계산
+
+쿠버네티스 네트워크 장애의 상당수는 MTU에서 시작한다. 작은 요청은 잘 되는데 큰 응답만 멈추거나, TLS 핸드셰이크(인증서 체인이 커서 수 KB)가 중간에 걸리는 증상이 전형적이다. 원인은 캡슐화 오버헤드와 PMTUD 실패의 조합이다. 바깥 경로의 방화벽이 ICMP "Fragmentation Needed"(IPv6는 Packet Too Big)를 막으면 송신자는 패킷이 너무 크다는 사실을 끝내 알지 못한다(블랙홀 라우터).
+
+#table(
+  columns: (auto, auto, auto, 1fr),
+  [캡슐화], [오버헤드(IPv4 바깥)], [언더레이 1500일 때 Pod MTU], [비고],
+  [없음(직접 라우팅, BGP)], [0], [1500], [Calico BGP, Cilium native routing, AWS VPC CNI],
+  [IPIP], [20], [1480], [Calico IPIP 모드],
+  [VXLAN], [50], [1450], [Flannel, Calico VXLAN, Cilium 기본],
+  [Geneve], [50 + 옵션], [1450 이하], [Cilium·OVN, 옵션 길이에 따라 감소],
+  [WireGuard], [60(IPv4)/80(IPv6)], [1420 내외], [노드 간 암호화],
+  [VXLAN + WireGuard], [110 이상], [1390 이하], [이중 캡슐화, 피해야 할 조합],
+  [IPsec ESP(터널, AES-GCM)], [약 50–73], [1420 내외], [알고리즘·패딩에 따라 변동],
+)
+
+클라우드는 사정이 또 다르다. AWS VPC 내부는 점보 프레임(MTU 9001)을 지원하지만 인터넷 게이트웨이, VPN, 리전 간 피어링 구간은 1500(일부 1460 이하)이다. GCP VPC 기본 MTU는 1460이며 1500~8896으로 바꿀 수 있다. 따라서 "노드 NIC MTU를 확인하고, 그보다 캡슐화 오버헤드만큼 작게 Pod MTU를 잡는다"가 원칙이며, 대부분의 CNI는 설치 시 노드 MTU를 자동 감지한다. 문제는 자동 감지가 틀리는 경우, 예를 들어 노드는 9001이지만 클러스터 밖으로 나가는 경로 어딘가가 1500인 경우다. 이때는 TCP MSS 클램핑(`iptables -t mangle -A FORWARD -p tcp --tcp-flags SYN,RST SYN -j TCPMSS --clamp-mss-to-pmtu`)이나 CNI의 MTU 고정 설정으로 해결한다.
+
+```sh
+# 경로 MTU를 직접 측정: DF 비트를 켜고 크기를 줄여 가며 ping
+$ kubectl exec -it dbg -- ping -M do -s 1422 10.244.2.9   # 1422+28 = 1450
+$ kubectl exec -it dbg -- ping -M do -s 1472 10.244.2.9   # 1500: 오버레이라면 실패해야 정상
+# Pod와 노드의 MTU 비교
+$ kubectl exec dbg -- ip link show eth0 | grep -o 'mtu [0-9]*'
+$ ip link show flannel.1 | grep -o 'mtu [0-9]*'
+```
+
+== conntrack과 DNS: 5초 지연의 정체
+
+2018년 무렵 여러 회사가 비슷한 장애를 보고했다. 클러스터 안의 DNS 조회가 *가끔 정확히 5초* 걸린다는 것이다. 5초는 glibc 리졸버의 기본 재시도 타임아웃이다. 원인은 리눅스 conntrack의 경쟁 조건이었다.
+
+glibc는 A와 AAAA 질의를 *같은 UDP 소켓에서 거의 동시에* 보낸다. 두 패킷은 출발지 포트·목적지(ClusterIP:53)가 같으므로 같은 conntrack 튜플을 쓴다. 그런데 서로 다른 CPU에서 동시에 처리되면 둘 다 "새 흐름"으로 판단되어 각자 DNAT 대상을 고르고, 나중에 conntrack 테이블에 확정(confirm)하는 단계에서 한쪽이 충돌로 버려진다. `conntrack -S` 의 `insert_failed` 카운터가 증가하는 것이 증거다. 버려진 질의는 응답이 오지 않아 5초 뒤 재시도된다. 이 문제는 Weaveworks와 XING 엔지니어링 블로그 등의 분석으로 널리 알려졌고, 커널 5.0 전후의 패치로 상당 부분 완화됐지만 DNAT 대상이 여러 개일 때의 경쟁은 완전히 사라지지 않았다.
+
+#fig("/figures/p04/ch34-dns-race.svg", [conntrack 경쟁으로 인한 DNS 5초 지연과 NodeLocal DNSCache의 우회 경로], width: 95%)
+
+대응책은 층위별로 여러 가지다.
+
+#table(
+  columns: (auto, 1fr, auto),
+  [대응], [원리], [부작용],
+  [`options single-request-reopen`], [A·AAAA를 다른 소켓(다른 출발지 포트)으로 보내 튜플 충돌을 피한다. glibc 전용, musl(Alpine)은 무시], [질의 지연 소폭 증가],
+  [`ndots` 낮추기(예: 2)], [search 도메인 시도 횟수를 줄여 질의 자체를 줄인다], [짧은 내부 이름이 FQDN으로 먼저 해석될 수 있음],
+  [FQDN 끝에 점(`orders.shop.svc.cluster.local.`)], [search 목록을 건너뛴다], [애플리케이션 설정 변경 필요],
+  [NodeLocal DNSCache], [노드마다 캐시 DaemonSet을 링크 로컬 IP(169.254.20.10)에 두고, Pod→캐시 구간은 DNAT·conntrack 없이(NOTRACK) 처리. 캐시→CoreDNS는 TCP로 업그레이드], [DaemonSet 운영 부담, 노드 장애 시 해당 노드 DNS 중단],
+  [eBPF 데이터 플레인], [소켓 수준에서 ClusterIP를 바꿔 conntrack DNAT 경쟁 자체를 없앰(35장)], [CNI 교체 필요],
+)
+
+```yaml
+# Pod 단위로 DNS 동작 조정
+spec:
+  dnsConfig:
+    options:
+    - name: ndots
+      value: "2"
+    - name: single-request-reopen
+    - name: timeout
+      value: "2"
+```
+
+conntrack은 DNS 말고도 자주 문제를 일으킨다. 대규모 노드의 `nf_conntrack_max` 기본값(메모리 비례)이 부족하면 `nf_conntrack: table full, dropping packet` 커널 메시지와 함께 새 연결이 무작위로 실패한다. kube-proxy는 시작 시 `--conntrack-max-per-core`(기본 32768)에 CPU 수를 곱해 값을 올리지만, 짧은 연결을 폭발적으로 만드는 워크로드(메트릭 수집기, 서버리스형 배치)에서는 부족하다. UDP 흐름의 conntrack 항목은 응답이 없으면 기본 30초 동안 남는데, 엔드포인트가 바뀐 뒤에도 옛 DNAT 항목이 남아 *죽은 Pod로 계속 UDP를 보내는* 문제도 있다. kube-proxy는 엔드포인트 삭제 시 해당 UDP 항목을 지우지만, 외부 도구가 만든 규칙에는 적용되지 않는다.
+
+```sh
+$ sudo sysctl net.netfilter.nf_conntrack_count net.netfilter.nf_conntrack_max
+$ sudo conntrack -S | awk '{for(i=1;i<=NF;i++) if($i~/insert_failed|drop|early_drop/) print $1,$i}'
+$ sudo conntrack -D -p udp --orig-dst 10.96.0.10   # 문제 시 DNS 관련 항목 정리
+```
+
+== 트래픽 분배와 토폴로지
+
+여러 가용 영역(AZ)에 걸친 클러스터에서 Service가 엔드포인트를 무작위로 고르면 요청의 약 2/3가 다른 AZ로 간다(AZ가 셋일 때). 클라우드는 AZ 간 전송에 GB당 요금을 매기고(AWS 기준 양방향 각 0.01달러/GB), 지연도 1ms 남짓 늘어난다. 마이크로서비스가 한 요청에 서비스 10개를 연쇄 호출하면 이 비용과 지연이 누적된다.
+
+쿠버네티스는 이 문제를 여러 차례 다른 방식으로 풀어 왔다. 초기의 `topologyKeys`(1.17 알파)는 폐기됐고, *Topology Aware Routing*(어노테이션 `service.kubernetes.io/topology-mode: Auto`)은 EndpointSlice 컨트롤러가 각 엔드포인트에 존 힌트(`hints.forZones`)를 달아 kube-proxy가 같은 존의 엔드포인트만 쓰게 한다. 다만 존별 CPU 용량이 비례하지 않으면 힌트를 끄는 보수적 휴리스틱 때문에 기대대로 동작하지 않는 경우가 많았다. 더 단순한 대안으로 `spec.trafficDistribution: PreferClose` 필드가 1.31에서 베타로 들어왔고 1.33에서 GA가 됐다. 같은 존에 준비된 엔드포인트가 있으면 그쪽을 우선하고, 없으면 전체로 넘어간다. 부하 균형보다 근접성을 우선한다는 의미이므로, 존 간 Pod 수가 불균형하면 일부 Pod에 부하가 몰린다.
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata: {name: orders, namespace: shop}
+spec:
+  selector: {app: orders}
+  ports: [{port: 80, targetPort: 8080}]
+  trafficDistribution: PreferClose
+---
+# Pod을 존마다 고르게 퍼뜨려 PreferClose의 쏠림을 막는다
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: orders, namespace: shop}
+spec:
+  replicas: 6
+  selector: {matchLabels: {app: orders}}
+  template:
+    metadata: {labels: {app: orders}}
+    spec:
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: topology.kubernetes.io/zone
+        whenUnsatisfiable: DoNotSchedule
+        labelSelector: {matchLabels: {app: orders}}
+      containers:
+      - {name: app, image: registry.example/orders:1.42}
+```
+
+`internalTrafficPolicy: Local` 은 더 강한 형태다. 같은 *노드* 의 엔드포인트만 쓰고, 없으면 트래픽을 버린다. 노드마다 하나씩 있는 DaemonSet(로그 수집 에이전트, NodeLocal DNSCache)을 호출할 때 적합하다.
+
+== IP 주소 계획: 클러스터를 만들기 전에
+
+CNI 선택만큼 되돌리기 어려운 것이 주소 계획이다. 클러스터를 만들고 나면 Pod CIDR과 Service CIDR을 바꾸는 일은 사실상 재구축이다(Service CIDR은 1.33에서 GA가 된 `ServiceCIDR` API로 대역 *추가* 가 가능해졌지만 축소·교체는 여전히 어렵다). 주소 계획에서 따질 항목은 다음과 같다.
+
+#table(
+  columns: (auto, auto, 1fr),
+  [대역], [예시 크기], [고려 사항],
+  [노드(언더레이)], [/20 ~ /16], [VPC·사내망 라우팅 대상. 오토스케일 최대 노드 수 × 여유],
+  [Pod CIDR], [/16 (노드당 /24)], [노드당 최대 Pod 수(기본 110) × 노드 수. 사내망과 겹치지 않아야 직접 라우팅 가능],
+  [Service CIDR], [/16 ~ /20], [클러스터 밖으로 광고되지 않는 가상 대역. 사내 DNS·VPN 대역과 충돌 금지],
+  [LoadBalancer IP 풀], [/24 ~ /26], [온프레미스는 MetalLB·Cilium LB IPAM·BGP로 광고],
+  [멀티 클러스터 여유], [클러스터 수 × 위 합계], [클러스터 간 Pod 직접 통신(Cilium Cluster Mesh, Submariner)은 대역 비중복이 전제],
+)
+
+흔한 실수는 Docker 기본 브리지(172.17.0.0/16)나 사내 VPN 대역과 Pod CIDR이 겹치는 경우, 그리고 여러 클러스터를 모두 같은 `10.244.0.0/16` 으로 만들어 나중에 멀티 클러스터 연결이 불가능해지는 경우다. 클러스터가 하나뿐일 것 같아도 블루/그린 업그레이드용 클러스터, 재해 복구 클러스터가 반드시 생긴다. AWS VPC CNI처럼 Pod가 VPC IP를 직접 쓰는 경우에는 VPC 보조 CIDR(100.64.0.0/10의 CGNAT 대역을 쓰는 사례가 많다)과 *Custom Networking* 으로 Pod 전용 서브넷을 분리하는 설계가 일반적이다.
+
+== AdminNetworkPolicy: 클러스터 관리자의 정책
+
+표준 NetworkPolicy는 네임스페이스 소유자가 쓰는 정책이다. 그래서 "어떤 네임스페이스도 모니터링 시스템의 수집을 막을 수 없다", "모든 네임스페이스는 사내 결제망 대역으로 나갈 수 없다" 같은 *클러스터 전체 규칙* 을 표현하지 못한다. 개발팀이 정책을 실수로 지우거나 넓게 열면 끝이다.
+
+SIG Network의 network-policy-api 하위 프로젝트는 이를 위해 `AdminNetworkPolicy`(ANP)와 `BaselineAdminNetworkPolicy`(BANP)를 만들었다. ANP는 우선순위(`priority`)가 있는 클러스터 범위 리소스이며 `Allow`, `Deny`, `Pass` 세 가지 행동을 갖는다. `Pass`는 "판단을 네임스페이스의 NetworkPolicy에 넘긴다"는 뜻이다. 평가 순서는 ANP → NetworkPolicy → BANP다. 즉 관리자가 반드시 지켜야 할 규칙은 ANP로, 기본값(개발팀이 덮어쓸 수 있음)은 BANP로 둔다. 2025년 이후 이 API는 두 리소스를 통합한 `ClusterNetworkPolicy`(계층 `Admin`/`Baseline`)로 재설계가 진행 중이므로, 도입 전에 사용하는 CNI(OVN-Kubernetes, Calico, Antrea, Cilium 등)가 지원하는 버전을 확인해야 한다.
+
+```yaml
+apiVersion: policy.networking.k8s.io/v1alpha1
+kind: AdminNetworkPolicy
+metadata: {name: deny-payment-net}
+spec:
+  priority: 10
+  subject:
+    namespaces: {}                # 모든 네임스페이스
+  egress:
+  - name: block-card-network
+    action: Deny
+    to:
+    - networks: ["10.200.0.0/16"] # 사내 카드결제망
+  - name: allow-monitoring-scrape
+    action: Allow
+    to:
+    - namespaces:
+        matchLabels: {kubernetes.io/metadata.name: monitoring}
+```
+
+금융권 망분리 요건을 쿠버네티스로 옮길 때 이 계층 구분은 유용하다. 감독 규정이 요구하는 경계(예: 내부 업무망 ↔ 외부 연계망)는 ANP로 고정하고, 서비스 간 세부 허용은 각 팀의 NetworkPolicy로 맡긴다.
+
+== Gateway API 실전: 카나리, 헤더 라우팅, 마이그레이션
+
+Gateway API의 표현력은 실제 배포 패턴에서 드러난다. 다음은 `orders` 서비스의 새 버전에 트래픽 10%를 보내고, 내부 QA 헤더가 붙은 요청은 무조건 새 버전으로 보내는 HTTPRoute다. Ingress 시절에는 컨트롤러마다 다른 어노테이션(`canary-weight`, `canary-by-header`)이 필요했던 기능이다.
+
+```yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata: {name: orders, namespace: shop}
+spec:
+  parentRefs: [{name: public-gw, namespace: infra, sectionName: https}]
+  hostnames: ["api.shop.example"]
+  rules:
+  - matches:
+    - path: {type: PathPrefix, value: /orders}
+      headers: [{name: x-qa-canary, value: "1"}]
+    backendRefs: [{name: orders-v2, port: 80}]
+  - matches:
+    - path: {type: PathPrefix, value: /orders}
+    filters:
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        add: [{name: x-route, value: gw}]
+    backendRefs:
+    - {name: orders-v1, port: 80, weight: 90}
+    - {name: orders-v2, port: 80, weight: 10}
+    timeouts: {request: 10s, backendRequest: 3s}
+```
+
+gRPC 서비스는 `GRPCRoute`로 서비스·메서드 단위 매칭을 하고, 백엔드까지 TLS를 다시 거는 경우(금융권의 구간 암호화 요건)는 `BackendTLSPolicy`로 CA와 SNI를 지정한다.
+
+```yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: BackendTLSPolicy
+metadata: {name: orders-tls, namespace: shop}
+spec:
+  targetRefs: [{group: "", kind: Service, name: orders-v1}]
+  validation:
+    caCertificateRefs: [{group: "", kind: ConfigMap, name: internal-ca}]
+    hostname: orders.shop.svc
+```
+
+상태 확인도 표준화되어 있다. 라우트가 붙지 않으면 `kubectl describe httproute`의 `status.parents[].conditions`에 `Accepted=False`와 이유(`NotAllowedByListeners`, `NoMatchingParent`)가, 백엔드 참조가 틀리면 `ResolvedRefs=False`(`RefNotPermitted`, `BackendNotFound`)가 남는다. 어노테이션 방식에서는 컨트롤러 로그를 뒤져야 알 수 있던 정보다.
+
+=== ingress-nginx에서 옮겨 가기
+
+ingress-nginx 은퇴 이후 많은 조직이 이전 작업을 했다. 실무 순서는 대체로 다음과 같다.
+
++ *재고 조사* : 클러스터의 모든 Ingress와 사용 중인 어노테이션을 뽑는다. `kubectl get ingress -A -o json | jq -r '.items[].metadata.annotations | keys[]' | sort | uniq -c | sort -rn` 한 줄이면 어떤 기능에 의존하는지 보인다. `configuration-snippet`, `server-snippet` 같은 임의 NGINX 설정 삽입은 어떤 대체재에도 그대로 옮겨지지 않으므로 별도 목록으로 관리한다.
++ *변환 초안* : SIG Network의 `ingress2gateway` 도구로 Ingress를 Gateway·HTTPRoute로 변환한다. 리다이렉트, 재작성, 가중치 같은 표준 기능은 대부분 자동 변환되고, 인증·속도 제한 같은 확장 기능은 구현체별 정책 리소스로 수동 작성한다.
++ *병행 운영* : 새 Gateway에 별도 LB IP를 받아 같은 백엔드를 연결하고, DNS 가중치나 상위 LB에서 트래픽을 점진적으로 옮긴다. 응답 헤더·상태 코드·지연 분포를 양쪽에서 비교한다.
++ *정리* : 기존 컨트롤러와 어드미션 웹훅을 제거하고, `IngressClass` 를 삭제해 새 Ingress가 생기지 않도록 어드미션 정책으로 막는다.
+
+#table(
+  columns: (auto, 1fr, 1fr),
+  [ingress-nginx 어노테이션], [Gateway API 대응], [비고],
+  [`rewrite-target`], [HTTPRoute `URLRewrite` 필터], [표준],
+  [`ssl-redirect`], [HTTP 리스너 라우트의 `RequestRedirect`(scheme: https)], [표준],
+  [`canary-weight`], [`backendRefs[].weight`], [표준],
+  [`canary-by-header`], [`matches[].headers`], [표준],
+  [`proxy-read-timeout`], [`timeouts.backendRequest`], [표준],
+  [`auth-url`(외부 인증)], [구현체 정책 또는 v1.4 실험 ExternalAuth 필터], [구현체마다 상이],
+  [`limit-rps`], [구현체 정책(Envoy Gateway `BackendTrafficPolicy` 등)], [비표준],
+  [`configuration-snippet`], [없음], [재설계 필요, 보안상 오히려 이득],
+)
+
+== 멀티 클러스터 서비스
+
+규모가 커지면 클러스터는 하나로 끝나지 않는다. 리전별 클러스터, 장애 격리를 위한 셀(cell) 단위 클러스터, 업그레이드용 블루/그린 클러스터가 생긴다. 이때 "다른 클러스터의 Service를 어떻게 부르는가"가 문제가 된다. SIG Multicluster의 *Multi-Cluster Services API*(MCS, KEP-1645)는 `ServiceExport`와 `ServiceImport` 두 리소스로 이를 표준화한다. 한 클러스터에서 Service를 export하면 같은 *ClusterSet* 의 다른 클러스터에서 `orders.shop.svc.clusterset.local` 이라는 이름으로 접근할 수 있다. GKE Multi-cluster Services, AWS의 Cloud Map 기반 구현, Submariner, Cilium Cluster Mesh가 각자 방식으로 이를 구현한다.
+
+```yaml
+apiVersion: multicluster.x-k8s.io/v1alpha1
+kind: ServiceExport
+metadata: {name: orders, namespace: shop}
+```
+
+멀티 클러스터 연결 방식은 크게 셋이다. (1) Pod 대역을 비중복으로 설계하고 클러스터 간 Pod IP를 직접 라우팅(Cilium Cluster Mesh, Calico BGP), (2) 클러스터 경계에 게이트웨이를 두고 터널로 잇기(Submariner, Istio 동서 게이트웨이), (3) 클러스터를 넘는 호출은 모두 L7 진입점(내부 LB + Gateway)을 거치게 하기다. (1)은 성능이 좋지만 주소 계획이 엄격해야 하고, (3)은 가장 단순하지만 지연과 비용이 늘어난다. 36장의 서비스 메시는 (2)를 mTLS와 함께 제공하는 방법이다.
+
 == 장애 대응 순서
 
 쿠버네티스 네트워크 장애는 계층이 많아 막막해 보이지만, 아래 순서를 지키면 대부분 빠르게 범위가 좁혀진다.
@@ -368,6 +629,8 @@ networking:
   - *토스* 는 SLASH 컨퍼런스와 기술 블로그에서 다수의 쿠버네티스 클러스터를 운영하며 Istio 기반 서비스 메시와 함께 대규모 트래픽을 처리하는 경험을 공유해 왔다. 금융 규제상 망분리 요건 때문에 클러스터·네트워크 경계를 엄격하게 나누고, 내부 트래픽에 mTLS와 정책을 적용하는 방식이 핵심 메시지였다.
   - *당근* 은 기술 블로그에서 EKS 기반 인프라와 Cilium 도입, kube-proxy 대체 경험을 소개했다. AWS VPC CNI의 IP 한도와 서비스 수 증가에 따른 iptables 확장성 문제가 eBPF 데이터 플레인 검토의 계기가 된 것은 업계의 전형적인 경로다.
   - *카카오* 는 if(kakao) 발표 등을 통해 온프레미스 데이터센터에서 대규모 쿠버네티스를 운영하며, 물리 네트워크와 BGP로 연동해 Pod·Service IP를 광고하는 구조를 소개한 바 있다. 2022년 판교 데이터센터 화재 이후에는 멀티 데이터센터 이중화가 클러스터 설계의 전제가 됐다.
+  - *우아한형제들(배민)* 은 우아한기술블로그와 우아콘 발표에서 AWS 기반 쿠버네티스(EKS) 운영과 대형 프로모션 시점의 트래픽 급증 대응을 여러 차례 다뤘다. 진입 계층(ALB·Ingress 컨트롤러)의 사전 확장, 존 간 트래픽 비용, 노드 오토스케일 지연이 반복되는 주제다.
+  - *LINE(현 LY Corporation)* 은 사내 프라이빗 클라우드 Verda 위에서 관리형 쿠버네티스를 제공하며, LINE Engineering 블로그와 LINE DEVELOPER DAY에서 대규모 멀티 테넌트 클러스터의 네트워크 격리와 L4 로드밸런서 설계를 공개해 왔다.
   공통 교훈은 "CNI 선택은 클러스터 생성 후 바꾸기 가장 어려운 결정"이라는 점이다. IPAM 대역, 오버레이 여부, 정책 엔진을 처음부터 물리 네트워크 팀과 함께 설계해야 한다.
 ]
 
@@ -399,4 +662,6 @@ networking:
   [default-deny 정책을 적용한 뒤 애플리케이션이 외부 API 호출에 실패했다. 원인 후보 세 가지와 각각의 확인 명령을 제시하라.],
   [m5.xlarge(ENI 4개, ENI당 IPv4 15개)에서 AWS VPC CNI의 기본 모드와 프리픽스 위임 모드의 최대 Pod 수를 계산하라(프리픽스 모드의 권장 상한 110은 별도로 고려).],
   [Ingress의 어노테이션 방식과 Gateway API의 역할 분리 모델을 멀티 테넌트 보안 관점에서 비교하라. ReferenceGrant가 없다면 어떤 공격이 가능한가?],
+  [VXLAN 오버레이 위에 WireGuard 노드 간 암호화를 켠 클러스터에서 언더레이 MTU가 1500일 때 Pod MTU를 계산하고, 잘못 설정되었을 때 나타나는 증상을 설명하라.],
+  [DNS 조회가 가끔 정확히 5초 걸린다. conntrack 통계와 tcpdump로 원인을 확인하는 절차와 세 가지 완화책의 장단점을 서술하라.],
 )

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker></defs>
+<text x="20" y="24" font-size="13" font-weight="700" fill="#1f5fa8">프라이빗 서브넷에서 S3로 가는 세 가지 경로</text>
+<rect x="20" y="40" width="380" height="300" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="32" y="60" font-weight="700" fill="#1f5fa8">VPC 10.0.0.0/16</text>
+<rect x="40" y="150" width="120" height="70" rx="6" fill="#fff" stroke="#1f5fa8"/>
+<text x="100" y="180" text-anchor="middle" font-weight="700">EC2 / 파드</text><text x="100" y="198" text-anchor="middle" font-size="11">프라이빗 서브넷</text>
+<rect x="230" y="70" width="140" height="50" rx="6" fill="#fff" stroke="#b3261e"/>
+<text x="300" y="92" text-anchor="middle">NAT Gateway</text><text x="300" y="109" text-anchor="middle" font-size="11">퍼블릭 서브넷</text>
+<rect x="230" y="160" width="140" height="50" rx="6" fill="#fff" stroke="#2a7d4f"/>
+<text x="300" y="182" text-anchor="middle">게이트웨이 엔드포인트</text><text x="300" y="199" text-anchor="middle" font-size="11">라우팅 테이블 pl-…</text>
+<rect x="230" y="250" width="140" height="50" rx="6" fill="#fff" stroke="#1f5fa8"/>
+<text x="300" y="272" text-anchor="middle">인터페이스 엔드포인트</text><text x="300" y="289" text-anchor="middle" font-size="11">ENI 사설 IP</text>
+<rect x="440" y="60" width="80" height="40" rx="6" fill="#fff" stroke="#1f5fa8"/><text x="480" y="85" text-anchor="middle">IGW</text>
+<rect x="540" y="150" width="80" height="70" rx="6" fill="#1f5fa8"/><text x="580" y="190" text-anchor="middle" fill="#fff" font-weight="700">S3</text>
+<path d="M160,165 L228,100" stroke="#b3261e" stroke-width="2" fill="none" marker-end="url(#r)"/>
+<path d="M370,90 L438,82" stroke="#b3261e" stroke-width="2" fill="none" marker-end="url(#r)"/>
+<path d="M520,85 L560,148" stroke="#b3261e" stroke-width="2" fill="none" marker-end="url(#r)"/>
+<path d="M160,185 L228,185" stroke="#2a7d4f" stroke-width="2" fill="none" marker-end="url(#g)"/>
+<path d="M370,185 L538,185" stroke="#2a7d4f" stroke-width="2" fill="none" marker-end="url(#g)"/>
+<path d="M160,205 L228,270" stroke="#1f5fa8" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M370,275 L560,222" stroke="#1f5fa8" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="430" y="130" font-size="11" fill="#b3261e">① NAT 처리 GB 요금 + 상태 유지</text>
+<text x="420" y="205" font-size="11" fill="#2a7d4f">② 무료, 같은 리전만</text>
+<text x="420" y="290" font-size="11" fill="#1f5fa8">③ 시간+GB, DX·TGW 너머에서도 접근</text>
+</svg>

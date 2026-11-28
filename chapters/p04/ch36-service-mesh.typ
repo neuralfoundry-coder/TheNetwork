@@ -61,7 +61,7 @@ Envoy가 메시의 표준이 된 결정적 이유는 *xDS* 다. 설정을 파일
 
 #fig("/figures/p04/ch36-xds.svg", [istiod가 쿠버네티스 리소스를 감시해 xDS로 변환하고 Envoy에 ADS 스트림으로 전달한다], width: 94%)
 
-ADS가 필요한 이유는 *일관성* 이다. 새 클러스터를 추가하면서 라우트를 바꾸는 경우, 라우트가 먼저 도착하면 존재하지 않는 클러스터를 가리키게 되어 503이 난다. 그래서 Envoy 문서는 "CDS → EDS → LDS → RDS" 순서(make-before-break)를 권장하고, 단일 ADS 스트림이 이를 보장한다. 프로토콜은 *State of the World(SotW)* 방식과 *Delta(Incremental)* 방식이 있다. SotW는 변경 시 해당 타입 전체를 다시 보내므로 엔드포인트가 수만 개인 대형 메시에서는 istiod CPU와 네트워크를 크게 잡아먹는다. Istio는 1.22 무렵부터 Delta xDS를 기본으로 전환해 이 문제를 완화했다. 각 응답에는 `version_info` 와 `nonce` 가 있고, Envoy는 수락(ACK)하거나 검증 실패 시 이전 버전을 유지한 채 NACK를 보낸다. 잘못된 설정이 조용히 적용되지 않는 구조다.
+ADS가 필요한 이유는 *일관성* 이다. 새 클러스터를 추가하면서 라우트를 바꾸는 경우, 라우트가 먼저 도착하면 존재하지 않는 클러스터를 가리키게 되어 503이 난다. 그래서 Envoy 문서는 "CDS → EDS → LDS → RDS" 순서(make-before-break)를 권장하고, 단일 ADS 스트림이 이를 보장한다. 프로토콜은 *State of the World(SotW)* 방식과 *Delta(Incremental)* 방식이 있다. SotW는 변경 시 해당 타입 전체를 다시 보내므로 엔드포인트가 수만 개인 대형 메시에서는 istiod CPU와 네트워크를 크게 잡아먹는다. Istio는 1.22(2024년 5월)부터 Delta xDS를 기본으로 켜서(문제 시 프록시 환경 변수 `ISTIO_DELTA_XDS=false` 로 되돌릴 수 있다) 이 문제를 완화했다. 각 응답에는 `version_info` 와 `nonce` 가 있고, Envoy는 수락(ACK)하거나 검증 실패 시 이전 버전을 유지한 채 NACK를 보낸다. 잘못된 설정이 조용히 적용되지 않는 구조다.
 
 xDS는 이제 Envoy만의 것이 아니다. gRPC 라이브러리 자체가 xDS 클라이언트를 내장해 프록시 없이(proxyless) 메시에 참여할 수 있고, ztunnel도 Istio 전용 xDS 타입(Workload, Authorization)을 받는다. CNCF xDS API 워킹그룹은 이를 범용 데이터 평면 API로 표준화하고 있다.
 
@@ -156,7 +156,7 @@ spec:
 - *ztunnel(zero-trust tunnel)*: 노드마다 DaemonSet으로 하나씩 뜨는 L4 프록시. mTLS 암복호화, SPIFFE 신원 확인, L4 인가 정책, TCP 메트릭만 담당한다. HTTP를 파싱하지 않는다. 초기에는 Envoy 기반이었으나 Istio 팀은 이를 *Rust로 새로 작성* 했다(2023). 용도가 좁고 노드의 모든 파드 트래픽을 처리하는 공유 컴포넌트이므로 메모리 안전성과 작은 공격 표면이 중요했기 때문이다.
 - *waypoint 프록시*: L7 기능이 필요한 네임스페이스나 서비스에만 배포하는 Envoy. 일반 Deployment로 뜨므로 독립적으로 스케일하고 업그레이드할 수 있다. Gateway API의 `Gateway` 리소스(`gatewayClassName: istio-waypoint`)로 선언한다.
 
-앰비언트는 Istio *1.22(2024년 5월)에 베타*, *1.24(2024년 11월)에 GA* 가 됐다. GA 범위는 ztunnel·waypoint·istio-cni를 이용한 단일 클러스터 구성과 핵심 API였고, 이후 릴리스에서 멀티클러스터 지원이 알파·베타로 확장되고 있다. 2025년 이후 신규 도입 사례에서는 앰비언트를 기본으로 검토하는 흐름이 뚜렷하다.
+앰비언트는 Istio *1.22(2024년 5월)에 베타*, *1.24(2024년 11월)에 GA* 가 됐다. GA 범위는 ztunnel·waypoint·istio-cni를 이용한 단일 클러스터 구성과 핵심 API였고, 멀티클러스터 지원은 1.27(2025년 8월) 알파, 1.29(2026년 2월) 베타로 확장됐다(뒤의 멀티클러스터 절). 2025년 이후 신규 도입 사례에서는 앰비언트를 기본으로 검토하는 흐름이 뚜렷하다.
 
 === 트래픽 리다이렉션: 파드 네임스페이스 안의 ztunnel
 
@@ -269,6 +269,65 @@ spec:
   [외부 인가(OPA, 자체 서비스)], [waypoint/게이트웨이의 ext_authz],
 )
 
+=== 인증서의 일생과 회전
+
+워크로드 인증서는 수명이 짧아 자주 바뀐다. 짧은 수명은 키가 유출됐을 때 피해 기간을 줄이지만, 그만큼 발급 경로가 늘 살아 있어야 한다. 그림은 사이드카 모드 기준의 발급·회전 흐름이다. 앰비언트에서는 pilot-agent 자리에 ztunnel이 들어가며, ztunnel은 자기 노드에 뜬 *모든 파드의 신원을 대신* 요청한다. 그래서 istiod는 ztunnel이 요청한 신원이 실제로 그 노드에 스케줄된 파드의 ServiceAccount인지 확인한다(노드 바인딩 검증). 다른 노드의 신원을 사칭하지 못하게 막는 장치다.
+
+#fig("/figures/p04/ch36-cert-flow.svg", [워크로드 인증서 발급과 회전. 에이전트가 키를 만들고 SA 토큰과 함께 CSR을 보내면, istiod가 TokenReview로 검증한 뒤 서명하고 SDS로 Envoy에 전달한다], width: 96%)
+
+#table(
+  columns: (auto, auto, 1fr),
+  [항목], [기본값], [운영 메모],
+  [워크로드 인증서 수명], [24시간], [`SECRET_TTL`(프록시), CA 측 `DEFAULT_WORKLOAD_CERT_TTL`·`MAX_WORKLOAD_CERT_TTL`로 조정],
+  [갱신 시점], [수명의 약 50%], [`SECRET_GRACE_PERIOD_RATIO`. istiod가 12시간 넘게 죽으면 새 파드부터 실패한다],
+  [자체 서명 루트 수명], [10년], [교체 시 신·구 루트를 trust bundle에 함께 넣는 *루트 이중화* 기간을 둔다],
+  [중간 CA(`cacerts`)], [조직 PKI 정책], [만료 30일 전 알림. 만료되면 메시 전체 mTLS가 깨진다],
+)
+
+```sh
+# 이 파드가 실제로 들고 있는 인증서: SPIFFE ID, 만료 시각, 신뢰 루트
+$ istioctl proxy-config secret deploy/cart -n shop
+RESOURCE NAME  TYPE        STATUS  VALID CERT  SERIAL NUMBER   NOT AFTER             NOT BEFORE
+default        Cert Chain  ACTIVE  true        6c1f...e2       2026-11-29T03:12:40Z  2026-11-28T03:10:40Z
+ROOTCA         CA          ACTIVE  true        1a9b...07       2036-03-02T11:20:11Z  2026-03-04T11:20:11Z
+
+# 앰비언트: ztunnel이 대리 보유 중인 신원 목록
+$ istioctl ztunnel-config certificates --node node-a
+CERTIFICATE NAME                               TYPE  STATUS  VALID CERT  NOT AFTER
+spiffe://cluster.local/ns/shop/sa/frontend     Leaf  Available true      2026-11-29T02:58:01Z
+spiffe://cluster.local/ns/shop/sa/cart         Leaf  Available true      2026-11-29T03:01:17Z
+```
+
+=== 최종 사용자 인증: JWT
+
+mTLS가 증명하는 것은 *호출한 워크로드* 의 신원이다. 그 요청이 *어떤 사용자* 를 대신하는지는 별개 문제다. Istio는 `RequestAuthentication` 으로 JWT를 검증하고, 검증된 클레임을 `AuthorizationPolicy` 의 조건으로 쓴다. 주의할 점은 `RequestAuthentication` 만으로는 토큰이 *없는* 요청을 막지 않는다는 것이다. 잘못된 토큰은 거부하지만, 토큰 없는 요청은 통과시킨다. 반드시 `requestPrincipals` 를 요구하는 인가 정책과 짝을 지어야 한다.
+
+```yaml
+apiVersion: security.istio.io/v1
+kind: RequestAuthentication
+metadata: { name: jwt, namespace: shop }
+spec:
+  targetRefs: [{ kind: Gateway, group: gateway.networking.k8s.io, name: shop-gw }]
+  jwtRules:
+  - issuer: "https://auth.example.com"
+    jwksUri: "https://auth.example.com/.well-known/jwks.json"
+    forwardOriginalToken: false
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata: { name: require-jwt, namespace: shop }
+spec:
+  targetRefs: [{ kind: Gateway, group: gateway.networking.k8s.io, name: shop-gw }]
+  action: ALLOW
+  rules:
+  - from: [{ source: { requestPrincipals: ["https://auth.example.com/*"] } }]
+    when:
+    - key: request.auth.claims[scope]
+      values: ["cart:write"]
+```
+
+남북 트래픽(게이트웨이)에서 사용자 토큰을 검증하고, 내부 호출에는 토큰을 전파하지 않거나 짧은 수명의 내부 토큰으로 교환(token exchange)하는 방식이 일반적이다. 외부에서 받은 액세스 토큰을 내부 수십 개 서비스로 그대로 전파하면, 그중 한 서비스의 로그 유출이 곧 사용자 세션 탈취가 된다.
+
 == Linkerd와 다른 구현들
 
 === Linkerd 2.x
@@ -300,6 +359,140 @@ Linkerd는 2018년 2.0에서 Go 기반 제어 평면과 *Rust로 작성한 전�
 *GAMMA(Gateway API for Mesh Management and Administration)* 이니셔티브는 이 같은 API로 *동서(east-west) 메시 트래픽* 도 표현하자는 작업이다. 핵심 아이디어는 앞의 waypoint 예제에서 봤듯이 `HTTPRoute` 의 `parentRefs` 를 `Gateway` 대신 `Service` 로 지정하는 것이다. "이 서비스로 가는 요청에는 이 라우팅 규칙을 적용하라"는 뜻이 된다. 메시 지원은 Gateway API *v1.1(2024년 5월)에서 Standard 채널* 로 승격됐고, Istio·Linkerd·Cilium 등이 적합성(conformance) 테스트를 통과한 구현을 제공한다.
 
 Istio 프로젝트는 신규 사용자에게 VirtualService보다 Gateway API를 권장하며, 앰비언트 waypoint의 L7 정책은 Gateway API를 1급 시민으로 다룬다. 장기적으로 메시 간 이식성의 기반이 될 가능성이 크다. 다만 서킷 브레이커, 장애 주입 같은 고급 기능은 아직 구현별 정책 리소스(예: DestinationRule, BackendTrafficPolicy)에 의존한다.
+
+== 복원력: 타임아웃, 재시도, 이상 감지
+
+메시를 도입하는 두 번째 이유는 *장애가 번지는 방식* 을 플랫폼 차원에서 통제하는 것이다. 여기서 다룰 기능은 모두 Envoy가 구현하며, Istio는 이를 `VirtualService`(또는 HTTPRoute)와 `DestinationRule` 로 노출한다.
+
+=== 타임아웃과 재시도의 산수
+
+호출 체인이 A → B → C 로 세 단계이고 각 단계가 재시도를 3번(최초 포함 최대 4회 시도) 한다면, C가 완전히 죽었을 때 C가 받는 요청은 사용자 요청 하나당 최대 4 × 4 = 16배가 된다. 단계가 하나 늘 때마다 곱해진다. 이것이 *재시도 폭풍* 이다. 그래서 원칙은 다음과 같다.
+
+- 재시도는 체인의 *한 지점* (보통 가장 바깥이나 가장 안쪽)에서만 한다.
+- 재시도 조건을 좁힌다. `connect-failure`, `refused-stream`, `unavailable`(gRPC 14), `reset` 처럼 *요청이 상대에게 처리되지 않았음이 확실한* 경우에 한정하고, 멱등이 아닌 POST의 5xx 재시도는 피한다.
+- 상위 타임아웃은 하위 타임아웃 × 시도 횟수보다 커야 한다. 그렇지 않으면 하위의 재시도가 끝나기 전에 상위가 포기해, 하위는 아무도 기다리지 않는 일을 계속한다.
+- Envoy의 *재시도 예산* 은 동시 진행 중인 요청 대비 재시도 비율(예: 20%)로 상한을 둔다. 장애 시 재시도 트래픽이 정상 트래픽을 넘어서지 못한다.
+
+```yaml
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata: { name: cart, namespace: shop }
+spec:
+  hosts: [cart]
+  http:
+  - timeout: 2s                     # 전체 요청 예산
+    retries:
+      attempts: 2
+      perTryTimeout: 600ms          # 2s > 600ms × 3
+      retryOn: connect-failure,refused-stream,unavailable,reset
+    route: [{ destination: { host: cart, subset: v1 } }]
+---
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata: { name: cart, namespace: shop }
+spec:
+  host: cart
+  trafficPolicy:
+    connectionPool:
+      tcp:  { maxConnections: 200, connectTimeout: 300ms }
+      http: { http2MaxRequests: 1000, maxRequestsPerConnection: 0 }
+    outlierDetection:               # 수동적 헬스 체크 = 서킷 브레이커
+      consecutive5xxErrors: 5
+      interval: 10s
+      baseEjectionTime: 30s
+      maxEjectionPercent: 50
+    loadBalancer:
+      simple: LEAST_REQUEST
+      localityLbSetting: { enabled: true }
+  subsets:
+  - { name: v1, labels: { version: v1 } }
+```
+
+`outlierDetection` 은 능동 헬스 체크가 아니라 *실제 트래픽의 결과* 로 판단한다. 특정 엔드포인트가 연속으로 5xx를 5번 내면 30초 동안 부하분산 풀에서 빼고, 다시 걸리면 제외 시간이 배수로 늘어난다. `maxEjectionPercent` 는 풀이 통째로 비는 사태를 막는 안전장치다. 장애가 엔드포인트 하나가 아니라 공통 의존성(DB) 때문이라면 모든 엔드포인트가 5xx를 낼 것이고, 이때 모두 빼 버리면 남은 엔드포인트에 부하가 몰려 상황이 더 나빠진다. `localityLbSetting` 은 같은 존의 엔드포인트를 우선해 존 간 전송 요금(29장)과 지연을 줄이고, 존 전체가 비정상일 때만 다른 존으로 넘어간다.
+
+=== 응답 플래그로 원인 읽기
+
+메시 안에서 503이 났을 때 가장 먼저 볼 것은 Envoy 접근 로그의 *응답 플래그(response flags)* 다. 같은 503이라도 원인이 전혀 다르다.
+
+#table(
+  columns: (auto, 1fr, 1fr),
+  [플래그], [의미], [흔한 원인],
+  [`UH`], [정상 업스트림 호스트 없음], [모든 엔드포인트가 이상 감지로 빠졌거나 readiness 실패],
+  [`UF`], [업스트림 연결 실패], [대상 포트에 리스너 없음, mTLS 모드 불일치],
+  [`UO`], [업스트림 오버플로(서킷 브레이커)], [`connectionPool` 한도 초과],
+  [`URX`], [재시도·연결 시도 한도 초과], [재시도해도 계속 실패],
+  [`NR`], [라우트 없음], [VirtualService 호스트 오타, xDS 미수렴],
+  [`UC`], [업스트림 연결 종료], [keepalive 타임아웃 불일치(앱이 먼저 끊음)],
+  [`DC`], [다운스트림 연결 종료], [클라이언트가 먼저 포기(상위 타임아웃)],
+  [`UT`], [업스트림 요청 타임아웃], [`timeout`/`perTryTimeout` 초과],
+)
+
+특히 `UC` 로 끝나는 간헐적 503은 메시 도입 직후 가장 흔히 보고되는 문제다. 애플리케이션 서버의 유휴 keepalive 타임아웃(예: Node.js 기본 5초)이 Envoy 커넥션 풀의 유휴 타임아웃(기본 1시간)보다 짧으면, Envoy가 재사용하려던 연결을 앱이 막 닫은 순간 요청이 실패한다. 해법은 `DestinationRule` 의 `idleTimeout` 을 앱보다 짧게 잡거나 앱 쪽 keepalive를 늘리는 것이다.
+
+== 멀티클러스터 메시
+
+리전 장애 대비나 조직 분리를 위해 클러스터를 여럿 두면, 메시도 클러스터 경계를 넘어야 한다. Istio의 멀티클러스터 모델은 두 축으로 나뉜다.
+
+#table(
+  columns: (auto, 1fr, 1fr),
+  [축], [선택지], [의미],
+  [제어 평면], [primary-primary / primary-remote], [클러스터마다 istiod를 두는가, 한 istiod가 원격 클러스터 프록시까지 관리하는가],
+  [네트워크], [단일 네트워크 / 다중 네트워크], [파드 IP가 클러스터 간 직접 라우팅되는가, east-west 게이트웨이를 거쳐야 하는가],
+)
+
+공통 조건은 *같은 루트 CA(또는 같은 trust bundle)* 와 *같은 trust domain 정책* 이다. 서로 다른 CA로 서명된 클러스터끼리는 mTLS가 성립하지 않는다. 각 istiod는 원격 클러스터의 API 서버를 감시할 자격 증명(remote secret)을 받아 엔드포인트를 합친다.
+
+```sh
+# 클러스터 2의 API 접근 정보를 클러스터 1의 istiod에 등록
+$ istioctl create-remote-secret --context=cl2 --name=cl2 \
+    | kubectl apply -f - --context=cl1
+# 다중 네트워크라면 east-west 게이트웨이(15443 또는 HBONE 15008)를 노출
+$ kubectl --context=cl1 label namespace istio-system topology.istio.io/network=net1
+```
+
+앰비언트 멀티클러스터는 *Istio 1.27(2025년 8월)에 알파* 로 처음 들어왔고, *1.29(2026년 2월)에 다중 네트워크 구성이 베타* 가 됐다. 사이드카 모드의 멀티클러스터가 Envoy 간 TLS 패스스루(SNI 기반 15443)를 쓰는 것과 달리, 앰비언트는 HBONE을 *이중으로* 감싼다. 안쪽 HBONE은 출발 워크로드와 목적 워크로드 사이의 종단 mTLS이고, 바깥쪽 HBONE은 출발 ztunnel과 상대 클러스터 east-west 게이트웨이 사이의 터널이다. 게이트웨이는 바깥 터널만 풀고 안쪽은 열어 보지 못하므로 종단 간 신원이 유지된다. 1.28부터는 waypoint가 원격 네트워크로도 라우팅할 수 있다. 베타 공지조차 "아직 프로덕션 용도는 아니다"라고 밝히고 있으므로, 2026년 시점 프로덕션 멀티클러스터는 사이드카 모드가 여전히 안전한 선택이다.
+
+== 디버깅 도구 상자
+
+메시 장애의 대부분은 "설정이 내가 생각한 대로 프록시에 내려갔는가"라는 질문으로 귀결된다. 다음 순서로 좁혀 간다.
+
+```sh
+# 1) 모든 프록시가 최신 설정을 받았는가 (SYNCED / STALE / NOT SENT)
+$ istioctl proxy-status
+NAME                      CLUSTER  CDS     LDS     EDS     RDS     ISTIOD          VERSION
+cart-7d9c5-x2k.shop       cl1      SYNCED  SYNCED  SYNCED  SYNCED  istiod-6f4-9b   1.28.1
+frontend-6b8f4-qq8r.shop  cl1      SYNCED  SYNCED  STALE   SYNCED  istiod-6f4-9b   1.28.1
+
+# 2) 설정 자체의 정적 오류 (호스트 오타, 충돌하는 정책)
+$ istioctl analyze -n shop
+Warning [IST0101] (VirtualService shop/cart) Referenced host not found: "carts"
+
+# 3) 특정 프록시가 아는 라우트·클러스터·엔드포인트
+$ istioctl proxy-config routes deploy/frontend -n shop --name 8080 -o json | jq '.[0].virtualHosts[].name'
+$ istioctl proxy-config endpoints deploy/frontend -n shop --cluster "outbound|8080|v1|cart.shop.svc.cluster.local"
+
+# 4) 앰비언트: ztunnel이 아는 워크로드와 서비스, 그리고 로그
+$ istioctl ztunnel-config workloads --node node-a | grep shop
+$ kubectl logs -n istio-system ds/ztunnel --since=5m | grep -E 'error|denied'
+
+# 5) 이 요청에는 어떤 정책이 적용되는가
+$ istioctl x describe pod cart-7d9c5-x2k -n shop
+```
+
+`STALE` 은 istiod가 보낸 설정을 프록시가 아직 ACK하지 않았거나 NACK했다는 뜻이다. 이때 istiod 로그에서 해당 프록시의 NACK 사유를 찾으면, 대개 잘못된 EnvoyFilter나 지원되지 않는 필드가 원인이다. 접근 로그는 `Telemetry` 리소스로 네임스페이스별로 켜고, 응답 플래그(`%RESPONSE_FLAGS%`)와 업스트림 호스트(`%UPSTREAM_HOST%`)가 반드시 포함되도록 형식을 지정한다.
+
+=== Istio 버전 연대표
+
+#table(
+  columns: (auto, auto, 1fr),
+  [버전], [시기], [네트워크 관점의 주요 변화],
+  [1.0], [2018년 7월], [첫 프로덕션 릴리스],
+  [1.5], [2020년 3월], [Mixer·Citadel·Galley를 단일 바이너리 istiod로 통합],
+  [1.22], [2024년 5월], [앰비언트 베타, Delta xDS 기본 활성화, v1 API 승격],
+  [1.24], [2024년 11월], [앰비언트 GA(단일 클러스터)],
+  [1.27], [2025년 8월], [앰비언트 멀티클러스터 알파],
+  [1.29], [2026년 2월], [앰비언트 다중 네트워크 멀티클러스터 베타],
+)
 
 == 성능과 규모
 
@@ -338,7 +531,7 @@ $ kubectl exec deploy/fortio -n shop -- fortio load -c 64 -qps 1000 -t 60s \
 + *이그레스 통제.* `outboundTrafficPolicy: REGISTRY_ONLY` 와 egress gateway로 외부 호출을 화이트리스트화한다.
 
 #practice("국내 기업의 서비스 메시 운영 공개 사례")[
-  토스는 개발자 컨퍼런스 SLASH에서 Istio 기반 서비스 메시를 대규모로 운영하며 겪은 경험(사이드카 자원 관리, 장애 격리, 트래픽 제어)을 여러 차례 공개했다. 국내 대형 인터넷·커머스 기업들도 기술 블로그와 컨퍼런스(if(kakao), DEVIEW, NHN FORWARD 등)에서 Istio·Envoy 도입 경험을 발표해 왔다. 공개 발표에서 반복되는 교훈은 비슷하다. ① 재시도·타임아웃 기본값을 서비스 팀에 맡기지 말고 플랫폼 팀이 표준 정책으로 제공할 것, ② 사이드카 메모리는 메시 전체 규모에 비례하므로 가시 범위를 반드시 제한할 것, ③ 메시 업그레이드를 카나리 리비전(`istio.io/rev`)으로 단계 진행할 것.
+  토스는 개발자 컨퍼런스 SLASH에서 Istio 운영 경험을 해마다 공개해 왔다. SLASH 21의 인프라 세션은 쿠버네티스(Calico CNI) 위의 Istio 서비스 메시를 액티브-액티브 데이터센터, API 게이트웨이와 함께 토스 인프라의 한 축으로 소개했다. SLASH 22의 토스뱅크 세션 「은행 앱에도 Service Mesh 도입이 가능한가요?」는 규제가 강한 은행 환경에서 메시를 도입하며 정리한 쟁점을 다뤘다. SLASH 23의 「Istio Zero Trust」 세션은 Istio와 mTLS로 클러스터 내부와 외부 연계 구간에 제로 트러스트를 구현한 과정을 설명했다. 세부 수치와 구성은 각 세션 영상(toss.im/slash-21, slash-22, slash-23)을 직접 확인하자. 세 발표를 이어 보면 이 장의 도입 순서, 즉 신원과 mTLS를 먼저 확보하고 인가와 외부 연계 통제를 뒤에 붙이는 흐름이 실제 금융 조직에서 어떻게 진행되는지 볼 수 있다. 국내 대형 인터넷·커머스 기업들도 기술 블로그와 컨퍼런스(if(kakao), DEVIEW, NHN FORWARD 등)에서 Istio·Envoy 도입 경험을 발표해 왔다. 공개 발표에서 반복되는 교훈은 비슷하다. ① 재시도·타임아웃 기본값을 서비스 팀에 맡기지 말고 플랫폼 팀이 표준 정책으로 제공할 것, ② 사이드카 메모리는 메시 전체 규모에 비례하므로 가시 범위를 반드시 제한할 것, ③ 메시 업그레이드를 카나리 리비전(`istio.io/rev`)으로 단계 진행할 것.
 
   국내 금융권에서는 전자금융감독규정과 망분리 환경 때문에 "내부망 구간 암호화"와 "서비스 단위 접근통제 증적"이 메시 도입의 주요 동기가 된다. 이때 감사인에게 제시할 자료는 STRICT mTLS 정책, SPIFFE 신원과 ServiceAccount 매핑표, AuthorizationPolicy 변경 이력(GitOps 커밋), 그리고 거부된 요청의 접근 로그다. 내부 CA 루트를 메시가 아닌 조직 PKI(HSM 보관)에 두는 구성이 일반적이다.
 ]

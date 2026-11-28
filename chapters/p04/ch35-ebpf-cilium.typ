@@ -150,6 +150,78 @@ XDP 프로그램의 반환값은 다섯 가지다.
 
 부착 모드는 세 가지다. *네이티브(driver)* 모드는 드라이버가 XDP를 지원해야 하며(mlx5, ice, i40e, ena, virtio_net 등) 성능이 가장 좋다. *generic* 모드는 `sk_buff` 할당 후에 돌기 때문에 기능 시험용이다. *offload* 모드는 Netronome 같은 SmartNIC 위에서 실행되지만 지원 장비가 드물다. XDP는 기본적으로 수신 경로 전용이며, 송신 쪽 처리는 tc 훅에서 한다.
 
+#fig("/figures/p04/ch35-xdp-actions.svg", [XDP 프로그램의 다섯 가지 판정. sk_buff를 만들기 전에 결정하므로 DROP·TX·REDIRECT는 일반 스택 비용을 전혀 치르지 않는다], width: 94%)
+
+=== 직접 써 보는 XDP 필터
+
+개념을 손에 익히는 가장 빠른 방법은 작은 프로그램을 직접 적재해 보는 것이다. 아래는 차단 목록 맵에 들어 있는 출발지 IPv4 주소의 패킷을 버리고, 버린 개수를 CPU별 카운터에 세는 최소 예제다. 실제 운영 필터(Cloudflare L4Drop, Katran의 앞단)도 뼈대는 같다.
+
+```c
+// xdp_block.c — clang -O2 -g -target bpf -c xdp_block.c -o xdp_block.o
+#include <linux/bpf.h>
+#include <linux/if_ether.h>
+#include <linux/ip.h>
+#include <bpf/bpf_helpers.h>
+#include <bpf/bpf_endian.h>
+
+struct {
+    __uint(type, BPF_MAP_TYPE_LPM_TRIE);      // CIDR 단위 차단
+    __uint(max_entries, 65536);
+    __uint(map_flags, BPF_F_NO_PREALLOC);
+    __type(key, struct { __u32 prefixlen; __u32 addr; });
+    __type(value, __u8);
+} blocklist SEC(".maps");
+
+struct {
+    __uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);  // 잠금 없는 CPU별 카운터
+    __uint(max_entries, 1);
+    __type(key, __u32);
+    __type(value, __u64);
+} drops SEC(".maps");
+
+SEC("xdp")
+int xdp_block(struct xdp_md *ctx)
+{
+    void *data = (void *)(long)ctx->data;
+    void *end  = (void *)(long)ctx->data_end;
+    struct ethhdr *eth = data;
+    if ((void *)(eth + 1) > end) return XDP_PASS;          // 검증기가 요구하는 경계 검사
+    if (eth->h_proto != bpf_htons(ETH_P_IP)) return XDP_PASS;
+    struct iphdr *ip = (void *)(eth + 1);
+    if ((void *)(ip + 1) > end) return XDP_PASS;
+
+    struct { __u32 prefixlen; __u32 addr; } key = { 32, ip->saddr };
+    if (bpf_map_lookup_elem(&blocklist, &key)) {
+        __u32 z = 0; __u64 *c = bpf_map_lookup_elem(&drops, &z);
+        if (c) (*c)++;
+        return XDP_DROP;
+    }
+    return XDP_PASS;
+}
+char LICENSE[] SEC("license") = "GPL";
+```
+
+경계 검사(`(void *)(eth + 1) > end`)를 하나라도 빼면 검증기가 "invalid access to packet" 오류와 함께 적재를 거부한다. 앞 절에서 본 검증기가 실제로 어떻게 안전성을 강제하는지 체감할 수 있는 지점이다. 적재와 맵 조작은 `ip`와 `bpftool`로 충분하다.
+
+```sh
+# 네이티브 모드로 부착 (드라이버 미지원이면 실패 — xdpgeneric 으로 시험)
+$ sudo ip link set dev eth0 xdpdrv obj xdp_block.o sec xdp
+$ sudo bpftool map show | grep -E 'blocklist|drops'
+41: lpm_trie  name blocklist  flags 0x1  key 8B  value 1B  max_entries 65536
+42: percpu_array  name drops  flags 0x0  key 4B  value 8B  max_entries 1
+
+# 203.0.113.0/24 차단: key = prefixlen(32bit LE) + 주소(네트워크 바이트 순서)
+$ sudo bpftool map update id 41 key 24 0 0 0 203 0 113 0 value 1
+$ sudo bpftool map dump id 42          # CPU별 드롭 수
+[{ "key": 0, "values": [{ "cpu": 0, "value": 18211 }, { "cpu": 1, "value": 17940 }, ...] }]
+
+# 해제
+$ sudo ip link set dev eth0 xdpdrv off
+```
+
+이 예제는 운영에 쓰기엔 몇 가지가 빠져 있다. VLAN 태그와 IPv6, IP 옵션을 처리하지 않고, 차단 목록을 갱신하는 제어 프로그램도 없다. 실제 시스템은 libbpf의 *CO-RE(Compile Once – Run Everywhere)* 와 BTF로 커널 버전 간 이식성을 확보하고, 사용자 공간 데몬이 탐지 결과에 따라 맵을 갱신한다. 프로그램 교체는 맵을 고정(pin, `/sys/fs/bpf/…`)해 둔 채 새 프로그램만 원자적으로 바꿔 끼워 상태를 잃지 않게 한다.
+
+
 === tc와 tcx: sk_buff 위의 범용 훅
 
 tc(traffic control) 계층의 `clsact` qdisc에 붙는 BPF 프로그램은 수신(ingress)과 송신(egress) 양쪽에서 `sk_buff`를 보고 수정할 수 있다. 캡슐화·역캡슐화, NAT, 표시(mark), 리다이렉트 등 거의 모든 데이터 경로 기능이 가능해 Cilium, Calico eBPF 모드 등이 이 훅을 주력으로 써 왔다.
@@ -308,7 +380,7 @@ spec:
 Cilium은 노드 간 파드 트래픽을 애플리케이션 수정 없이 암호화하는 두 방식을 제공한다.
 
 - *IPsec*: 커널 XFRM을 사용하며 키는 쿠버네티스 Secret으로 배포한다. FIPS 요건이 있는 환경에서 선택한다.
-- *WireGuard*: 노드마다 키 쌍을 만들어 공개 키를 CiliumNode 리소스로 교환한다. 설정이 단순하고 키 교체가 자동이다. 1.14부터는 노드 자체(host network) 트래픽까지 암호화하는 옵션이 있다.
+- *WireGuard*: 노드마다 키 쌍을 만들어 공개 키를 CiliumNode 리소스로 교환한다. 설정이 단순하고 키 교체가 자동이다. 1.14부터는 노드 자체(host network) 트래픽까지 암호화하는 옵션이 있다. 1.19는 IPsec·WireGuard 모두에 *strict 모드* 를 넣어, 키 교환이 끝나지 않은 노드로 가는 파드 트래픽이 평문으로 새어 나가지 않고 차단되게 했다.
 
 == 관측: Hubble
 
@@ -433,10 +505,91 @@ Google은 2020년 GKE에 Cilium 기반 *Dataplane V2* 를 도입했고, Autopilo
 #practice("국내 기업의 eBPF·Cilium 도입")[
   국내에서도 대규모 쿠버네티스를 운영하는 기업들이 공개 발표로 eBPF 도입 경험을 공유해 왔다. 주로 다음 세 가지가 동기로 언급된다. 첫째, *서비스 수 증가에 따른 iptables 확장성 한계*. 서비스·엔드포인트가 수천 개를 넘으면 kube-proxy 규칙 갱신이 느려지고 CPU를 많이 쓴다. 둘째, *정책 가시성*. 보안 감사에서 "누가 누구와 통신하는가"를 증명해야 하는데, Hubble 흐름 로그가 이를 레이블 단위로 보여 준다. 셋째, *온프레미스 BGP 연동*. 자체 데이터센터에서 LoadBalancer IP를 ToR로 광고하는 일을 MetalLB 없이 CNI 하나로 처리한다.
 
+  공개 자료로 확인되는 출발점도 있다. 2021년 토스의 인프라 소개(SLASH 21, 바이라인네트워크 보도)는 쿠버네티스 CNI로 Calico를, 서비스 메시로 Istio를 쓴다고 밝혔다. 즉 국내 대형 금융 플랫폼조차 2020년대 초에는 iptables 계열 CNI와 사이드카 메시의 조합이 표준이었고, eBPF 데이터 경로는 그 위에서 확장성·관측 문제를 겪은 뒤 검토하는 다음 단계였다. GKE를 쓰는 국내 서비스라면 Autopilot을 선택하는 순간 Cilium 기반 Dataplane V2를 이미 쓰고 있는 셈이다.
+
   국내 클라우드 사업자들도 관리형 쿠버네티스에서 Cilium 계열 CNI를 선택지로 제공하는 추세이며, 금융권처럼 대외 기관이 출발지 IP를 화이트리스트로 관리하는 환경에서는 Egress Gateway 기능이 도입 이유로 자주 꼽힌다. 구체적인 구성과 수치는 각 사의 공개 발표(if(kakao), DEVIEW, NHN FORWARD, KubeCon 국내 세션 등)를 직접 확인하자.
 
   도입 시 공통으로 겪는 함정도 있다. (1) 커널 버전이 낮은 노드(RHEL 8 계열 4.18)에서는 netkit·tcx 같은 최신 기능을 쓸 수 없어 기능 매트릭스를 노드 이미지별로 관리해야 한다. (2) kube-proxy를 제거한 뒤 노드에 남은 `KUBE-*` iptables 규칙을 정리하지 않으면 이중 처리가 일어난다. (3) 보안 장비·IDS가 VXLAN 캡슐화된 트래픽을 해석하지 못하면, 네이티브 라우팅으로 바꾸거나 Hubble 흐름을 SIEM으로 내보내는 방식으로 보완한다.
 ]
+
+== 대역폭, L2, 그리고 버전 관리
+
+=== Bandwidth Manager와 BBR
+
+파드의 송신 대역폭 제한은 원래 CNI 플러그인 체인의 `bandwidth` 플러그인이 tc TBF(token bucket) qdisc로 했다. TBF는 패킷을 큐에 쌓아 두고 토큰이 생기면 내보내는 방식이라, 큐가 길어질수록 지연이 늘고 잠금 경합으로 CPU를 많이 쓴다. Cilium의 *Bandwidth Manager* 는 접근이 다르다. eBPF가 패킷마다 "언제 나가야 하는가"라는 출발 시각(EDT, Earliest Departure Time)을 `skb->tstamp`에 찍고, 물리 NIC의 멀티큐 *fq* qdisc가 그 시각에 맞춰 내보낸다. Google이 자사 호스트 네트워킹에서 쓰는 Carousel(SIGCOMM 2017) 방식을 따른 것이다. 큐 대신 시간표로 속도를 맞추므로 지연과 CPU가 함께 준다.
+
+```yaml
+# Helm values — 파드 송신 제한과 BBR
+bandwidthManager:
+  enabled: true
+  bbr: true          # 파드의 TCP 혼잡 제어를 BBR로 (커널 5.18+ 필요)
+---
+# 파드 쪽은 표준 어노테이션
+metadata:
+  annotations:
+    kubernetes.io/egress-bandwidth: "200M"
+```
+
+BBR(12장)은 원래 컨테이너 네트워크 네임스페이스 안에서 쓰기 어려웠다. 파드에서 나간 패킷이 veth를 넘어 호스트 스택으로 들어가면서 타임스탬프가 지워져, fq가 BBR의 페이싱 정보를 잃었기 때문이다. 커널 5.18에서 네임스페이스 전환 시 출발 시각을 보존하도록 고쳐졌고, Cilium은 이를 이용해 파드별 BBR을 켠다. 인터넷으로 나가는 대용량 전송(영상, 파일 배포)을 다루는 파드라면 손실이 있는 경로에서 처리량 차이가 크다.
+
+=== L2 Announcements: MetalLB 없는 온프레미스 LB
+
+BGP 라우터가 없는 작은 온프레미스 환경에서는 LoadBalancer IP를 ARP(IPv4)·NDP(IPv6)로 광고한다. Cilium 1.14에 도입된 *L2 Announcements* 는 쿠버네티스 Lease로 서비스마다 리더 노드를 뽑고, 리더가 그 IP에 대한 ARP 요청에 응답한다. 리더가 죽으면 Lease가 만료되고 다른 노드가 넘겨받으며 Gratuitous ARP로 스위치의 MAC 테이블을 갱신한다. 장애 전환 시간은 Lease 기간(기본 15초)에 좌우되므로, 수 초 이내 전환이 필요하면 BGP를 쓴다.
+
+```yaml
+apiVersion: cilium.io/v2alpha1
+kind: CiliumL2AnnouncementPolicy
+metadata: { name: lan }
+spec:
+  serviceSelector: { matchLabels: { expose: lan } }
+  nodeSelector:
+    matchExpressions: [{ key: node-role.kubernetes.io/control-plane, operator: DoesNotExist }]
+  interfaces: ["^eth[0-9]+"]
+  loadBalancerIPs: true
+```
+
+=== 릴리스와 커널 요구 사항
+
+Cilium은 대략 6개월마다 마이너 릴리스를 내고, 최근 세 개 마이너 버전을 지원한다. 기능은 커널 버전에 강하게 묶여 있으므로, "어느 Cilium 버전인가"와 "노드 커널이 무엇인가"를 함께 봐야 한다.
+
+#table(
+  columns: (auto, auto, 1fr),
+  [버전], [출시], [이 장과 관련된 변화],
+  [1.14], [2023년 7월], [L2 Announcements, mutual authentication(베타), WireGuard 노드 간 암호화 확대],
+  [1.15], [2024년 1월], [tcx 자동 사용, Gateway API 1.0 지원],
+  [1.16], [2024년 7월], [netkit, BGP v2 API, cilium-envoy 별도 DaemonSet 기본],
+  [1.17], [2025년 2월], [대규모 클러스터 성능·정책 개선 지속],
+  [1.18], [2025년 7월], [IPv6·암호화 오버레이·정책 성능 개선],
+  [1.19], [2026년 2월], [IPsec·WireGuard *strict 모드*(암호화되지 않은 노드 간 파드 트래픽 차단), 멀티풀 IPAM 안정화],
+)
+
+#table(
+  columns: (auto, auto),
+  [기능], [최소 커널(대략)],
+  [Cilium 기본 동작], [5.10 (1.16+ 권장 기준)],
+  [BPF 기반 호스트 라우팅], [5.10],
+  [Bandwidth Manager + BBR], [5.18],
+  [tcx 부착], [6.6],
+  [netkit 장치], [6.8 (Cilium 문서 기준)],
+  [BPF 토큰], [6.9],
+)
+
+같은 클러스터의 노드 풀마다 커널이 다르면 Cilium은 노드별로 가능한 기능만 켠다. 겉으로는 정상이지만 한 노드 풀만 netkit 대신 veth로 동작해 성능이 다른, 진단하기 까다로운 상황이 생긴다. 업그레이드 절차는 다음과 같이 고정해 두는 것이 좋다.
+
+```sh
+# 1) 사전 점검: 새 버전 이미지를 미리 당겨 두고 호환성 확인
+$ helm template cilium cilium/cilium --version 1.19.4 -n kube-system \
+    --set preflight.enabled=true --set agent=false --set operator.enabled=false \
+    > preflight.yaml && kubectl apply -f preflight.yaml
+$ kubectl -n kube-system rollout status ds/cilium-pre-flight-check
+# 2) 기존 값 유지한 채 업그레이드, 한 번에 한 마이너 버전씩
+$ helm upgrade cilium cilium/cilium --version 1.19.4 -n kube-system \
+    --reuse-values --set upgradeCompatibility=1.18
+# 3) 상태와 연결성 검증
+$ cilium status --wait && cilium connectivity test --test-concurrency 4
+```
+
+마이너 버전을 건너뛰는 업그레이드(1.17→1.19)는 지원되지 않는다. `upgradeCompatibility` 는 기본값이 바뀐 옵션을 이전 버전 동작으로 유지해, 업그레이드와 동작 변경을 따로 할 수 있게 해 준다.
 
 == 운영과 디버깅
 

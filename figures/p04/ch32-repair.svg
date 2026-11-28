@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="Pretendard, sans-serif" font-size="12">
+<rect width="680" height="300" fill="white"/>
+<rect x="0" y="150" width="680" height="150" fill="#eef4fb"/>
+<text x="10" y="168" font-size="11" fill="#1f5fa8">해수면</text>
+<line x1="0" y1="150" x2="680" y2="150" stroke="#1f5fa8"/>
+<path d="M0 270 Q170 260 340 275 T680 268" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<g font-size="11" text-anchor="middle">
+<g transform="translate(20,20)"><rect width="140" height="100" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="70" y="22" font-weight="700" font-size="12">① 위치 추정</text><text x="70" y="44">COTDR·HLLB로</text><text x="70" y="60">광 고장 지점</text><text x="70" y="76">PFE 전압으로</text><text x="70" y="92">션트 위치</text></g>
+<g transform="translate(185,20)"><rect width="140" height="100" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="70" y="22" font-weight="700" font-size="12">② 그래플 인양</text><text x="70" y="44">절단 후 한쪽씩</text><text x="70" y="60">선상으로 인양</text><text x="70" y="76">육양국과 시험해</text><text x="70" y="92">건전 구간 확인</text></g>
+<g transform="translate(350,20)"><rect width="140" height="100" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="70" y="22" font-weight="700" font-size="12">③ 선상 접속</text><text x="70" y="44">예비 케이블 삽입</text><text x="70" y="60">광섬유 융착</text><text x="70" y="76">조인트 박스 봉합</text><text x="70" y="92">(1회 12–24시간)</text></g>
+<g transform="translate(515,20)"><rect width="140" height="100" rx="6" fill="#eef4fb" stroke="#2a7d4f"/>
+<text x="70" y="22" font-weight="700" font-size="12" fill="#2a7d4f">④ 바이트 투하</text><text x="70" y="44">수심 2–3배 여분을</text><text x="70" y="60">U자로 내려놓음</text><text x="70" y="76">천해는 ROV 재매설</text><text x="70" y="92">최종 시험 후 복구</text></g>
+</g>
+<g stroke="#1f5fa8" stroke-width="1.5" fill="none"><path d="M160 70 H185"/><path d="M325 70 H350"/><path d="M490 70 H515"/></g>
+<path d="M240 150 L240 262" stroke="#b3261e" stroke-dasharray="4 3"/>
+<text x="248" y="215" font-size="11" fill="#b3261e">그래플 로프</text>
+<circle cx="240" cy="268" r="6" fill="#b3261e"/>
+<text x="240" y="292" text-anchor="middle" font-size="11" fill="#b3261e">고장 지점</text>
+<path d="M470 272 Q500 200 530 272" fill="none" stroke="#2a7d4f" stroke-width="3"/>
+<text x="500" y="195" text-anchor="middle" font-size="11" fill="#2a7d4f">바이트(여분 루프)</text>
+<path d="M210 150 l20 -12 h40 l15 12 z" fill="#1f5fa8"/>
+<text x="300" y="145" font-size="11">수리선</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="Pretendard, sans-serif" font-size="12">
+  <text x="170" y="22" text-anchor="middle" font-weight="700" font-size="13">(가) 시간순 5분 샘플(하루 단위 반복)</text>
+  <line x1="30" y1="240" x2="320" y2="240" stroke="#333"/><line x1="30" y1="40" x2="30" y2="240" stroke="#333"/>
+  <polyline fill="none" stroke="#1f5fa8" stroke-width="1.6" points="30,200 45,210 60,190 75,130 85,95 95,120 105,205 120,212 135,192 150,128 160,92 170,118 180,206 195,210 210,195 225,126 232,60 238,122 250,204 265,208 280,190 295,124 305,90 315,120"/>
+  <text x="232" y="52" text-anchor="middle" font-size="11" fill="#b3261e">짧은 폭주(무료)</text>
+  <line x1="30" y1="98" x2="320" y2="98" stroke="#2a7d4f" stroke-dasharray="5 3"/>
+  <text x="318" y="92" text-anchor="end" font-size="11" fill="#2a7d4f">95퍼센타일</text>
+  <text x="120" y="80" text-anchor="middle" font-size="11">매일 저녁 피크(과금)</text>
+  <text x="175" y="260" text-anchor="middle" font-size="11">시간 →</text>
+  <text x="510" y="22" text-anchor="middle" font-weight="700" font-size="13">(나) 크기순 정렬(8,640개)</text>
+  <line x1="370" y1="240" x2="660" y2="240" stroke="#333"/><line x1="370" y1="40" x2="370" y2="240" stroke="#333"/>
+  <path d="M370,215 C430,210 480,200 520,180 C560,155 590,130 615,98 L630,88 L645,62 L655,50" fill="none" stroke="#1f5fa8" stroke-width="1.6"/>
+  <rect x="615" y="40" width="45" height="200" fill="#b3261e" opacity="0.12"/>
+  <text x="637" y="258" text-anchor="middle" font-size="11" fill="#b3261e">상위 5%</text>
+  <text x="637" y="272" text-anchor="middle" font-size="11" fill="#b3261e">버림(36시간)</text>
+  <line x1="370" y1="98" x2="615" y2="98" stroke="#2a7d4f" stroke-dasharray="5 3"/>
+  <circle cx="615" cy="98" r="4" fill="#2a7d4f"/>
+  <text x="470" y="90" text-anchor="middle" font-size="11" fill="#2a7d4f">청구 기준 = 이 값 × 단가</text>
+  <rect x="380" y="150" width="190" height="56" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="475" y="172" text-anchor="middle" font-size="11">피크를 IX·PNI로 옮기면</text>
+  <text x="475" y="190" text-anchor="middle" font-size="11">곡선 오른쪽이 내려가 요금 감소</text>
+</svg>

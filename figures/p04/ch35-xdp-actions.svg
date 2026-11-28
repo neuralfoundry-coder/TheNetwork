@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <rect x="10" y="120" width="110" height="50" rx="5" fill="#eef4fb" stroke="#1f5fa8"/><text x="65" y="141" text-anchor="middle">NIC RX 링</text><text x="65" y="158" text-anchor="middle" font-size="11">DMA 버퍼</text>
+  <rect x="160" y="110" width="140" height="70" rx="6" fill="#1f5fa8"/><text x="230" y="138" text-anchor="middle" fill="#fff" font-weight="700">XDP 프로그램</text><text x="230" y="156" text-anchor="middle" fill="#fff" font-size="11">xdp_md: data ~ data_end</text><text x="230" y="171" text-anchor="middle" fill="#fff" font-size="11">맵 조회 (차단 목록·LB)</text>
+  <line x1="120" y1="145" x2="158" y2="145" stroke="#1f5fa8" marker-end="url(#a)"/>
+  <rect x="380" y="20" width="250" height="44" rx="5" fill="#fff" stroke="#b3261e"/><text x="505" y="39" text-anchor="middle" fill="#b3261e" font-weight="700">XDP_DROP</text><text x="505" y="55" text-anchor="middle" font-size="11">즉시 버퍼 재활용 · DDoS 필터</text>
+  <rect x="380" y="78" width="250" height="44" rx="5" fill="#fff" stroke="#1f5fa8"/><text x="505" y="97" text-anchor="middle" fill="#1f5fa8" font-weight="700">XDP_TX</text><text x="505" y="113" text-anchor="middle" font-size="11">같은 NIC로 반송 · Katran 캡슐화 후 전달</text>
+  <rect x="380" y="136" width="250" height="44" rx="5" fill="#fff" stroke="#1f5fa8"/><text x="505" y="155" text-anchor="middle" fill="#1f5fa8" font-weight="700">XDP_REDIRECT</text><text x="505" y="171" text-anchor="middle" font-size="11">다른 NIC · CPU(cpumap) · AF_XDP 소켓</text>
+  <rect x="380" y="194" width="250" height="44" rx="5" fill="#eef4fb" stroke="#2a7d4f"/><text x="505" y="213" text-anchor="middle" fill="#2a7d4f" font-weight="700">XDP_PASS</text><text x="505" y="229" text-anchor="middle" font-size="11">sk_buff 할당 → tc → 네트워크 스택</text>
+  <rect x="380" y="252" width="250" height="36" rx="5" fill="#fff" stroke="#888"/><text x="505" y="275" text-anchor="middle" font-size="11">XDP_ABORTED: 오류 · 트레이스포인트 기록 후 드롭</text>
+  <line x1="300" y1="125" x2="378" y2="42" stroke="#b3261e" marker-end="url(#a)"/>
+  <line x1="300" y1="135" x2="378" y2="100" stroke="#1f5fa8" marker-end="url(#a)"/>
+  <line x1="300" y1="148" x2="378" y2="158" stroke="#1f5fa8" marker-end="url(#a)"/>
+  <line x1="300" y1="160" x2="378" y2="216" stroke="#2a7d4f" marker-end="url(#a)"/>
+  <line x1="300" y1="172" x2="378" y2="270" stroke="#888" marker-end="url(#a)"/>
+  <text x="65" y="230" text-anchor="middle" font-size="11" fill="#555">sk_buff 할당 전</text>
+  <text x="65" y="246" text-anchor="middle" font-size="11" fill="#555">= 패킷당 비용 최소</text>
+</svg>
