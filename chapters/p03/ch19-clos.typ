@@ -58,7 +58,7 @@ Leaf–Spine의 규칙은 단 두 줄이다.
   [주 트래픽 가정], [남북(North-South)], [동서(East-West)],
   [루프 방지], [STP, 링크 절반 Blocking], [L3 라우팅 + ECMP, 전 링크 활성],
   [확장 방식], [Scale-up(큰 섀시 교체)], [Scale-out(박스 추가)],
-  [서버 간 홉 수], [위치에 따라 1~5홉], [항상 3홉(3-stage)],
+  [서버 간 홉 수], [위치에 따라 1\~5홉], [항상 3홉(3-stage)],
   [장애 영향], [Agg/Core 한 쌍이 블록 전체], [Spine 1대 = 용량의 1/N],
   [장비 형태], [모듈형 섀시], [1RU/2RU 고정형 박스 중심],
   [L2 확장], [VLAN을 Agg까지 트렁크], [VXLAN 오버레이(20장)],
@@ -118,7 +118,7 @@ Spine 포트 수를 넘어서는 규모가 필요하면 Leaf–Spine 블록 하�
 권장 ASN 배치는 다음과 같다.
 
 - *Spine*: 같은 계층의 Spine은 모두 *같은 ASN* (예: 65000). Spine끼리는 연결이 없으므로, Leaf에서 받은 경로가 다른 Spine을 거쳐 되돌아오는 것을 AS-path 루프 방지가 자연스럽게 막는다(Leaf A → Spine 1 → Leaf B → Spine 2 경로는 65000이 이미 path에 있어 거부).
-- *Leaf*: Leaf마다 *고유 ASN*. 4바이트 사설 ASN 범위(4200000000~4294967294)를 쓰면 수천 대도 여유 있다. MLAG/ESI 쌍의 Leaf 두 대는 같은 ASN을 쓰는 설계도 있으나, 이 경우 `allowas-in` 이 필요해질 수 있어 고유 ASN 쪽이 단순하다.
+- *Leaf*: Leaf마다 *고유 ASN*. 4바이트 사설 ASN 범위(4200000000\~4294967294)를 쓰면 수천 대도 여유 있다. MLAG/ESI 쌍의 Leaf 두 대는 같은 ASN을 쓰는 설계도 있으나, 이 경우 `allowas-in` 이 필요해질 수 있어 고유 ASN 쪽이 단순하다.
 - *5-stage*: Super-Spine 하나의 ASN, Pod별 Spine ASN, Leaf별 ASN.
 
 수렴 속도를 위해 다음을 함께 적용한다.
@@ -213,7 +213,7 @@ ECMP는 패킷마다 경로를 고르면 순서가 뒤섞이므로(TCP 재전송
 
 - *해시 편극(polarization)*: 모든 계층의 스위치가 같은 해시 함수·같은 시드를 쓰면, Leaf에서 Spine 1로 간 플로들이 다음 계층에서도 같은 하위 집합으로만 몰린다. 계층별로 해시 시드(hash seed/offset)를 다르게 설정해 방지한다.
 - *엘리펀트 플로(elephant flow)*: 해시는 플로의 개수를 고르게 나눌 뿐 크기는 모른다. 수십 GB짜리 백업 플로 두 개가 같은 링크에 걸리면 그 링크만 혼잡해진다.
-- *낮은 엔트로피*: GPU 집합 통신은 소수의 거대한 플로(RoCEv2 QP)로 이루어진다. 플로 수가 적으면 해시 충돌 확률이 급격히 커져, 링크 사용률이 이론치의 60~70%에 머무는 일이 흔하다.
+- *낮은 엔트로피*: GPU 집합 통신은 소수의 거대한 플로(RoCEv2 QP)로 이루어진다. 플로 수가 적으면 해시 충돌 확률이 급격히 커져, 링크 사용률이 이론치의 60\~70%에 머무는 일이 흔하다.
 - *링크 장애 시 재해싱*: 경로 하나가 빠지면 전체 플로의 해시 버킷이 재배치될 수 있다. *Resilient hashing* (일관 해싱)은 죽은 경로의 플로만 다른 경로로 옮겨 나머지 플로의 순서를 보존한다. 스테이트풀 방화벽·로드밸런서 클러스터 앞에서 특히 중요하다.
 
 === 해시를 넘어서: 적응형 라우팅과 패킷 스프레이
@@ -238,9 +238,9 @@ AI 패브릭이 등장하면서 해시 ECMP를 보완하는 기법이 빠르게 
 
 GPU 서버 한 대(예: 8-GPU 노드)는 보통 세 종류 이상의 네트워크에 붙는다.
 
-- *프런트엔드 네트워크*: 사용자 요청, 스토리지 접근, 관리. 일반 Leaf–Spine + VXLAN/EVPN, 노드당 100~400G.
+- *프런트엔드 네트워크*: 사용자 요청, 스토리지 접근, 관리. 일반 Leaf–Spine + VXLAN/EVPN, 노드당 100\~400G.
 - *백엔드(스케일아웃) 네트워크*: GPU 간 집합 통신 전용. GPU당 NIC 1개(400G 또는 800G), 1:1 논블로킹, RoCEv2 또는 InfiniBand.
-- *스케일업 네트워크*: 노드(또는 랙) 안의 GPU를 메모리 수준으로 묶는 NVLink/NVSwitch, AMD Infinity Fabric, 그리고 개방형 표준을 지향하는 UALink(1.0 규격 2025년 발표), 이더넷 기반 Broadcom SUE 등.
+- *스케일업 네트워크*: 노드(또는 랙) 안의 GPU를 메모리 수준으로 묶는 NVLink/NVSwitch, AMD Infinity Fabric, 그리고 개방형 표준을 지향하는 UALink(200G 1.0 규격 2025년 4월 발표, 최대 1,024 가속기), 이더넷 기반 Broadcom SUE 등.
 - 그 외 BMC/OOB 관리망.
 
 이 장의 Clos 설계가 가장 극단적으로 적용되는 곳이 백엔드 네트워크다.
@@ -286,7 +286,7 @@ PFC는 양날의 검이다. 혼잡이 상류로 전파되는 *head-of-line block
 - *링크 계층 선택 기능*: Link Level Retry(LLR), Credit-based Flow Control(CBFC) 등.
 - *보안 내장*: 작업(Job) 단위 암호화·인증을 전송 계층에 정의.
 
-물리 계층에서는 *800GbE* 가 2024–2025년 AI 백엔드의 주력이 됐다. IEEE 802.3df(2024년 승인)가 레인당 100G 기반 800G를 표준화했고, 레인당 200G 기반 800G/1.6T는 IEEE 802.3dj에서 표준화가 진행되어 2026년 상반기 완료 목표로 추진되고 있다. 51.2T 스위치는 64×800G, 102.4T 스위치는 64×1.6T 또는 128×800G를 제공한다. 광모듈 전력이 패브릭 전력의 큰 비중을 차지하게 되면서, 리니어 구동 광학(LPO/LRO)과 스위치 칩과 광엔진을 한 패키지에 넣는 *CPO(Co-Packaged Optics)* 가 상용 단계에 들어섰다.
+물리 계층에서는 *800GbE* 가 2024–2025년 AI 백엔드의 주력이 됐다. IEEE 802.3df(2024년 승인)가 레인당 100G 기반 800G를 표준화했고, 레인당 200G 기반 200G–1.6T는 IEEE P802.3dj가 표준화하고 있다. P802.3dj는 2026년 2월 IEEE-SA 스폰서 투표에 들어가 6월 첫 재순환 투표를 통과했지만, 2026년 하반기에도 초안 수정과 일정 연장이 이어져 최종 승인은 아직이다. 그럼에도 200G/레인 SerDes와 1.6T 광모듈은 초안 기준으로 이미 출하되고 있다. 51.2T 스위치는 64×800G, 102.4T 스위치는 64×1.6T 또는 128×800G를 제공한다. 광모듈 전력이 패브릭 전력의 큰 비중을 차지하게 되면서, 리니어 구동 광학(LPO/LRO)과 스위치 칩과 광엔진을 한 패키지에 넣는 *CPO(Co-Packaged Optics)* 가 상용 단계에 들어섰다.
 
 #note("InfiniBand인가, 이더넷인가")[
   2023년까지 대규모 학습 클러스터의 다수는 InfiniBand(NVIDIA Quantum)였다. 이후 Meta가 24K GPU 클러스터 두 개를 하나는 RoCE, 하나는 InfiniBand로 구축해 비교를 공개했고(2024), xAI 등 초대형 클러스터가 이더넷(Spectrum-X)을 택하면서 이더넷의 비중이 빠르게 늘고 있다. 판단 요소는 성능보다 *운영 일원화, 멀티벤더 조달, 프런트엔드와의 기술 통일* 인 경우가 많다.
@@ -492,6 +492,141 @@ l3leaf:
   - *언더레이*: 소규모는 OSPF/IS-IS + iBGP EVPN, 대규모·자동화 성숙 조직은 eBGP(RFC 7938) + BGP Unnumbered.
   - *운영 고려*: 국내 IDC는 상면·전력이 비싸고 GPU 랙은 랙당 수십 kW를 넘으므로, 랙 배치와 케이블 길이(구리 DAC 수 m 한계, AOC·광모듈 비용)가 토폴로지를 사실상 결정한다. 설계 초기에 전력·냉각 팀과 함께 Rail과 Spine 위치를 정하는 것이 비용을 크게 좌우한다.
 ]
+
+== 구성 예 확장: Junos와 EOS의 Unnumbered 언더레이
+
+=== Junos eBGP 언더레이
+
+Junos는 BGP Unnumbered를 IPv6 링크-로컬 자동 발견(`dynamic-neighbor` + `peer-auto-discovery`)으로 구현한다. Leaf 쪽 설정은 다음과 같다.
+
+```
+protocols {
+    router-advertisement {
+        interface et-0/0/48.0;
+        interface et-0/0/49.0;
+    }
+    bgp {
+        group FABRIC {
+            type external;
+            family inet {
+                unicast {
+                    extended-nexthop;
+                }
+            }
+            family inet6 unicast;
+            export EXPORT-LO;
+            multipath multiple-as;
+            bfd-liveness-detection {
+                minimum-interval 300;
+                multiplier 3;
+            }
+            dynamic-neighbor FABRIC-PEERS {
+                peer-auto-discovery {
+                    family inet6 {
+                        ipv6-nd;
+                    }
+                    interface et-0/0/48.0;
+                    interface et-0/0/49.0;
+                }
+            }
+            peer-as-list SPINE-AS;
+        }
+    }
+}
+routing-options {
+    autonomous-system 4200000101;
+    forwarding-table {
+        export ECMP;
+    }
+}
+policy-options {
+    as-list SPINE-AS members 65000;
+    policy-statement ECMP {
+        then {
+            load-balance per-packet;
+        }
+    }
+    policy-statement EXPORT-LO {
+        term lo { from interface lo0.0; then accept; }
+        term rest { then reject; }
+    }
+}
+```
+
+`extended-nexthop` 가 RFC 8950을 켜는 스위치다. `load-balance per-packet` 은 이름과 달리 Junos PFE에서는 *플로 단위* 해시 ECMP를 뜻하며, 역사적 이름이 남은 대표적인 함정이다. 이 정책이 없으면 BGP가 멀티패스를 선택해도 FIB에는 경로 하나만 설치된다. `peer-as-list` 로 Spine ASN만 허용해 "아무 장비나 붙으면 세션이 맺어지는" 문제를 줄인다.
+
+=== EOS의 Unnumbered 피어링
+
+EOS는 `neighbor interface` 구문으로 IPv6 링크-로컬 기반 동적 피어를 지원한다.
+
+```
+! Arista EOS Leaf (BGP Unnumbered)
+ipv6 unicast-routing
+ip routing ipv6 interfaces
+!
+interface Ethernet49/1
+   mtu 9214
+   no switchport
+   ipv6 enable
+!
+router bgp 4200000101
+   router-id 10.0.0.101
+   maximum-paths 8 ecmp 8
+   bgp bestpath as-path multipath-relax
+   neighbor SPINE peer group
+   neighbor SPINE bfd
+   neighbor interface Et49/1-52/1 peer-group SPINE remote-as 65000
+   !
+   address-family ipv4
+      neighbor SPINE activate
+      neighbor SPINE next-hop address-family ipv6 originate
+      network 10.0.0.101/32
+```
+
+`ip routing ipv6 interfaces` 는 IPv4 주소가 없는 인터페이스로도 IPv4 패킷을 라우팅하게 하고, `next-hop address-family ipv6 originate` 가 RFC 8950 광고를 켠다. 문법은 벤더마다 다르지만 개념 요소는 같다. *IPv6 링크-로컬 이웃 발견, 확장 next-hop 기능 협상, 허용 ASN 제한, BFD, 루프백만 광고* 다.
+
+=== 패브릭이 올바르게 섰는지 확인하기
+
+FRR Leaf에서 Spine 4대와 세션이 맺어지고 원격 Leaf 루프백이 4-way ECMP로 설치됐는지 다음과 같이 확인한다.
+
+```
+leaf01# show bgp summary
+IPv4 Unicast Summary:
+BGP router identifier 10.0.0.101, local AS number 4200000101
+Neighbor        V    AS   MsgRcvd MsgSent Up/Down State/PfxRcd PfxSnt
+spine01(swp51)  4 65000      8124    8090 2d01h          130    132
+spine02(swp52)  4 65000      8120    8091 2d01h          130    132
+spine03(swp53)  4 65000      8119    8088 2d01h          130    132
+spine04(swp54)  4 65000      8125    8092 2d01h          130    132
+
+leaf01# show ip route 10.0.0.164/32
+B>* 10.0.0.164/32 [20/0] via fe80::4638:39ff:fe00:51, swp51, 2d01h
+  *                      via fe80::4638:39ff:fe00:52, swp52, 2d01h
+  *                      via fe80::4638:39ff:fe00:53, swp53, 2d01h
+  *                      via fe80::4638:39ff:fe00:54, swp54, 2d01h
+```
+
+IPv4 경로의 next-hop이 `fe80::` 링크-로컬 주소로 표시되는 것이 RFC 8950의 흔적이다. 커널 FIB에는 `ip route show 10.0.0.164` 로 보면 `nexthop via inet6 fe80::...` 형태로 들어간다. 점검 포인트는 세 가지다.
+
+- *PfxRcd 가 모든 Spine에서 같은가*: 한 Spine만 적다면 그 Spine의 다른 Leaf 세션이 끊겼거나 필터가 다르다.
+- *ECMP 경로 수가 Spine 수와 같은가*: 적다면 `multipath-relax`(Leaf마다 ASN이 다를 때 필수) 또는 `maximum-paths` 누락이다.
+- *PfxSnt 가 기대값인가*: Leaf가 루프백 외의 경로(관리망, 서버 서브넷 전체)를 실수로 재분배하고 있지 않은지 본다.
+
+=== 언더레이 수렴을 수치로 검증하기
+
+설계 문서의 "링크 장애 시 1초 이내 수렴" 같은 목표는 실험으로 확인해야 한다. 흔한 방법은 서버 두 대 사이에 고정 속도의 UDP 흐름(예: `iperf3 -u -b 1G -l 1000`, 초당 약 12만 5천 패킷)을 보내 놓고 Spine 링크 하나를 끊은 뒤, 수신 측에서 잃어버린 패킷 수를 속도로 나누는 것이다. 손실 12,500개면 약 100 ms가 끊긴 셈이다. 이때 해시에 따라 끊긴 링크를 타지 않은 흐름은 손실이 0이므로, 흐름을 수십 개(출발지 포트를 바꿔) 동시에 보내 최악값을 봐야 한다.
+
+#table(
+  columns: (auto, auto, 1fr),
+  [장애 감지 수단], [전형적 소요], [비고],
+  [광 신호 손실(LoS) → 인터페이스 다운], [수 ms – 수십 ms], [carrier-delay·debounce 타이머 확인],
+  [BFD 300 ms × 3], [약 900 ms], [링크는 살아 있지만 상대 CPU가 멈춘 경우 대비],
+  [BGP hold timer 기본값], [90 – 180초], [BFD 없이 쓰면 안 되는 이유],
+  [FIB 갱신(ECMP 멤버 제거)], [수 ms – 수백 ms], [경로 수와 ASIC 프로그래밍 방식에 따라 다름],
+)
+
+ECMP 그룹을 하드웨어에서 공유 객체로 관리하는 ASIC은 next-hop 하나를 빼는 동작이 경로 수와 무관하게 빠르다(BGP PIC와 같은 원리). 반대로 경로마다 next-hop을 따로 프로그래밍하면 Leaf 수천 대 규모에서 수 초가 걸릴 수 있으므로, 장비 선정 시 이 항목을 반드시 시험한다.
+
 
 == 요약
 

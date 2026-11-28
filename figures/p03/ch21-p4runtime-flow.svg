@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Pretendard, sans-serif" font-size="12">
+  <defs>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker>
+    <marker id="l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker>
+  </defs>
+  <text x="320" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">P4Runtime 세션과 쓰기 흐름</text>
+  <rect x="60" y="36" width="140" height="30" rx="5" fill="#1f5fa8"/><text x="130" y="56" text-anchor="middle" fill="#fff" font-weight="700">컨트롤러</text>
+  <rect x="440" y="36" width="140" height="30" rx="5" fill="#2a7d4f"/><text x="510" y="56" text-anchor="middle" fill="#fff" font-weight="700">스위치(P4Runtime 서버)</text>
+  <line x1="130" y1="66" x2="130" y2="345" stroke="#999" stroke-dasharray="4 3"/>
+  <line x1="510" y1="66" x2="510" y2="345" stroke="#999" stroke-dasharray="4 3"/>
+  <rect x="215" y="74" width="210" height="18" rx="3" fill="#eef4fb"/><text x="320" y="87" text-anchor="middle" font-size="11">① StreamChannel (양방향 gRPC 스트림)</text>
+  <line x1="130" y1="104" x2="508" y2="104" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#r)"/><text x="320" y="99" text-anchor="middle">MasterArbitrationUpdate(election_id=1)</text>
+  <line x1="510" y1="128" x2="132" y2="128" stroke="#2a7d4f" stroke-width="1.6" marker-end="url(#l)"/><text x="320" y="123" text-anchor="middle">status OK → primary 확정</text>
+  <rect x="215" y="138" width="210" height="18" rx="3" fill="#eef4fb"/><text x="320" y="151" text-anchor="middle" font-size="11">② 파이프라인 설치</text>
+  <line x1="130" y1="170" x2="508" y2="170" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#r)"/><text x="320" y="165" text-anchor="middle">SetForwardingPipelineConfig(p4info + 바이너리)</text>
+  <line x1="510" y1="192" x2="132" y2="192" stroke="#2a7d4f" stroke-width="1.6" marker-end="url(#l)"/><text x="320" y="187" text-anchor="middle">OK (cookie 저장)</text>
+  <rect x="215" y="202" width="210" height="18" rx="3" fill="#eef4fb"/><text x="320" y="215" text-anchor="middle" font-size="11">③ 엔트리 쓰기·대조</text>
+  <line x1="130" y1="236" x2="508" y2="236" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#r)"/><text x="320" y="231" text-anchor="middle">Write(INSERT/MODIFY/DELETE, atomicity)</text>
+  <line x1="510" y1="258" x2="132" y2="258" stroke="#b3261e" stroke-width="1.6" marker-end="url(#l)"/><text x="320" y="253" text-anchor="middle" fill="#b3261e">업데이트별 오류(ALREADY_EXISTS 등)</text>
+  <line x1="130" y1="280" x2="508" y2="280" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#r)"/><text x="320" y="275" text-anchor="middle">Read(원하는 상태와 대조)</text>
+  <rect x="215" y="290" width="210" height="18" rx="3" fill="#eef4fb"/><text x="320" y="303" text-anchor="middle" font-size="11">④ 비동기 이벤트(스트림)</text>
+  <line x1="510" y1="324" x2="132" y2="324" stroke="#2a7d4f" stroke-width="1.6" marker-end="url(#l)"/><text x="320" y="319" text-anchor="middle">PacketIn · DigestList · IdleTimeoutNotification</text>
+  <line x1="130" y1="342" x2="508" y2="342" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#r)"/><text x="320" y="338" text-anchor="middle">PacketOut</text>
+</svg>

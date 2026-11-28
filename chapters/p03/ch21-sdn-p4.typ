@@ -90,7 +90,7 @@ ONF는 이 다중 테이블 구조를 실제 ASIC 파이프라인에 대응시�
 
 === Open vSwitch로 실습하기
 
-OpenFlow를 가장 쉽게 체험하는 방법은 리눅스의 *Open vSwitch(OVS)* 다. OVS는 OpenStack·KVM 가상화 환경의 사실상 표준 가상 스위치이며 OpenFlow 1.0~1.5를 지원한다.
+OpenFlow를 가장 쉽게 체험하는 방법은 리눅스의 *Open vSwitch(OVS)* 다. OVS는 OpenStack·KVM 가상화 환경의 사실상 표준 가상 스위치이며 OpenFlow 1.0\~1.5를 지원한다.
 
 ```sh
 # 브리지 생성과 포트 연결
@@ -118,6 +118,74 @@ $ ovs-ofctl -O OpenFlow13 dump-flows br0
 외부 컨트롤러를 연결하려면 `ovs-vsctl set-controller br0 tcp:192.0.2.10:6653` 을 쓴다. 6653은 IANA가 OpenFlow에 할당한 포트다(초기 구현은 6633을 썼다). `fail-mode` 를 `secure` 로 두면 컨트롤러 연결이 끊겨도 기존 엔트리만 유지하고, `standalone` 이면 일반 L2 스위치로 돌아간다. 이 선택은 장애 시 *보안(차단 유지)* 과 *가용성(통신 유지)* 사이의 트레이드오프다.
 
 OVS 내부는 커널 데이터패스(또는 DPDK·AF_XDP 사용자 공간 데이터패스)와 사용자 공간의 `ovs-vswitchd` 로 나뉜다. 커널은 정확 매치 *메가플로 캐시* 만 보유하고, 캐시 미스가 나면 `ovs-vswitchd` 가 OpenFlow 파이프라인 전체를 평가한 결과를 캐시로 내려준다. 수천 개의 OpenFlow 규칙이 있어도 실제 패킷 처리가 빠른 이유다.
+
+=== OVS 심화: 다중 테이블, 그룹, conntrack, 추적
+
+실무 OVS 파이프라인은 단일 테이블로 끝나지 않는다. OpenStack Neutron이나 OVN이 만드는 플로는 수십 개 테이블로 나뉘며, 각 테이블은 "분류 → 보안 정책 → L2/L3 포워딩 → 출력" 같은 단계 하나를 맡는다. 다음은 세 단계짜리 축소판이다.
+
+```sh
+# table 0: 분류 — 관리 VLAN 100은 별도 처리, 나머지는 table 10으로
+$ ovs-ofctl -O OpenFlow13 add-flow br0 \
+    "table=0,priority=100,dl_vlan=100,actions=pop_vlan,goto_table:20"
+$ ovs-ofctl -O OpenFlow13 add-flow br0 "table=0,priority=0,actions=goto_table:10"
+
+# table 10: 상태 기반 방화벽 — conntrack에 넘긴 뒤 결과를 다시 table 10에서 매치
+$ ovs-ofctl -O OpenFlow13 add-flow br0 \
+    "table=10,priority=100,ip,ct_state=-trk,actions=ct(table=10,zone=1)"
+$ ovs-ofctl -O OpenFlow13 add-flow br0 \
+    "table=10,priority=100,ip,ct_state=+trk+est,actions=goto_table:20"
+$ ovs-ofctl -O OpenFlow13 add-flow br0 \
+    "table=10,priority=90,tcp,tp_dst=443,ct_state=+trk+new,actions=ct(commit,zone=1),goto_table:20"
+$ ovs-ofctl -O OpenFlow13 add-flow br0 "table=10,priority=0,actions=drop"
+
+# table 20: 출력 — SELECT 그룹으로 두 업링크에 해시 분산
+$ ovs-ofctl -O OpenFlow13 add-group br0 \
+    "group_id=1,type=select,bucket=weight:50,output:3,bucket=weight:50,output:4"
+$ ovs-ofctl -O OpenFlow13 add-flow br0 "table=20,priority=10,actions=group:1"
+
+# 장애 대비 FAST-FAILOVER 그룹: 포트 3이 down이면 자동으로 포트 4
+$ ovs-ofctl -O OpenFlow13 add-group br0 \
+    "group_id=2,type=ff,bucket=watch_port:3,output:3,bucket=watch_port:4,output:4"
+```
+
+`ct()` 액션은 리눅스 커널의 netfilter conntrack을 호출해 연결 상태(`new`, `est`, `rel`, `inv`)를 패킷 메타데이터에 붙이고 지정한 테이블로 *재순환(recirculation)* 한다. 무상태 OpenFlow 위에 상태 기반 방화벽을 얹는 방법이며, OpenStack의 보안 그룹이 이 구조로 구현된다.
+
+규칙이 수십 개를 넘어가면 "이 패킷이 왜 드롭됐는가"를 눈으로 따라가기 어렵다. `ofproto/trace` 는 가상의 패킷을 파이프라인에 넣어 테이블별 매치 결과를 보여 준다.
+
+```sh
+$ ovs-appctl ofproto/trace br0 \
+    "in_port=1,tcp,nw_src=10.0.0.1,nw_dst=10.0.0.2,tp_dst=23"
+Flow: tcp,in_port=1,...,nw_src=10.0.0.1,nw_dst=10.0.0.2,tp_dst=23
+bridge("br0")
+-------------
+ 0. priority 0
+    goto_table:10
+10. ip,ct_state=-trk, priority 100
+    ct(table=10,zone=1)
+    drop
+     -> A clone of the packet is forked to recirculate.
+...
+10. priority 0
+    drop
+Final flow: unchanged
+Datapath actions: drop
+
+$ ovs-dpctl dump-flows        # 커널 메가플로 캐시 확인
+$ ovs-appctl dpctl/show -s    # 데이터패스 히트/미스 통계
+```
+
+운영에서 가장 많이 보는 지표는 메가플로 캐시의 *히트율* 이다. `ovs-appctl upcall/show` 로 upcall 속도와 플로 수를 보고, 미스가 많다면 매치 필드가 너무 세분화돼(예: 소스 포트까지 매치) 캐시 엔트리가 폭증하는지 의심한다. 와일드카드로 묶을 수 있는 필드를 묶는 것만으로 CPU 사용률이 몇 배 줄어드는 경우가 흔하다.
+
+#table(
+  columns: (auto, 1fr),
+  [명령], [용도],
+  [`ovs-vsctl show`], [브리지·포트·컨트롤러 연결 상태(OVSDB 설정)],
+  [`ovs-ofctl dump-flows / dump-groups / dump-meters`], [OpenFlow 테이블 내용과 카운터],
+  [`ovs-ofctl snoop br0`], [컨트롤러와 주고받는 OpenFlow 메시지 실시간 디코딩],
+  [`ovs-appctl ofproto/trace`], [가상 패킷의 파이프라인 경로 추적],
+  [`ovs-appctl bridge/dump-flows`], [숨겨진(in-band, fail-open) 플로까지 포함해 출력],
+  [`ovs-appctl coverage/show`], [내부 이벤트 카운터 — 성능 문제 1차 진단],
+)
 
 == SDN 컨트롤러
 
@@ -202,6 +270,94 @@ deviceId=of:0000000000000001, flowRuleCount=4
 
 ONOS는 이후 *SD-Fabric*(구 Trellis) 프로젝트에서 P4 스위치 기반 Leaf-Spine 패브릭과 5G UPF 기능을 결합한 오픈소스 참조 구현을 내놓았다. 이 구조에서는 스위치 ASIC이 GTP-U 터널 종단까지 수행해 모바일 사용자 평면 트래픽을 서버 CPU를 거치지 않고 처리한다.
 
+=== ONOS 내부 구조: 서브시스템, 클러스터, gRPC
+
+ONOS는 OSGi(Apache Karaf) 위에서 동작하는 Java 애플리케이션 플랫폼이다. 핵심 아이디어는 *프로토콜 독립적인 코어* 다. 장비와 말하는 계층(Provider)이 OpenFlow, P4Runtime, NETCONF, gNMI, SNMP 등 프로토콜을 추상화해 `Device`, `Link`, `Host`, `FlowRule` 같은 공통 모델로 바꾸고, 코어 서브시스템(DeviceService, LinkService, FlowRuleService, IntentService, TopologyService)이 이 모델 위에서 동작한다. 애플리케이션은 어떤 프로토콜로 장비를 제어하는지 몰라도 된다.
+
+#table(
+  columns: (auto, 1fr),
+  [계층], [역할과 예],
+  [Northbound], [REST API, gRPC, CLI(Karaf 셸), GUI. 인텐트·플로·토폴로지 조회와 설정],
+  [Core], [분산 스토어(Atomix), 마스터십, 토폴로지, 플로 규칙 관리, 인텐트 컴파일러],
+  [Driver/Behaviour], [장비 모델별 동작 구현 — 예: `FlowRuleProgrammable`, `PortDiscovery`],
+  [Pipeconf], [P4 장비용: p4info + 바이너리 + `Pipeliner`(논리 FlowObjective → 실제 테이블 매핑)],
+  [Southbound Provider], [OpenFlow, P4Runtime, gNMI, NETCONF, PCEP, BGP-LS 프로토콜 구현],
+)
+
+애플리케이션은 보통 `FlowRule` 을 직접 쓰지 않고 *FlowObjective* 를 쓴다. "이 5-tuple을 포트 3으로 보내라"는 의도를 Forwarding/Filtering/Next 세 종류의 목적으로 표현하면, 장비별 `Pipeliner` 가 이를 그 장비의 실제 테이블 구조(OpenFlow OF-DPA의 VLAN·Termination MAC·Unicast Routing 테이블, 또는 P4 프로그램의 테이블)로 번역한다. 같은 앱이 서로 다른 ASIC 파이프라인 위에서 동작하는 비결이다.
+
+*클러스터링.* ONOS 1.14(Owl, 2018)부터 클러스터 멤버십과 강한 일관성 저장소가 별도의 *Atomix* 클러스터로 분리됐다. Atomix는 Raft 합의로 분산 맵·락·카운터·리더 선출을 제공하고, ONOS 노드는 그 클라이언트가 된다. 장비마다 *마스터* ONOS 노드가 하나 정해져 그 장비에 대한 쓰기를 전담하며, 마스터 노드가 죽으면 Atomix의 리더 선출로 다른 노드가 마스터십을 넘겨받는다. 토폴로지처럼 자주 바뀌고 최종 일관성으로 충분한 상태는 가십 기반 *EventuallyConsistentMap* 에, 인텐트·마스터십처럼 정확성이 중요한 상태는 Raft 기반 *ConsistentMap* 에 둔다. CAP의 선택을 상태 종류별로 다르게 한 것이다.
+
+```sh
+# 3노드 Atomix + 3노드 ONOS 구성 확인
+onos> nodes
+id=10.0.0.11, address=10.0.0.11:9876, state=READY, version=2.7.0, updated=2h ago *
+id=10.0.0.12, address=10.0.0.12:9876, state=READY, version=2.7.0, updated=2h ago
+id=10.0.0.13, address=10.0.0.13:9876, state=READY, version=2.7.0, updated=2h ago
+onos> masters
+10.0.0.11: 4 devices
+10.0.0.12: 4 devices
+10.0.0.13: 4 devices
+onos> balance-masters
+
+# REST로 플로 규칙 추가(Northbound)
+$ curl -u onos:rocks -X POST -H 'Content-Type: application/json' \
+  http://10.0.0.11:8181/onos/v1/flows/of:0000000000000001 -d '{
+    "priority": 40000, "isPermanent": true,
+    "selector":  {"criteria": [{"type":"ETH_TYPE","ethType":"0x0800"},
+                               {"type":"IPV4_DST","ip":"10.0.2.0/24"}]},
+    "treatment": {"instructions": [{"type":"OUTPUT","port":"2"}]} }'
+```
+
+마스터십 배치는 장애 도메인 설계와 직결된다. Raft 클러스터는 과반이 살아 있어야 쓰기가 가능하므로 Atomix는 3대 또는 5대로 두고, 서로 다른 랙·전원에 분산한다. 2노드 클러스터는 한 대만 죽어도 과반을 잃어 *1노드보다 가용성이 낮다* 는 점이 자주 간과된다.
+
+ONOS의 마지막 LTS 릴리스는 2022년 1월의 2.7.0(X-Wing)이며, 이후 ONF는 클라우드 네이티브 μONOS 실험과 SD-Fabric·SD-Core 같은 응용 프로젝트에 무게를 옮겼다. 신규 구축이라면 ONOS를 "현재 활발한 범용 플랫폼"보다는 *통신사 SDN 연구·참조 구현* 으로 보는 것이 현실적이다.
+
+=== OpenDaylight: 모델 주도 컨트롤러
+
+OpenDaylight(ODL)는 2013년 Linux Foundation에서 시작된 Java 기반 컨트롤러로, 오늘날에는 OpenFlow 컨트롤러라기보다 *YANG 모델 주도 자동화 플랫폼* 으로 쓰인다. 핵심은 *MD-SAL(Model-Driven Service Abstraction Layer)* 이다.
+
+- 모든 데이터와 RPC는 YANG 모델로 정의되고, 빌드 시 YANG에서 Java 바인딩이 생성된다.
+- 상태는 *데이터스토어* 에 트리로 저장된다. `config` 데이터스토어는 운영자가 원하는 상태(intended), `operational` 데이터스토어는 장비에서 관찰된 실제 상태다. 두 트리의 차이가 곧 "해야 할 일"이다.
+- 애플리케이션은 데이터스토어의 특정 경로에 *DataTreeChangeListener* 를 걸어 변화에 반응한다. 이벤트 버스 대신 공유 데이터 트리로 모듈을 느슨하게 결합하는 구조다.
+- 클러스터링은 Akka(최근 릴리스는 Apache Pekko 계열로 이전) 기반 Raft로 데이터스토어 샤드를 복제한다.
+
+ODL에서 가장 널리 쓰이는 기능은 *NETCONF 남향 플러그인* 과 *RESTCONF 북향 API* 다. 장비를 NETCONF로 "마운트"하면 그 장비의 YANG 모델 전체가 ODL 데이터 트리의 하위로 붙고, 운영자는 RESTCONF로 장비 설정을 읽고 쓴다. 벤더가 다른 수백 대 장비를 하나의 REST 트리로 다루게 되는 셈이다.
+
+```sh
+# 1) NETCONF 장비 마운트 (RFC 8040 RESTCONF)
+$ curl -u admin:admin -X PUT -H 'Content-Type: application/yang-data+json' \
+  http://odl:8181/rests/data/network-topology:network-topology/topology=topology-netconf/node=pe1 \
+  -d '{"node":[{"node-id":"pe1",
+        "netconf-node-topology:host":"192.0.2.1",
+        "netconf-node-topology:port":830,
+        "netconf-node-topology:username":"netconf",
+        "netconf-node-topology:password":"********",
+        "netconf-node-topology:tcp-only":false}]}'
+
+# 2) 연결 상태 확인: connecting → connected
+$ curl -u admin:admin "http://odl:8181/rests/data/network-topology:network-topology/topology=topology-netconf/node=pe1?content=nonconfig" \
+  | jq '.["network-topology:node"][0]["netconf-node-topology:connection-status"]'
+"connected"
+
+# 3) 마운트 지점 아래로 장비의 OpenConfig 인터페이스 설정 쓰기
+$ curl -u admin:admin -X PATCH -H 'Content-Type: application/yang-data+json' \
+  "http://odl:8181/rests/data/network-topology:network-topology/topology=topology-netconf/node=pe1/yang-ext:mount/openconfig-interfaces:interfaces/interface=Ethernet1/config" \
+  -d '{"openconfig-interfaces:config":{"description":"to-P1","mtu":9100}}'
+```
+
+ODL은 6개월 주기로 원소 이름의 릴리스를 낸다(Scandium 2024.09, Titanium 2025.03, 그 뒤 Vanadium). 최근 릴리스는 Java 21을 요구하며, NETCONF/RESTCONF에 RFC 8639 구독 알림을 추가하고 gNMI 남향 플러그인을 통합하는 등 *모델 기반 관리 플랫폼* 으로서의 성격을 더 강화했다. 상용으로는 PANTHEON.tech의 lighty.io(ODL 코어를 경량 라이브러리로 재포장), 통신사 오케스트레이터(ONAP SDN-C)가 ODL을 내장한다.
+
+#table(
+  columns: (auto, 1fr, 1fr),
+  [관점], [ONOS], [OpenDaylight],
+  [출신·성격], [ONF, 통신사 SDN·패브릭 제어], [Linux Foundation, 모델 주도 자동화],
+  [핵심 추상화], [Device/Flow/Intent, FlowObjective], [YANG 데이터 트리(MD-SAL)],
+  [강한 남향], [OpenFlow, P4Runtime, gNMI], [NETCONF, BGP-LS, PCEP, OpenFlow],
+  [클러스터], [Atomix(Raft) 외부 클러스터], [Akka/Pekko 기반 Raft 샤드],
+  [대표 용도], [SD-Fabric, 연구망, 광 전송 제어], [멀티벤더 설정 자동화, SR-PCE, ONAP],
+)
+
 === 망 업데이트의 일관성
 
 SDN에서 경로를 바꾸려면 여러 스위치의 테이블을 수정해야 한다. 스위치마다 반영 시점이 다르면, 일부 패킷은 옛 규칙과 새 규칙이 섞인 경로를 지나며 루프나 블랙홀을 만난다. 이를 막는 기법이 *2단계 업데이트(two-phase update)* 다. 새 규칙을 버전 태그(예: VLAN ID)와 함께 모든 스위치에 먼저 설치하고, 마지막에 인그레스 스위치에서만 패킷에 새 태그를 붙이도록 바꾼다. 어떤 패킷도 옛 정책과 새 정책을 섞어서 겪지 않는다(per-packet consistency). OpenFlow 1.4의 *번들(bundle)* 은 한 스위치 안의 여러 변경을 원자적으로 커밋한다.
@@ -210,7 +366,7 @@ SDN에서 경로를 바꾸려면 여러 스위치의 테이블을 수정해야 �
 
 === 고정 기능 ASIC의 한계
 
-OpenFlow는 "스위치가 이미 아는 헤더"만 매치할 수 있었다. VXLAN, GENEVE, SRv6, INT처럼 새 캡슐화가 나올 때마다 ASIC을 새로 만들어야 했고, 칩 개발 주기는 2~3년이었다. 2014년 Pat Bosshart, Nick McKeown 등은 「P4: Programming Protocol-Independent Packet Processors」에서 세 가지 목표를 제시했다.
+OpenFlow는 "스위치가 이미 아는 헤더"만 매치할 수 있었다. VXLAN, GENEVE, SRv6, INT처럼 새 캡슐화가 나올 때마다 ASIC을 새로 만들어야 했고, 칩 개발 주기는 2\~3년이었다. 2014년 Pat Bosshart, Nick McKeown 등은 「P4: Programming Protocol-Independent Packet Processors」에서 세 가지 목표를 제시했다.
 
 - *재구성 가능성* — 배포 후에도 패킷 처리 방식을 바꿀 수 있어야 한다.
 - *프로토콜 독립성* — 스위치는 특정 헤더 형식에 묶이지 않는다.
@@ -297,6 +453,218 @@ P4Runtime sh >>> table_entry["MyIngress.ipv4_lpm"].read(lambda e: print(e))
 
 P4Runtime은 *무엇을 프로그래밍하는가* 를 다루고, 장비의 포트 속도·광모듈·카운터 같은 *운영 상태* 는 gNMI(OpenConfig)가, 장비 운영 작업(재부팅, 인증서 교체, OS 설치)은 gNOI가 다룬다. 이 세 가지를 묶어 ONF는 *Stratum* 이라는 얇은 스위치 OS를 만들었고, Google은 자사 데이터센터 일부를 이 조합으로 운영한다고 공개했다.
 
+=== P4 심화: 파서 분기, 삼진 ACL, 카운터·미터·레지스터
+
+앞의 L3 예제를 실제 스위치에 가까운 형태로 확장해 보자. VLAN 태그를 처리하는 파서, 삼진(ternary) 매치를 쓰는 ACL, 엔트리별 카운터, 포트별 미터, 플로 상태를 저장하는 레지스터를 추가한다.
+
+```p4
+#include <core.p4>
+#include <v1model.p4>
+
+const bit<16> TYPE_VLAN = 0x8100;
+const bit<16> TYPE_IPV4 = 0x0800;
+
+header vlan_t { bit<3> pcp; bit<1> dei; bit<12> vid; bit<16> etherType; }
+header tcp_t  { bit<16> srcPort; bit<16> dstPort; bit<32> seq; bit<32> ack;
+                bit<4> dataOffset; bit<4> res; bit<8> flags;
+                bit<16> window; bit<16> csum; bit<16> urg; }
+struct headers_t { ethernet_t eth; vlan_t vlan; ipv4_t ipv4; tcp_t tcp; }
+struct metadata_t { bit<12> vrf; bit<32> flow_hash; }
+
+parser MyParser(packet_in pkt, out headers_t hdr,
+                inout metadata_t meta, inout standard_metadata_t std) {
+    state start {
+        pkt.extract(hdr.eth);
+        transition select(hdr.eth.etherType) {
+            TYPE_VLAN: parse_vlan;
+            TYPE_IPV4: parse_ipv4;
+            default:   accept;
+        }
+    }
+    state parse_vlan {
+        pkt.extract(hdr.vlan);
+        transition select(hdr.vlan.etherType) {
+            TYPE_IPV4: parse_ipv4;
+            default:   accept;
+        }
+    }
+    state parse_ipv4 {
+        pkt.extract(hdr.ipv4);
+        verify(hdr.ipv4.ihl == 5, error.Unsupported);   // 옵션 없는 헤더만
+        transition select(hdr.ipv4.protocol) {
+            6:       parse_tcp;
+            default: accept;
+        }
+    }
+    state parse_tcp { pkt.extract(hdr.tcp); transition accept; }
+}
+
+control MyIngress(inout headers_t hdr, inout metadata_t meta,
+                  inout standard_metadata_t std) {
+    direct_counter(CounterType.packets_and_bytes) acl_ctr;
+    meter(512, MeterType.bytes) port_meter;
+    register<bit<32>>(65536) syn_count;
+
+    action drop() { mark_to_drop(std); }
+    action permit() { acl_ctr.count(); }
+    action deny()   { acl_ctr.count(); mark_to_drop(std); }
+
+    table acl {
+        key = {
+            hdr.ipv4.srcAddr : ternary;
+            hdr.ipv4.dstAddr : ternary;
+            hdr.ipv4.protocol: ternary;
+            hdr.tcp.dstPort  : range;
+        }
+        actions = { permit; deny; }
+        counters = acl_ctr;
+        size = 1024;
+        default_action = permit();
+    }
+
+    action set_vrf(bit<12> vrf) { meta.vrf = vrf; }
+    table vlan_to_vrf {
+        key = { hdr.vlan.vid: exact; }
+        actions = { set_vrf; NoAction; }
+        size = 4096;
+    }
+    // ipv4_lpm 은 앞 예제와 같되 key 에 meta.vrf: exact 를 추가
+
+    apply {
+        if (!hdr.ipv4.isValid()) { drop(); return; }
+        if (hdr.vlan.isValid()) { vlan_to_vrf.apply(); }
+        acl.apply();
+
+        // SYN 폭주 감시: 목적지 해시 버킷별 SYN 수를 레지스터에 누적
+        if (hdr.tcp.isValid() && (hdr.tcp.flags & 0x02) != 0) {
+            hash(meta.flow_hash, HashAlgorithm.crc32, (bit<32>)0,
+                 { hdr.ipv4.dstAddr }, (bit<32>)65536);
+            bit<32> c;
+            syn_count.read(c, meta.flow_hash);
+            syn_count.write(meta.flow_hash, c + 1);
+        }
+
+        bit<2> color;
+        port_meter.execute_meter((bit<32>)std.ingress_port, color);
+        if (color == 2) { drop(); return; }   // RED: 포트 속도 초과
+        ipv4_lpm.apply();
+    }
+}
+
+control MyComputeChecksum(inout headers_t hdr, inout metadata_t meta) {
+    apply {
+        update_checksum(hdr.ipv4.isValid(),
+            { hdr.ipv4.version, hdr.ipv4.ihl, hdr.ipv4.diffserv,
+              hdr.ipv4.totalLen, hdr.ipv4.id, hdr.ipv4.flags,
+              hdr.ipv4.fragOffset, hdr.ipv4.ttl, hdr.ipv4.protocol,
+              hdr.ipv4.srcAddr, hdr.ipv4.dstAddr },
+            hdr.ipv4.hdrChecksum, HashAlgorithm.csum16);
+    }
+}
+
+control MyDeparser(packet_out pkt, in headers_t hdr) {
+    apply {   // 유효한 헤더만 이 순서대로 다시 직렬화된다
+        pkt.emit(hdr.eth); pkt.emit(hdr.vlan);
+        pkt.emit(hdr.ipv4); pkt.emit(hdr.tcp);
+    }
+}
+
+V1Switch(MyParser(), MyVerifyChecksum(), MyIngress(),
+         MyEgress(), MyComputeChecksum(), MyDeparser()) main;
+```
+
+몇 가지를 짚어 두자.
+
+- *파서는 유한 상태 기계* 다. `transition select` 가 분기이고, 루프는 헤더 스택(예: MPLS 라벨 스택, `hdr.mpls.next`)으로만 제한적으로 허용된다. 하드웨어는 파서 상태 수와 추출 가능한 최대 바이트 수에 한계가 있다.
+- *매치 종류* 는 `exact`(SRAM 해시), `lpm`, `ternary`·`range`(TCAM), `optional` 이 있다. TCAM은 SRAM보다 면적·전력이 수 배 비싸므로, ACL처럼 꼭 필요한 곳에만 쓰고 L2/호스트 경로는 `exact` 로 설계한다. `range` 매치는 하드웨어에서 여러 TCAM 엔트리로 확장되므로 엔트리 수 계산에 주의한다.
+- *상태 객체* 세 가지 — `counter`(제어 평면이 읽는 통계), `meter`(RFC 2697/2698 컬러링), `register`(데이터 평면이 읽고 쓰는 배열) — 가 P4 응용의 핵심이다. 레지스터 덕분에 스위치 안에서 하트비트 감지, 해시 기반 heavy-hitter 탐지, 부하 분산 연결 테이블 같은 상태 기반 처리가 가능하다. 단, 한 패킷이 같은 레지스터에 접근할 수 있는 횟수와 위치(한 단계)가 제한된다.
+- *디파서* 는 `emit` 순서대로 유효한 헤더만 다시 쓴다. VLAN 태그를 벗기려면 `hdr.vlan.setInvalid()` 한 줄이면 되고, 새 헤더(예: VXLAN·INT)를 붙이려면 `setValid()` 후 필드를 채운다. 캡슐화가 "헤더 유효 비트 조작"으로 단순화되는 것이 P4의 우아한 점이다.
+
+=== v1model, PSA, TNA: 아키텍처 모델
+
+P4#sub[16] 언어 자체는 타깃 중립이고, 파이프라인 블록의 구성과 외부 객체(extern)는 *아키텍처 모델* 이 정한다.
+
+#table(
+  columns: (auto, auto, 1fr),
+  [모델], [타깃], [특징],
+  [v1model], [BMv2, 교육·연구], [Ingress/Egress 각 1개, `standard_metadata`, 사실상의 학습용 표준],
+  [PSA], [표준 명세], [P4.org Portable Switch Architecture. 인그레스·이그레스에 각자 파서·디파서, 명확한 패킷 경로(clone, resubmit, recirculate)],
+  [PNA], [SmartNIC/DPU], [Portable NIC Architecture. 호스트↔망 양방향, 연결 추적·테이블 자동 추가(add-on-miss)],
+  [TNA/T2NA], [Intel Tofino], [인그레스·이그레스가 각각 파서-제어-디파서를 가진 6개 블록. 내장 메타데이터, `Hash`, `Register`+`RegisterAction`, `Mirror`, `Digest`],
+)
+
+TNA에서 레지스터는 `RegisterAction` 이라는 작은 원자적 프로그램으로 읽기-수정-쓰기를 한 단계 안에 수행한다. v1model처럼 `read` 와 `write` 를 따로 호출하는 코드는 Tofino 컴파일러가 거부한다. 같은 알고리즘이라도 아키텍처 모델에 맞춰 다시 써야 한다는 뜻이며, "P4는 이식성이 있다"는 말은 *언어 수준* 에서만 참이다.
+
+```p4
+// TNA 스타일: SYN 카운트를 한 번의 원자적 연산으로 증가
+Register<bit<32>, bit<16>>(65536) syn_count;
+RegisterAction<bit<32>, bit<16>, bit<32>>(syn_count) inc_syn = {
+    void apply(inout bit<32> v, out bit<32> rv) { v = v + 1; rv = v; }
+};
+// apply 블록에서
+meta.syn = inc_syn.execute(meta.bucket);
+if (meta.syn > THRESHOLD) { ig_dprsr_md.digest_type = 1; }  // 제어 평면에 알림
+```
+
+`Digest` 는 데이터 평면이 제어 평면에 작은 구조체(예: 새 MAC·포트, 공격 의심 목적지)를 비동기로 올려 보내는 메커니즘이다. 패킷 전체를 올리는 PACKET_IN보다 훨씬 가볍기 때문에, 학습 스위치나 이상 탐지를 "데이터 평면 감지 + 제어 평면 결정"으로 나누는 설계의 핵심 도구다.
+
+=== P4Runtime 쓰기 흐름 자세히 보기
+
+#fig("/figures/p03/ch21-p4runtime-flow.svg", [P4Runtime 세션 수립과 엔트리 쓰기 흐름. 중재 → 파이프라인 설치 → Write → 스트림을 통한 패킷·다이제스트 수신], width: 95%)
+
+컨트롤러가 P4Runtime 장비를 처음 제어할 때의 순서는 다음과 같다.
+
++ *StreamChannel 열기와 중재* — 컨트롤러가 양방향 스트림을 열고 `MasterArbitrationUpdate{device_id, election_id}` 를 보낸다. 장비는 가장 높은 `election_id` 를 가진 클라이언트를 primary로 정하고, 모든 클라이언트에게 결과를 알린다. backup 클라이언트는 `Read` 만 할 수 있다. P4Runtime 1.4부터는 `role` 을 두어 테이블 범위별로 다른 primary를 둘 수 있다.
++ *파이프라인 설치* — `SetForwardingPipelineConfig(action=VERIFY_AND_COMMIT)` 로 p4info와 타깃 바이너리를 내려보낸다. 이미 같은 파이프라인이 돌고 있으면 `GetForwardingPipelineConfig` 로 쿠키를 비교해 생략한다. `RECONCILE_AND_COMMIT` 은 기존 엔트리를 보존한 채 프로그램을 교체하려는 시도로, 타깃 지원이 제한적이다.
++ *엔트리 쓰기* — `WriteRequest` 에 여러 `Update{type: INSERT|MODIFY|DELETE, entity}` 를 담는다. `atomicity` 필드로 `CONTINUE_ON_ERROR`(기본), `ROLLBACK_ON_ERROR`, `DATAPLANE_ATOMIC` 을 고른다. 마지막은 모든 변경이 한 순간에 반영됨을 보장하지만 지원하는 타깃이 드물다.
++ *오류 처리* — 실패는 gRPC 상태 `UNKNOWN` 과 함께 업데이트별 `p4.v1.Error` 목록으로 돌아온다. 예컨대 이미 있는 키를 INSERT하면 `ALREADY_EXISTS`, 테이블이 차면 `RESOURCE_EXHAUSTED` 다. 컨트롤러는 원하는 상태와 장비 상태를 `Read` 로 주기적으로 대조(reconcile)해야 한다.
++ *비동기 이벤트* — 같은 스트림으로 `PacketIn`(controller 포트로 보낸 패킷), `DigestList`, `IdleTimeoutNotification` 이 올라오고, 컨트롤러는 `PacketOut` 으로 패킷을 주입한다.
+
+Protobuf 텍스트로 보면 한 번의 쓰기는 다음과 같다. 테이블과 액션은 이름이 아니라 *p4info가 부여한 32비트 ID* 로, 필드 값은 *정규화된 바이트 문자열* 로 전달된다.
+
+```
+device_id: 1
+election_id { high: 0 low: 1 }
+updates {
+  type: INSERT
+  entity { table_entry {
+    table_id: 37375156            # MyIngress.ipv4_lpm
+    match { field_id: 1  lpm { value: "\n\000\002\000" prefix_len: 24 } }
+    action { action { action_id: 28792405     # MyIngress.forward
+      params { param_id: 1 value: "\000\000\000\000\002\002" }
+      params { param_id: 2 value: "\002" } } }
+  } }
+}
+```
+
+이 ID 체계 덕분에 컨트롤러는 프로그램이 바뀌어도 p4info만 다시 읽으면 되고, 문자열 파싱 없이 빠르게 대량의 엔트리를 쓸 수 있다. 반대로 p4info와 바이너리의 버전이 어긋나면 엉뚱한 테이블에 엔트리가 들어가므로, 파이프라인 쿠키를 배포 버전과 묶어 관리하는 것이 운영의 기본이다.
+
+=== 인밴드 네트워크 텔레메트리(INT) 예제
+
+INT는 P4가 가능하게 한 대표 응용이다. 출발 스위치(INT source)가 패킷에 INT 헤더를 붙이고, 경로상 스위치(transit)가 자기 ID·큐 깊이·홉 지연을 메타데이터로 추가하며, 마지막 스위치(sink)가 이를 떼어 수집기로 보낸다. 이렇게 하면 "이 패킷이 어느 스위치 큐에서 몇 µs 기다렸는가"를 패킷 단위로 알 수 있다. 다음은 transit 홉의 이그레스 코드 핵심이다.
+
+```p4
+header int_hop_t { bit<32> switch_id; bit<32> hop_latency; bit<24> q_depth; bit<8> q_id; }
+
+control MyEgress(inout headers_t hdr, inout metadata_t meta,
+                 inout standard_metadata_t std) {
+    action add_int_hop(bit<32> sw_id) {
+        hdr.int_hop.setValid();
+        hdr.int_hop.switch_id   = sw_id;
+        hdr.int_hop.hop_latency = (bit<32>)(std.egress_global_timestamp
+                                          - std.ingress_global_timestamp);
+        hdr.int_hop.q_depth     = (bit<24>)std.deq_qdepth;
+        hdr.int_hop.q_id        = 0;
+        hdr.int_shim.len        = hdr.int_shim.len + 4;   // 32비트 워드 단위
+        hdr.ipv4.totalLen       = hdr.ipv4.totalLen + 16;
+    }
+    table int_transit { key = {} actions = { add_int_hop; } }
+    apply { if (hdr.int_shim.isValid()) { int_transit.apply(); } }
+}
+```
+
+모든 패킷에 INT를 붙이면 대역폭과 수집기 부하가 감당이 안 된다. 실무에서는 큐 깊이가 임계치를 넘거나 경로가 바뀐 플로만 보고하는 *INT-MX/Postcard 모드* 나, 이상 상황에만 패킷 사본을 미러링하는 방식을 쓴다. INT 명세(INT 2.1)는 P4.org Applications WG가 관리하며, IETF의 IOAM(RFC 9197)이 같은 목적의 표준 트랙이다.
+
 === 또 하나의 프로그래머블 데이터 평면: eBPF/XDP
 
 ASIC이 아닌 서버에서도 데이터 평면 프로그래밍은 일상이 됐다. 리눅스 커널의 *eBPF* 는 검증기(verifier)가 안전성을 증명한 바이트코드를 커널 안 훅에 붙여 실행한다. *XDP* 는 NIC 드라이버가 패킷을 받자마자, 소켓 버퍼(sk_buff)를 만들기도 전에 eBPF 프로그램을 실행해 드롭·리다이렉트·전송을 결정한다. 코어당 수천만 pps 처리가 가능해 DDoS 필터(Cloudflare), L4 로드밸런서(Meta의 Katran), 쿠버네티스 CNI(Cilium)의 기반이 됐다.
@@ -337,7 +705,7 @@ P4 커뮤니티는 eBPF 타깃(p4c-ebpf, P4-TC)도 제공하므로, 같은 P4 �
 
 === 사례 연구: Google B4
 
-B4는 Google이 전 세계 데이터센터를 연결하기 위해 만든 사설 WAN으로, SIGCOMM 2013 논문으로 공개됐다. 당시 WAN 회선은 피크를 견디기 위해 평균 30~40% 사용률로 운영하는 것이 상식이었다. Google은 트래픽의 상당 부분이 대용량 복제·백업처럼 지연에 둔감하고 우선순위를 매길 수 있다는 점에 주목했다.
+B4는 Google이 전 세계 데이터센터를 연결하기 위해 만든 사설 WAN으로, SIGCOMM 2013 논문으로 공개됐다. 당시 WAN 회선은 피크를 견디기 위해 평균 30\~40% 사용률로 운영하는 것이 상식이었다. Google은 트래픽의 상당 부분이 대용량 복제·백업처럼 지연에 둔감하고 우선순위를 매길 수 있다는 점에 주목했다.
 
 B4의 구조는 세 층이다. 각 사이트에는 상용 칩 기반 자체 스위치와 OpenFlow 컨트롤러(Onix 기반) 클러스터가 있고, 사이트 내부 라우팅은 Quagga 기반 BGP/IS-IS가 그대로 돈다. 그 위에서 *중앙 TE 서버* 가 애플리케이션별 대역폭 요구와 우선순위를 받아 전역 최적화(max-min fairness)를 수행하고, 사이트 간 터널과 가중치를 각 사이트 컨트롤러에 내려 준다. 결과적으로 B4는 링크 사용률을 거의 100%에 가깝게 끌어올렸다. 우선순위가 낮은 트래픽이 남는 용량을 채우고, 장애나 혼잡 시에는 먼저 밀려나는 구조이기에 가능했다.
 
@@ -404,4 +772,9 @@ assert ans.empty, "외부에서 DB 서브넷 SSH 도달 가능 — 배포 중단
   [PISA 구조에서 반복문과 가변 길이 연산이 허용되지 않는 이유를 선 속도 보장 관점에서 설명하라.],
   [Google B4가 사이트 내부에서는 분산 라우팅 프로토콜을 유지한 이유를 장애 도메인과 수렴 시간 관점에서 논하라.],
   [SDN 컨트롤러가 탈취됐다고 가정하고, 탐지 지표 세 가지와 피해 범위를 줄이기 위한 설계 원칙 세 가지를 제시하라.],
+  [OVS에서 `ct()` 액션을 써서 "내부(포트 1)에서 시작한 TCP 연결의 응답만 외부(포트 2)에서 허용"하는 플로 4개를 작성하고, `ofproto/trace` 로 SYN과 SYN-ACK의 경로를 각각 확인하는 절차를 서술하라.],
+  [ONOS에서 Atomix 클러스터를 2노드와 3노드로 구성했을 때 한 노드 장애 시 각각 어떤 동작을 하는지 Raft 과반 규칙으로 설명하라.],
+  [OpenDaylight의 config 데이터스토어와 operational 데이터스토어가 어긋나는 상황 세 가지를 들고, 각 경우 컨트롤러가 취해야 할 동작을 제시하라.],
+  [본문의 v1model SYN 카운터 코드를 TNA의 `RegisterAction` 으로 옮길 때 바뀌어야 하는 점을 정리하고, 임계치 초과 시 `Digest` 로 무엇을 올려 보낼지 구조체를 설계하라.],
+  [P4Runtime `WriteRequest` 의 세 가지 atomicity 모드를 비교하고, 경로 1만 개를 교체하는 작업에서 각각 어떤 위험이 있는지 논하라.],
 )

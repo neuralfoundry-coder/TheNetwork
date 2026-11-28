@@ -539,6 +539,153 @@ interface HundredGigE0/0/0/9
  ipv6 access-group SRV6-EDGE-IN ingress
 ```
 
+== 구성 예 확장: EOS·FRR·Junos로 보는 SR 운영
+
+=== Arista EOS SR-MPLS와 TI-LFA
+
+EOS는 IS-IS 기반 SR-MPLS를 지원하며, 데이터센터 경계나 메트로 집선망에서 LDP 없이 SR만으로 코어를 구성할 때 쓰인다.
+
+```
+! Arista EOS (노드 인덱스 3)
+mpls ip
+!
+interface Loopback0
+   ip address 10.0.0.3/32
+   node-segment ipv4 index 3
+   isis enable CORE
+!
+interface Ethernet1
+   no switchport
+   ip address 10.1.13.1/31
+   isis enable CORE
+   isis network point-to-point
+!
+router isis CORE
+   net 49.0001.0100.0000.0003.00
+   is-type level-2
+   !
+   address-family ipv4 unicast
+      fast-reroute ti-lfa mode link-protection
+   !
+   segment-routing mpls
+      no shutdown
+      global-block label-index 16000 size 8000
+```
+
+`node-segment` 를 루프백 인터페이스 아래에 두는 점, 인접 SID(Adj-SID)가 자동 할당된다는 점은 다른 벤더와 같다. SRGB를 망 전체에 같은 값(16000–23999)으로 맞추는 원칙을 EOS에서도 지켜야 라벨 값이 홉마다 바뀌지 않는다.
+
+=== FRR SRv6 L3VPN과 점검 출력
+
+FRR 9 이후 버전은 SRv6 로케이터를 IS-IS로 광고하고, BGP VRF에서 End.DT4/End.DT6/End.DT46 서비스 SID를 할당할 수 있다.
+
+```
+segment-routing
+ srv6
+  locators
+   locator MAIN
+    prefix fcbb:bb00:9::/48 block-len 32 node-len 16
+    behavior usid
+!
+router isis CORE
+ segment-routing srv6
+  locator MAIN
+!
+router bgp 65000
+ neighbor fcbb:bb00:100::1 remote-as internal
+ neighbor fcbb:bb00:100::1 update-source lo
+ segment-routing srv6
+  locator MAIN
+ address-family ipv4 vpn
+  neighbor fcbb:bb00:100::1 activate
+!
+router bgp 65000 vrf BANK-A
+ address-family ipv4 unicast
+  sid vpn export auto
+  rd vpn export 10.0.0.9:100
+  rt vpn both 65000:100
+  export vpn
+  import vpn
+```
+
+점검은 로케이터 → SID 할당 → BGP 경로 → 커널 경로 순으로 한다.
+
+```
+pe9# show segment-routing srv6 locator
+Locator:
+Name                 ID      Prefix                   Status
+-------------------- ------- ------------------------ -------
+MAIN                       1 fcbb:bb00:9::/48         Up
+
+pe9# show bgp ipv4 vpn 10.10.1.0/24
+  Route Distinguisher: 10.0.0.1:100
+  65000
+    fcbb:bb00:1::1 from fcbb:bb00:100::1
+      Origin incomplete, localpref 100, valid, internal, best
+      Extended Community: RT:65000:100
+      Remote label: 16
+      Remote SID: fcbb:bb00:1::
+
+pe9# ip route show vrf vrf-banka 10.10.1.0/24
+10.10.1.0/24 nhid 52  encap seg6 mode encap segs 1 [ fcbb:bb00:1:10:: ] \
+    via inet6 fe80::a8c1:abff:fe12:3401 dev eth1 proto bgp metric 20
+```
+
+`Remote SID` 와 `Remote label` 이 함께 보이는 것은 RFC 9252의 *Transposition* 기법 때문이다. 서비스 SID의 기능(function) 비트 일부를 MPLS 라벨 필드에 옮겨 실어 BGP 업데이트를 압축하고, 수신 측이 둘을 다시 합쳐 최종 SID(`fcbb:bb00:1:10::`)를 만든다. 벤더 간 연동 시험에서 가장 자주 어긋나는 부분이 이 transposition 길이·오프셋이므로, 상호운용 테스트 계획서에 반드시 포함한다.
+
+=== Junos SR-TE: 컬러 기반 자동 경로
+
+Junos에서는 BGP 경로에 붙은 *Color 확장 커뮤니티* 와 엔드포인트로 SR Policy를 자동 선택(IOS-XR의 ODN에 해당)한다.
+
+```
+protocols {
+    source-packet-routing {
+        compute-profile LOW-LAT {
+            metric-type delay;
+        }
+        source-routing-path-template LOW-LAT-TPL {
+            primary {
+                DYN {
+                    compute LOW-LAT;
+                }
+            }
+        }
+        source-routing-path-template-map COLOR-100 {
+            color 100 {
+                template LOW-LAT-TPL;
+            }
+        }
+    }
+}
+policy-options {
+    policy-statement VPN-COLOR {
+        term voice {
+            from community VOICE;
+            then {
+                community add COLOR-100;
+                accept;
+            }
+        }
+    }
+    community COLOR-100 members color:0:100;
+}
+```
+
+수신 PE는 `color:0:100` 이 붙은 VPN 경로의 next-hop(출구 PE)으로 가는 지연 최적 SR 경로를 계산하고, 그 경로를 BGP 서비스 경로의 전달 수단으로 연결(automated steering)한다. 같은 출구 PE로 가는 일반 데이터 경로는 IGP 최단 경로를 그대로 쓴다. 이 구조 덕분에 "음성 VRF만 저지연 경로" 같은 정책을 프리픽스마다 터널을 만들지 않고 커뮤니티 하나로 표현할 수 있다.
+
+=== 운영 체크: SR 라벨 충돌과 SID 계획
+
+SR 운영 사고의 상당수는 프로토콜이 아니라 *번호 계획* 에서 나온다.
+
+#table(
+  columns: (auto, 1fr),
+  [증상], [원인과 대응],
+  [특정 노드로 가는 트래픽만 블랙홀], [두 노드에 같은 Prefix-SID 인덱스 부여(충돌). 대부분의 구현은 충돌 시 양쪽 모두 무시하므로, IPAM에서 인덱스를 노드 ID와 1:1로 묶어 자동 할당한다],
+  [일부 장비만 라벨 값이 다름], [SRGB 불일치. 동작은 하지만 트러블슈팅 시 라벨이 홉마다 바뀌어 혼란. 전망 통일이 원칙],
+  [SRv6 SID로 ping은 되는데 VPN 불통], [로케이터 경로는 광고됐지만 서비스 SID 미할당 또는 transposition 불일치],
+  [TI-LFA 백업 경로 라벨 수 초과], [하드웨어 MSD(최대 SID 깊이) 부족. 백업 경로가 MSD를 넘으면 보호 안 됨. `node-msd` 와 실제 ASIC 한계 확인],
+)
+
+
 == 요약
 
 - Segment Routing은 경로 상태를 망이 아닌 패킷 헤더에 둔다. 상태는 진입 노드에만 있다.

@@ -544,6 +544,159 @@ EVPN-VXLAN 패브릭을 설계하거나 인수할 때 다음 항목을 문서로
   - *운영 포인트*: 망 구성 변경이 감사 대상이므로 VNI·VRF·RT 할당표를 Source of Truth로 관리하고 변경 이력을 남긴다. 분기별로 VRF 간 도달성(허용되지 않은 경로가 없는지)을 자동 검증하면 감사 대응과 보안을 동시에 충족한다.
 ]
 
+== 경로 타입 워크스루: 1부터 5까지
+
+경로 타입 표만으로는 각 경로가 *언제, 누구에 의해, 왜* 생기는지 감이 오지 않는다. 다음 랩 토폴로지를 기준으로 Leaf가 부팅해서 테넌트 트래픽이 흐르기까지 생겨나는 EVPN 경로를 순서대로 따라가 보자. 출력은 FRR 형식이며 주소·번호는 예시다.
+
+- Leaf1(VTEP 10.0.1.101), Leaf2(10.0.1.102)는 서버 S1에 LACP 번들로 멀티호밍(ESI `00:11:11:11:11:11:11:11:11:11`).
+- Leaf3(10.0.1.103)에는 VM-C가 단일 연결.
+- L2VNI 10100(VLAN 100), L3VNI 50001(VRF TENANT-A), Border Leaf4가 외부 경로를 VRF로 받는다.
+
+#fig("/figures/p03/ch20-route-types.svg", [Leaf 부팅부터 테넌트 통신까지 EVPN 경로가 생성되는 순서. 멀티호밍(Type-4·1), BUM 목록(Type-3), 호스트(Type-2), 외부 프리픽스(Type-5)], width: 95%)
+
+=== 1단계: Type-4 — 같은 세그먼트를 가진 동료 찾기
+
+Leaf1·Leaf2에 ESI가 설정되면 각자 Type-4(Ethernet Segment) 경로를 광고한다. 이 경로는 *ES-Import RT*(ESI에서 자동 도출) 만 달고 다니므로, 같은 ESI를 가진 Leaf만 수입한다. 두 Leaf는 서로의 Type-4를 보고 "이 세그먼트에 나 말고 Leaf2(또는 Leaf1)도 있다"를 알게 되며, 기본 DF 선출 알고리즘(RFC 7432의 modulo 방식: VLAN 번호 mod Leaf 수, 주소 순 정렬)으로 VLAN별 BUM 전달 담당(DF)을 정한다.
+
+```
+leaf1# show bgp l2vpn evpn route type es
+   Network          Next Hop            Metric LocPrf Weight Path
+Route Distinguisher: 10.0.0.101:2
+*> [4]:[00:11:11:11:11:11:11:11:11:11]:[32]:[10.0.1.101]
+                    10.0.1.101                     32768 i
+                    ET:8 ES-Import-RT:11:11:11:11:11:11
+Route Distinguisher: 10.0.0.102:2
+*> [4]:[00:11:11:11:11:11:11:11:11:11]:[32]:[10.0.1.102]
+                    10.0.1.102                         0 65000 4200000102 i
+                    ET:8 ES-Import-RT:11:11:11:11:11:11
+
+leaf1# show evpn es detail
+ESI: 00:11:11:11:11:11:11:11:11:11
+ Type: Local,Remote
+ Interface: bond1
+ State: up
+ Ready for BGP: yes
+ VNI Count: 1
+ DF status: df
+ DF preference: 32767
+ Nexthops: 10.0.1.102
+```
+
+FRR은 기본 modulo 대신 RFC 8584의 *DF preference* 방식을 쓰므로 출력에 preference 값이 보인다. 두 Leaf가 서로 다른 DF 알고리즘을 쓰면 둘 다 DF가 되거나 아무도 DF가 아니게 되어 BUM 중복·유실이 발생한다. 혼합 벤더 멀티호밍에서 가장 먼저 맞춰야 할 항목이다.
+
+=== 2단계: Type-1 — 세그먼트 단위 도달성과 별칭
+
+이어서 각 Leaf는 Type-1(EAD) 경로를 두 종류로 광고한다.
+
+- *EAD per ES*: Ethernet Tag 값이 MAX-ET(0xFFFFFFFF). "나는 이 ESI에 붙어 있다"를 세그먼트 단위로 알린다. ESI Label 확장 커뮤니티에 all-active/single-active 모드가 실린다. 링크가 끊기면 이 경로 하나를 철회해 *그 ESI 뒤의 모든 MAC* 을 한꺼번에 무효화(mass withdraw)한다.
+- *EAD per EVI*: VNI별로 광고하며, 원격 Leaf가 *별칭(aliasing)* 을 하게 한다. S1의 MAC을 Leaf1만 학습해 Type-2로 광고했더라도, Leaf3는 같은 ESI에 대한 Leaf2의 EAD per EVI를 보고 Leaf1·Leaf2 양쪽으로 ECMP를 건다.
+
+```
+leaf3# show bgp l2vpn evpn route type ead
+Route Distinguisher: 10.0.0.101:3
+*> [1]:[0]:[00:11:11:11:11:11:11:11:11:11]:[128]:[0.0.0.0]:[0]
+                    10.0.1.101                         0 65000 4200000101 i
+                    RT:65001:10100 ET:8
+Route Distinguisher: 10.0.0.101:2
+*> [1]:[4294967295]:[00:11:11:11:11:11:11:11:11:11]:[128]:[0.0.0.0]:[0]
+                    10.0.1.101                         0 65000 4200000101 i
+                    RT:65001:10100 ET:8 ESI-label-Rt:AA
+```
+
+`[4294967295]` 가 MAX-ET, `ESI-label-Rt:AA` 가 all-active 모드다. Type-1을 놓치면 멀티호밍이 "동작은 하지만" 한쪽 Leaf로만 트래픽이 몰리고, 링크 장애 시 MAC 하나하나가 철회될 때까지 수 초간 블랙홀이 생긴다.
+
+=== 3단계: Type-3 — BUM을 받을 VTEP 목록
+
+VNI 10100이 활성화되는 순간 Leaf1·2·3은 각각 Type-3(IMET) 경로를 광고한다. PMSI Tunnel 속성의 터널 타입이 *Ingress Replication(6)* 이면 "이 VNI의 BUM을 내 VTEP 주소로 유니캐스트 복제해 보내라"는 뜻이다. 각 Leaf는 수신한 Type-3를 모아 VNI별 *헤드엔드 복제 목록(flood list)* 을 만든다.
+
+```
+leaf1# show bgp l2vpn evpn route type multicast
+Route Distinguisher: 10.0.0.103:3
+*> [3]:[0]:[32]:[10.0.1.103]
+                    10.0.1.103                         0 65000 4200000103 i
+                    RT:65001:10100 ET:8
+
+leaf1# show evpn vni 10100 detail
+VNI: 10100
+ Type: L2
+ Tenant VRF: TENANT-A
+ VxLAN interface: vxlan100
+ Local VTEP IP: 10.0.1.101
+ Remote VTEPs for this VNI:
+  10.0.1.102 flood: HER
+  10.0.1.103 flood: HER
+ Number of MACs (local and remote) known for this VNI: 3
+ Number of ARPs (IPv4 and IPv6, local and remote) known for this VNI: 3
+```
+
+Type-3는 VTEP 발견의 사실상 유일한 수단이다. 어떤 Leaf가 `show nve peers` 에 나타나지 않는다면 대개 그 Leaf의 Type-3가 RT 불일치로 수입되지 않은 것이다. Leaf3가 VNI를 삭제하면 Type-3를 철회하고, 다른 Leaf들은 복제 목록에서 10.0.1.103을 뺀다.
+
+=== 4단계: Type-2 — 호스트가 말을 걸면
+
+VM-C가 GARP나 첫 패킷을 보내면 Leaf3는 로컬 학습 후 Type-2를 *두 개* 광고한다. MAC만 있는 경로(브리징용)와 MAC+IP 경로(ARP 억제·대칭 IRB용)다.
+
+```
+leaf1# show bgp l2vpn evpn route type macip
+Route Distinguisher: 10.0.0.103:3
+*> [2]:[0]:[48]:[52:54:00:cc:00:03]
+                    10.0.1.103                         0 65000 4200000103 i
+                    RT:65001:10100 ET:8
+*> [2]:[0]:[48]:[52:54:00:cc:00:03]:[32]:[10.10.1.33]
+                    10.0.1.103                         0 65000 4200000103 i
+                    RT:65001:10100 RT:65001:50001 ET:8
+                    Rmac:50:00:00:03:00:07
+Route Distinguisher: 10.0.0.101:3
+*> [2]:[00:11:11:11:11:11:11:11:11:11]:[48]:[52:54:00:aa:00:01]
+                    10.0.1.101                     32768 i
+                    ESI:00:11:11:11:11:11:11:11:11:11 RT:65001:10100 ET:8
+```
+
+세 번째 경로처럼 멀티호밍 서버 S1의 MAC은 ESI 필드에 0이 아닌 값이 들어간다. 원격 Leaf는 이 MAC의 next-hop을 *개별 VTEP이 아니라 ESI* 로 해석하고, 2단계의 Type-1로 만든 VTEP 집합(Leaf1, Leaf2)에 ECMP를 건다. `RT:65001:50001` 과 `Rmac` 이 붙은 MAC+IP 경로만 VRF TENANT-A에 /32 호스트 경로로 설치된다.
+
+```
+leaf1# show ip route vrf TENANT-A 10.10.1.33
+B>* 10.10.1.33/32 [20/0] via 10.0.1.103, vlan4001 onlink, weight 1, 00:03:12
+```
+
+=== 5단계: Type-5 — 외부와 서브넷
+
+마지막으로 Border Leaf4가 방화벽에서 받은 기본 경로(0.0.0.0/0)와 사내 망 프리픽스를 VRF TENANT-A에 재분배하면, 이를 Type-5로 광고한다. 또한 서버가 없는 Leaf에서도 서브넷 단위 도달성을 주기 위해 각 Leaf가 자신의 SVI 서브넷을 Type-5로 광고하도록 설정할 수 있다(호스트 경로를 줄이는 효과).
+
+```
+! Border Leaf4 (FRR)
+router bgp 4200000104 vrf TENANT-A
+ address-family ipv4 unicast
+  redistribute static
+ exit-address-family
+ address-family l2vpn evpn
+  advertise ipv4 unicast route-map RM-EXPORT-T5
+ exit-address-family
+
+leaf1# show bgp l2vpn evpn route type prefix
+Route Distinguisher: 10.0.0.104:5
+*> [5]:[0]:[0]:[0.0.0.0]
+                    10.0.1.104                         0 65000 4200000104 i
+                    RT:65001:50001 ET:8 Rmac:50:00:00:04:00:07
+*> [5]:[0]:[16]:[172.16.0.0]
+                    10.0.1.104                         0 65000 4200000104 i
+                    RT:65001:50001 ET:8 Rmac:50:00:00:04:00:07
+```
+
+Type-5에는 L2VNI RT가 없고 L3VNI RT(50001)만 붙는다. 이 경로는 브리징과 무관하고 VRF 라우팅에만 쓰이기 때문이다. 흔한 실수는 Border Leaf에서 `advertise ipv4 unicast` 를 route-map 없이 켜, 수입한 Type-2 호스트 경로나 연결 경로 전체를 Type-5로 다시 광고하는 것이다. 이렇게 되면 같은 호스트가 /32 Type-2와 /32 Type-5로 이중 광고되고, 다른 사이트로 넘어가면 루프·플래핑의 씨앗이 된다.
+
+=== 정리: 경로 타입별 생애 주기
+
+#table(
+  columns: (auto, auto, auto, 1fr),
+  [타입], [생성 시점], [철회 시점], [놓쳤을 때 증상],
+  [4], [ESI 설정·링크 업], [ESI 제거·링크 다운], [DF 이중 선출 → BUM 중복, 또는 DF 없음 → BUM 유실],
+  [1], [ESI 링크 업(ES·EVI별)], [링크 다운 즉시], [별칭 실패(한쪽 쏠림), 장애 시 느린 수렴],
+  [3], [VNI 활성화], [VNI 삭제], [VTEP 미발견, ARP·브로드캐스트 유실],
+  [2], [호스트 학습], [MAC 에이징·이동], [원격 MAC 미설치, 플러딩으로 통신은 되지만 비효율],
+  [5], [VRF 재분배·SVI 서브넷], [원천 경로 철회], [외부·타 서브넷 불통, 이중 광고 시 루프],
+)
+
+
 == 요약
 
 - L3 Clos 위에서도 VM 이동성·멀티테넌시를 위해 L2 확장이 필요하며, VXLAN(RFC 7348)은 L2 프레임을 UDP 4789로 캡슐화해 24비트 VNI로 1,600만 개 세그먼트를 제공한다.

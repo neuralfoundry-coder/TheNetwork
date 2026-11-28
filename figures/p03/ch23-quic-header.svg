@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="Pretendard, sans-serif" font-size="12">
+  <text x="340" y="22" text-anchor="middle" font-weight="700" font-size="13" fill="#1f5fa8">QUIC v1 패킷 헤더 — 롱 헤더(Initial)와 쇼트 헤더(1-RTT)</text>
+  <text x="20" y="50" font-weight="700" fill="#1f5fa8">롱 헤더 (Initial)</text>
+  <g stroke="#1f5fa8" stroke-width="1.2">
+    <rect x="20" y="60" width="90" height="40" fill="#eef4fb"/>
+    <rect x="110" y="60" width="80" height="40" fill="#fff"/>
+    <rect x="190" y="60" width="70" height="40" fill="#fff"/>
+    <rect x="260" y="60" width="70" height="40" fill="#fff"/>
+    <rect x="330" y="60" width="60" height="40" fill="#fff"/>
+    <rect x="390" y="60" width="60" height="40" fill="#fff"/>
+    <rect x="450" y="60" width="60" height="40" fill="#eef4fb"/>
+    <rect x="510" y="60" width="60" height="40" fill="#f6dcda"/>
+    <rect x="570" y="60" width="90" height="40" fill="#f6dcda"/>
+  </g>
+  <g text-anchor="middle" font-size="11" fill="#222">
+    <text x="65" y="77">1|1|TT|RR|PP</text><text x="65" y="93">첫 바이트</text>
+    <text x="150" y="85">Version 32b</text>
+    <text x="225" y="77">DCID Len</text><text x="225" y="93">+ DCID</text>
+    <text x="295" y="77">SCID Len</text><text x="295" y="93">+ SCID</text>
+    <text x="360" y="85">Token</text>
+    <text x="420" y="85">Length</text>
+    <text x="480" y="77">Packet</text><text x="480" y="93">Number</text>
+    <text x="540" y="85">CRYPTO</text>
+    <text x="615" y="77">PADDING…</text><text x="615" y="93">≥1200B 채움</text>
+  </g>
+  <text x="20" y="160" font-weight="700" fill="#1f5fa8">쇼트 헤더 (1-RTT)</text>
+  <g stroke="#1f5fa8" stroke-width="1.2">
+    <rect x="20" y="170" width="120" height="40" fill="#eef4fb"/>
+    <rect x="140" y="170" width="140" height="40" fill="#fff"/>
+    <rect x="280" y="170" width="90" height="40" fill="#eef4fb"/>
+    <rect x="370" y="170" width="290" height="40" fill="#f6dcda"/>
+  </g>
+  <g text-anchor="middle" font-size="11" fill="#222">
+    <text x="80" y="187">0|1|S|RR|K|PP</text><text x="80" y="203">Spin·Key Phase</text>
+    <text x="210" y="195">DCID (길이는 협상값)</text>
+    <text x="325" y="187">Packet</text><text x="325" y="203">Number 1~4B</text>
+    <text x="515" y="195">보호된 페이로드: STREAM·ACK·… 프레임 + AEAD 태그</text>
+  </g>
+  <rect x="20" y="240" width="16" height="12" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="42" y="251" font-size="11" fill="#333">헤더 보호로 일부 비트·패킷 번호 마스킹</text>
+  <rect x="300" y="240" width="16" height="12" fill="#f6dcda" stroke="#b3261e"/>
+  <text x="322" y="251" font-size="11" fill="#333">AEAD 암호화(Initial은 공개 salt 기반 키)</text>
+  <text x="20" y="280" font-size="11" fill="#2a7d4f">경로 중간에서 보이는 것: 헤더 형식, 버전, CID, Spin Bit — 패킷 번호·ACK·스트림은 보이지 않는다</text>
+</svg>

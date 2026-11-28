@@ -542,6 +542,135 @@ L3VPN의 격리는 암호가 아니라 *제어 평면의 정직성* 에 기반�
   - *암호화*: MPLS VPN은 기밀성을 제공하지 않는다. 금융·공공 규제나 사업자 신뢰 범위를 넘는 데이터는 CE 간 IPsec, 또는 MACsec(링크 단위)을 덧씌운다. 2020년대 들어 "사업자 망도 제로 트러스트 관점에서 신뢰하지 않는다"는 원칙이 확산되면서 L3VPN 위 IPsec/SD-WAN 오버레이가 표준 설계가 됐다.
 ]
 
+== 구성 예 확장: Arista EOS PE와 FRR 실험실
+
+앞의 IOS-XR·Junos 예에 더해, 데이터센터 경계(DCI)와 소규모 사업자에서 자주 쓰이는 Arista EOS로 같은 L3VPN을 구성해 보자. EOS는 IS-IS + LDP 또는 IS-IS SR을 코어로, MP-BGP VPN-IPv4를 서비스로 쓰는 구성을 지원한다.
+
+```
+! Arista EOS PE (PE3, 루프백 10.0.0.3)
+service routing protocols model multi-agent
+!
+vrf instance BANK-A
+!
+interface Ethernet1
+   no switchport
+   ip address 10.1.13.1/31
+   mpls ip
+   isis enable CORE
+   isis network point-to-point
+!
+interface Ethernet10
+   no switchport
+   vrf BANK-A
+   ip address 192.0.2.9/30
+!
+interface Loopback0
+   ip address 10.0.0.3/32
+   isis enable CORE
+   isis passive
+!
+ip routing
+ip routing vrf BANK-A
+mpls ip
+!
+mpls ldp
+   router-id interface Loopback0
+   transport-address interface Loopback0
+   no shutdown
+!
+router isis CORE
+   net 49.0001.0100.0000.0003.00
+   is-type level-2
+   address-family ipv4 unicast
+!
+router bgp 65000
+   router-id 10.0.0.3
+   neighbor RR peer group
+   neighbor RR remote-as 65000
+   neighbor RR update-source Loopback0
+   neighbor RR send-community extended
+   neighbor 10.0.0.100 peer group RR
+   !
+   address-family vpn-ipv4
+      neighbor RR activate
+      neighbor default encapsulation mpls next-hop-self source-interface Loopback0
+   !
+   vrf BANK-A
+      rd 10.0.0.3:100
+      route-target import vpn-ipv4 65000:100
+      route-target export vpn-ipv4 65000:100
+      neighbor 192.0.2.10 remote-as 64512
+      neighbor 192.0.2.10 maximum-routes 500
+      address-family ipv4
+         neighbor 192.0.2.10 activate
+```
+
+EOS에서는 `service routing protocols model multi-agent`(최근 릴리스에서는 기본값)가 있어야 VPN 주소 패밀리가 동작한다. `route-target` 이 주소 패밀리별(`vpn-ipv4`, `vpn-ipv6`, `evpn`)로 분리돼 있는 점이 IOS-XR과 다르다. EOS의 `maximum-routes` 는 IOS-XR의 `maximum-prefix` 에 해당한다.
+
+=== FRR 실험실 PE의 점검 출력
+
+리눅스 컨테이너 두 대(PE1, PE2)와 P 라우터 한 대로 containerlab 실험실을 만들고, 앞 절의 FRR 설정을 적용했다면 다음과 같은 출력으로 단계별 동작을 확인할 수 있다. (주소·라벨 값은 예시다.)
+
+```
+PE1# show mpls ldp neighbor
+AF   ID              State       Remote Address    Uptime
+ipv4 10.0.0.8        OPERATIONAL 10.0.0.8        00:12:41
+
+PE1# show mpls ldp binding 10.0.0.9/32
+AF   Destination          Nexthop         Local Label Remote Label  In Use
+ipv4 10.0.0.9/32          10.0.0.8        19          18               yes
+
+PE1# show bgp ipv4 vpn
+Route Distinguisher: 10.0.0.9:100
+*>i10.20.1.0/24     10.0.0.9      0    100      0 64513 i
+    UN=10.0.0.9 EC{65000:100} label=80 type=bgp, subtype=0
+
+PE1# show ip route vrf BANK-A 10.20.1.0/24
+B>  10.20.1.0/24 [200/0] via 10.0.0.9 (vrf default) (recursive), label 80
+  *   via 10.1.18.2, eth1 (vrf default), label 18/80
+```
+
+마지막 줄의 `label 18/80` 이 라벨 스택이다. 바깥 18은 LDP가 받은 PE2 루프백(10.0.0.9)의 전송 라벨, 안쪽 80은 PE2가 MP-BGP로 광고한 VPN 라벨이다. 커널 수준에서는 `ip -M route` 와 `ip route show vrf BANK-A` 로 같은 정보를 볼 수 있다. 이 네 단계 — LDP 이웃, LDP 바인딩, VPN 경로 수신, VRF FIB의 2단 라벨 — 가 모두 맞아야 VPN 패킷이 흐른다. 하나라도 빠지면 앞의 "IP ping은 되는데 VPN은 안 된다" 사례가 재현된다.
+
+=== Junos 점검 출력 읽기
+
+Junos에서는 `show route table BANK-A.inet.0 detail` 과 `show route table mpls.0` 이 핵심이다.
+
+```
+user@PE2> show route table BANK-A.inet.0 10.10.1.0/24 detail
+10.10.1.0/24 (1 entry, 1 announced)
+        *BGP    Preference: 170/-101
+                Route Distinguisher: 10.0.0.1:100
+                Next hop: 10.1.24.1 via et-0/0/0.0, selected
+                Label operation: Push 24008, Push 24001(top)
+                Protocol next hop: 10.0.0.1
+                Communities: target:65000:100
+                VPN Label: 24008
+                Primary Routing Table: bgp.l3vpn.0
+
+user@PE2> show route table mpls.0 label 16
+16    *[VPN/0] 1d 02:11:05
+        > via lsi.0 (BANK-A), Pop
+```
+
+`Push 24008, Push 24001(top)` 은 IOS-XR의 두 라벨 출력과 같은 의미다. `Primary Routing Table: bgp.l3vpn.0` 은 이 경로가 먼저 전역 VPN 테이블에 받아진 뒤 RT 일치로 VRF에 복사됐음을 보여 준다. `vrf-table-label` 을 쓰면 mpls.0에 `lsi.0` 논리 인터페이스를 가리키는 VPN 라벨(위의 16)이 생기고, 이 라벨로 들어온 패킷은 VRF 테이블에서 다시 IP 룩업된다.
+
+== PE 용량 계획과 인터넷 경로 규모
+
+L3VPN PE를 고를 때 가장 먼저 계산하는 값은 FIB 용량이다. 2026년 현재 인터넷 전체 경로(DFZ)는 IPv4 약 106만 개(APNIC 주간 보고, 2026년 7월 기준 1,062,294개), IPv6는 IPv4의 약 5분의 1 수준인 20만 개 남짓이며 IPv6는 해마다 약 2만 개씩 늘어난다. IPv4는 신규 주소가 고갈돼 증가 속도가 둔화됐지만, 기존 블록을 잘게 쪼개 광고하는 디어그리게이션 때문에 여전히 늘고 있다. 이 수치를 기준으로 PE FIB 예산은 대략 다음처럼 잡는다.
+
+#table(
+  columns: (auto, auto, 1fr),
+  [항목], [예시 규모], [비고],
+  [글로벌 인터넷(IPv4+IPv6)], [약 130만], [Internet-in-a-VRF면 VRF 하나에 통째로 들어간다],
+  [고객 VRF 경로], [VRF 2,000개 × 평균 50 = 10만], [대형 고객은 수천 개, maximum-prefix로 상한],
+  [IGP·LDP·SR 전송 경로], [수천], [PE 루프백과 링크],
+  [성장 여유], [연 3–5% + 50% 헤드룸], [교체 주기 5–7년을 고려],
+)
+
+ASIC 벤더는 FIB를 "IPv4 /32 등가 몇 개" 로 표기하는 경우가 많고, IPv6 /64 이하 경로는 2배, /128은 4배 자원을 쓰는 등 계산식이 칩마다 다르다. 또한 per-prefix 라벨 모드에서는 FIB와 별도로 LFIB(라벨 테이블)도 같은 규모로 소모되므로, 앞서 본 per-VRF 라벨 모드가 대형 PE의 사실상 기본값이 된다. 경로 수는 고정값이 아니므로 설계 문서에는 날짜와 출처(CIDR Report, potaroo.net 등)를 함께 적어 두고 정기적으로 갱신하는 습관이 필요하다.
+
+
 == 요약
 
 - MPLS는 20비트 라벨로 제어 평면의 결정과 전달을 분리하며, 그 가치는 속도가 아니라 서비스 추상화(VPN, TE, FRR)다.

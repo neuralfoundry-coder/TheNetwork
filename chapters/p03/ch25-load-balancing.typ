@@ -44,7 +44,7 @@
 
 L4 LB는 서비스 주소인 *VIP(Virtual IP)* 를 소유한다. VIP로 들어온 패킷을 백엔드(RIP, Real IP)로 보내는 방식은 세 가지가 있다.
 
-*NAT 방식(Full NAT / DNAT)*. 목적지 주소를 VIP에서 RIP로 바꿔 보낸다. 응답이 반드시 LB를 거쳐 돌아와야 주소를 되돌릴 수 있으므로, 백엔드의 기본 게이트웨이를 LB로 두거나 출발지 주소까지 LB 주소로 바꾸는 Full NAT(SNAT 병행)를 쓴다. 구성이 단순하고 백엔드를 손대지 않아도 되지만, 응답 트래픽까지 LB가 처리해야 한다. 웹 트래픽은 응답이 요청보다 10~100배 크기 때문에 이것이 큰 부담이다. Full NAT에서는 백엔드가 클라이언트 IP를 볼 수 없으므로 프록시 프로토콜(PROXY protocol)이나 `X-Forwarded-For` 같은 별도 수단이 필요하다.
+*NAT 방식(Full NAT / DNAT)*. 목적지 주소를 VIP에서 RIP로 바꿔 보낸다. 응답이 반드시 LB를 거쳐 돌아와야 주소를 되돌릴 수 있으므로, 백엔드의 기본 게이트웨이를 LB로 두거나 출발지 주소까지 LB 주소로 바꾸는 Full NAT(SNAT 병행)를 쓴다. 구성이 단순하고 백엔드를 손대지 않아도 되지만, 응답 트래픽까지 LB가 처리해야 한다. 웹 트래픽은 응답이 요청보다 10\~100배 크기 때문에 이것이 큰 부담이다. Full NAT에서는 백엔드가 클라이언트 IP를 볼 수 없으므로 프록시 프로토콜(PROXY protocol)이나 `X-Forwarded-For` 같은 별도 수단이 필요하다.
 
 *DSR(Direct Server Return)*. LB는 L2에서 목적지 MAC만 백엔드 것으로 바꿔 보낸다. 백엔드는 루프백 인터페이스에 VIP를 갖고 있어 패킷을 자기 것으로 받아들이고, 응답은 VIP를 출발지로 해서 LB를 거치지 않고 클라이언트에게 직접 보낸다. LB는 요청 방향만 처리하므로 처리량 부담이 크게 줄어든다. 단점은 LB와 백엔드가 같은 L2 세그먼트에 있어야 하고, 백엔드가 VIP에 대한 ARP에 응답하지 않도록 `arp_ignore=1`, `arp_announce=2` 같은 커널 설정을 해야 한다는 점이다.
 
@@ -365,7 +365,7 @@ server {
 - *지리(GeoIP) 기반*: 질의자의 위치로 가까운 리전 선택.
 - *지연(latency) 기반*: 측정된 RTT가 가장 짧은 리전(AWS Route 53 지연 기반 라우팅 등).
 
-DNS GSLB의 근본적 한계는 *캐시* 다. 첫째, 권한 DNS가 보는 질의자는 사용자가 아니라 통신사·공용 *재귀 리졸버* 다. 사용자가 8.8.8.8 같은 공용 리졸버를 쓰면 위치 판단이 어긋난다. 이를 보완하는 것이 *EDNS Client Subnet(ECS, RFC 7871)* 으로, 리졸버가 사용자 주소의 앞부분(예: /24)을 질의에 실어 보낸다. 다만 ECS는 프라이버시 문제로 지원하지 않는 공용 리졸버도 있다. 둘째, TTL이 만료되기 전까지 리졸버와 단말은 옛 답을 쓴다. TTL을 30~60초로 낮춰도 일부 클라이언트와 앱 런타임은 TTL을 무시하고 오래 캐시하므로, *DNS 페일오버는 수 분에 걸친 꼬리* 를 남긴다고 가정하고 설계해야 한다.
+DNS GSLB의 근본적 한계는 *캐시* 다. 첫째, 권한 DNS가 보는 질의자는 사용자가 아니라 통신사·공용 *재귀 리졸버* 다. 사용자가 8.8.8.8 같은 공용 리졸버를 쓰면 위치 판단이 어긋난다. 이를 보완하는 것이 *EDNS Client Subnet(ECS, RFC 7871)* 으로, 리졸버가 사용자 주소의 앞부분(예: /24)을 질의에 실어 보낸다. 다만 ECS는 프라이버시 문제로 지원하지 않는 공용 리졸버도 있다. 둘째, TTL이 만료되기 전까지 리졸버와 단말은 옛 답을 쓴다. TTL을 30\~60초로 낮춰도 일부 클라이언트와 앱 런타임은 TTL을 무시하고 오래 캐시하므로, *DNS 페일오버는 수 분에 걸친 꼬리* 를 남긴다고 가정하고 설계해야 한다.
 
 === 애니캐스트
 
@@ -502,6 +502,116 @@ Kubernetes에서는 계층이 하나 더 있다.
   - *TLS 관리*: TLS 1.2 이상, 강한 암호군, OCSP 스테이플링, 인증서 자동 갱신(ACME). 개인키는 HSM·KMS나 최소 권한 파일로 보호하고, 여러 LB에 복제되는 키의 수를 관리한다.
   - *관리 평면 격리*: HAProxy stats socket, Envoy admin 포트(기본 9901), 상용 LB 웹 콘솔은 관리망에서만 접근 가능하게 한다. 이 인터페이스가 열려 있으면 공격자가 백엔드를 바꾸거나 트래픽을 빼돌릴 수 있다.
   - *DDoS 분담*: 대용량 볼륨 공격은 통신사·클라우드 스크러빙과 애니캐스트로 흡수하고, LB는 L7 정밀 방어에 집중한다.
+]
+
+== 구성 예 심화: keepalived·IPVS와 Envoy 고급 기능
+
+=== keepalived와 IPVS로 만드는 L4 이중화
+
+하드웨어 LB 없이 리눅스로 L4 계층을 만드는 가장 고전적인 조합은 *IPVS*(커널 L4 분산기)와 *keepalived*(VRRP로 VIP 이중화 + 실서버 헬스체크)다. 두 대의 LB 노드가 VRRP로 VIP를 주고받고, 활성 노드의 IPVS가 실서버로 분산한다.
+
+```text
+# /etc/keepalived/keepalived.conf (LB1, 발췌)
+vrrp_instance VI_WEB {
+    state MASTER
+    interface eth0
+    virtual_router_id 51
+    priority 150                 # LB2는 100
+    advert_int 1
+    authentication { auth_type PASS  auth_pass 7aB3xQ }
+    virtual_ipaddress { 203.0.113.80/24 dev eth0 }
+    track_script { chk_ipvs }
+}
+virtual_server 203.0.113.80 443 {
+    delay_loop 3
+    lb_algo wlc                  # 가중 최소 연결
+    lb_kind DR                   # Direct Server Return
+    persistence_timeout 0
+    protocol TCP
+    real_server 10.0.10.11 443 {
+        weight 100
+        TCP_CHECK { connect_timeout 2  retry 2  delay_before_retry 1 }
+    }
+    real_server 10.0.10.12 443 {
+        weight 100
+        HTTP_GET { url { path /healthz  status_code 200 }  connect_timeout 2 }
+    }
+}
+```
+
+DR 모드에서는 실서버가 VIP를 루프백에 갖되 ARP에 응답하지 않아야 한다. 이것을 놓치면 실서버가 VIP의 ARP에 응답해 LB를 우회하는 사고가 난다.
+
+```bash
+# 각 실서버
+ip addr add 203.0.113.80/32 dev lo
+sysctl -w net.ipv4.conf.all.arp_ignore=1
+sysctl -w net.ipv4.conf.all.arp_announce=2
+# LB에서 상태 확인
+ipvsadm -Ln --stats
+ipvsadm -Lnc | head          # 연결 테이블
+```
+
+VRRP 이중화는 단순하지만 활성·대기 구조라 용량이 한 대로 제한되고, 전환 시 연결 테이블이 없는 대기 노드가 기존 연결을 끊는다. `ipvsadm --start-daemon master/backup` 으로 연결 동기화를 켜면 전환 시 연결을 상당 부분 보존할 수 있다. 규모가 커지면 앞에서 본 것처럼 ECMP + 일관 해싱 구조로 옮겨 가는 것이 일반적이다.
+
+=== Envoy: 아웃라이어 감지와 재시도 예산
+
+Envoy의 강점은 *능동 헬스체크와 수동 감지(outlier detection)* 를 함께 쓰는 데 있다. 능동 헬스체크는 주기적으로 엔드포인트를 찌르고, 아웃라이어 감지는 실제 트래픽의 5xx·게이트웨이 오류 비율을 보고 문제 엔드포인트를 일시 제외(ejection)한다.
+
+```yaml
+# Envoy 클러스터(발췌)
+clusters:
+- name: api
+  type: STRICT_DNS
+  lb_policy: LEAST_REQUEST
+  least_request_lb_config: { choice_count: 2 }     # power of two choices
+  load_assignment:
+    cluster_name: api
+    endpoints:
+    - lb_endpoints:
+      - endpoint: { address: { socket_address: { address: api.svc, port_value: 8080 } } }
+  health_checks:
+  - timeout: 1s
+    interval: 5s
+    unhealthy_threshold: 3
+    healthy_threshold: 2
+    http_health_check: { path: /healthz }
+  outlier_detection:
+    consecutive_5xx: 5
+    consecutive_gateway_failure: 3
+    interval: 10s
+    base_ejection_time: 30s
+    max_ejection_percent: 30          # 전체의 30% 이상은 제외하지 않음
+  circuit_breakers:
+    thresholds:
+    - priority: DEFAULT
+      max_connections: 2000
+      max_pending_requests: 500
+      max_requests: 4000
+      retry_budget:
+        budget_percent: { value: 20.0 }   # 활성 요청의 20%까지만 재시도
+        min_retry_concurrency: 10
+```
+
+`max_ejection_percent` 와 `retry_budget` 은 장애를 키우지 않기 위한 장치다. 백엔드 전체가 느려지는 상황에서 아웃라이어 감지가 엔드포인트를 차례로 제외하면 남은 서버에 부하가 몰려 연쇄 붕괴가 일어난다. 재시도 역시 마찬가지로, 모든 계층이 3회씩 재시도하면 3계층 구조에서 최악의 경우 부하가 27배로 증폭된다. 재시도 예산은 "재시도는 정상 트래픽의 일정 비율까지만" 이라는 규칙으로 이 증폭을 막는다.
+
+=== HAProxy 런타임 API로 무중단 운영
+
+HAProxy는 설정 리로드 없이 서버 상태를 바꿀 수 있는 런타임 API를 제공한다. 배포 자동화에서 드레인과 가중치 조정에 쓴다.
+
+```bash
+# stats socket /run/haproxy/admin.sock mode 600 level admin 설정 필요
+echo "show servers state be_api"            | socat stdio /run/haproxy/admin.sock
+echo "set server be_api/api1 state drain"   | socat stdio /run/haproxy/admin.sock
+echo "set server be_api/api1 weight 10%"    | socat stdio /run/haproxy/admin.sock
+echo "show stat" | socat stdio /run/haproxy/admin.sock | cut -d, -f1,2,18,5 | column -s, -t
+```
+
+드레인 상태(`drain`)는 새 연결은 받지 않고 기존 세션은 유지하며, 유지보수(`maint`)는 즉시 제외한다. 배포 파이프라인은 drain → 활성 연결 0 확인(또는 타임아웃) → 배포 → 헬스체크 통과 → ready 순서로 서버를 돌리고, 카나리 서버는 가중치를 낮게 시작해 오류율을 보며 올린다.
+
+#practice("LB 변경의 체크리스트")[
+  - 변경 전후의 *활성 연결 수, 새 연결률, 5xx 비율, p99 지연* 을 같은 대시보드에서 비교한다.
+  - 헬스체크 경로가 의존 서비스(DB 등)까지 확인하는지, 반대로 의존 서비스 장애 때 *모든* 백엔드가 동시에 실패로 판정되지 않는지(fail-open 정책) 확인한다.
+  - VIP·인증서·DNS TTL을 바꾸는 작업은 롤백 시간이 TTL만큼 걸린다는 점을 계획에 반영한다.
 ]
 
 == 요약

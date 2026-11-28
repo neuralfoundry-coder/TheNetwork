@@ -458,6 +458,61 @@ SA 망이 전국을 덮기 전까지 단말은 5G와 LTE를 오가야 한다. 3G
   - *탐지와 신고의 속도* — 침투에서 인지까지 수년이 걸렸다는 점이 가장 뼈아프다. 장기 로그 보존, 이상 행위 분석, 침해 사고 대응 훈련, 그리고 규정 시한 내 이용자 통지 체계가 필요하다.
 ]
 
+== 호 흐름을 메시지 단위로 읽기
+
+앞의 등록·PDU 세션 절차를 실제 메시지와 인터페이스로 펼쳐 보면 각 NF의 책임 경계가 선명해진다. 아래 그림은 3GPP TS 23.502의 절차 4.2.2.2(등록)와 4.3.2.2(PDU 세션 수립)를 실습 환경에서 관찰되는 수준으로 줄인 것이다.
+
+#fig("/figures/p03/ch27-callflow.svg", [등록(①\~⑥)과 PDU 세션 수립(⑦\~⑬) 호 흐름. 파란색은 NAS·인증, 녹색은 세션 제어, 빨간색은 사용자 평면이다], width: 98%)
+
+=== 등록 절차의 세부
+
++ *① Registration Request*: 단말은 RRC 연결을 맺은 뒤 NAS 메시지를 보낸다. gNB는 이를 NGAP `InitialUEMessage` 에 담아 AMF로 전달하며, 이때 gNB가 붙인 `RAN UE NGAP ID` 와 AMF가 붙일 `AMF UE NGAP ID` 쌍이 이후 이 단말의 N2 컨텍스트를 식별한다. 등록 유형은 초기 등록, 이동성 갱신, 주기적 갱신, 긴급 등록으로 나뉜다.
++ *② 인증 요청*: AMF는 `Nausf_UEAuthentication_Authenticate` 를 호출하고, AUSF는 `Nudm_UEAuthentication_Get` 으로 UDM에 인증 벡터를 요청한다. UDM의 SIDF가 SUCI를 SUPI로 풀고, 5G-AKA의 경우 RAND·AUTN·XRES\*·KAUSF가 생성된다. AUSF는 XRES\* 대신 그 해시인 HXRES\* 만 AMF에 주므로 방문 망이 최종 판정을 할 수 없다.
++ *③ 인증*: 단말 USIM이 AUTN으로 망을 검증하고 RES\* 를 계산해 응답한다. 시퀀스 번호가 어긋나면 `Authentication Failure (Synch failure)` 와 AUTS로 재동기화한다. 실습에서 가장 흔한 실패는 K·OPc 오입력으로 인한 `MAC failure` 다.
++ *④ NAS 보안 모드*: AMF가 선택한 NEA/NIA 알고리즘으로 NAS 메시지 암호화·무결성이 켜진다. 이후 NAS는 와이어샤크에서 키 없이 보이지 않는다(실습용 NEA0은 예외).
++ *⑤ UDM 등록과 가입 데이터*: `Nudm_UECM_Registration` 으로 서빙 AMF를 등록하고, `Nudm_SDM_Get` 으로 접근·이동성 가입 데이터(허용 S-NSSAI, AMBR 등)를 받는다. 필요한 경우 PCF와 AM 정책 연관(`Npcf_AMPolicyControl`)을 맺는다.
++ *⑥ Registration Accept*: 5G-GUTI, 허용 NSSAI, TAI 목록, 주기적 등록 타이머(T3512)를 내려준다. 단말이 `Registration Complete` 로 GUTI 수신을 확인하면 절차가 끝난다.
+
+=== PDU 세션 수립의 세부
+
++ *⑦ 세션 요청*: 단말은 PDU 세션 ID(1\~15), DNN, S-NSSAI, 세션 유형(IPv4, IPv6, IPv4v6, Ethernet, Unstructured), SSC 모드를 지정한다. 이 NAS-SM 메시지는 NAS-MM `UL NAS Transport` 에 싸여 AMF로 가고, AMF는 내용을 해석하지 않고 SMF에 넘긴다.
++ *⑧ SM 컨텍스트 생성*: AMF는 NRF에서 DNN·S-NSSAI를 지원하는 SMF를 찾고 `Nsmf_PDUSession_CreateSMContext` 를 호출한다. SMF는 UDM에서 세션 가입 데이터(`Nudm_SDM_Get`, 허용 5QI·세션 AMBR)를 받고 PCF와 SM 정책 연관(`Npcf_SMPolicyControl_Create`)을 맺어 PCC 규칙을 받는다.
++ *⑨ UPF 설치*: SMF는 UPF를 선택하고(DNN, 슬라이스, 위치, 부하 기준) PFCP `Session Establishment Request` 로 상향·하향 PDR, FAR, QER, URR을 설치한다. 이때 UPF가 할당한 N3 상향 F-TEID가 응답으로 돌아온다.
++ *⑩\~⑫ 무선 자원 설정*: SMF가 `Namf_Communication_N1N2MessageTransfer` 로 N2 정보(UPF 주소·TEID, QoS 플로 프로파일)와 N1 정보(`PDU Session Establishment Accept`: UE IP, QoS 규칙, 세션 AMBR)를 AMF에 넘기면, AMF가 NGAP `PDU Session Resource Setup Request` 로 gNB에 전달한다. gNB는 DRB를 설정하고 자신의 하향 TEID를 응답한다.
++ *⑬ 터널 완성*: AMF가 `Nsmf_PDUSession_UpdateSMContext` 로 gNB TEID를 SMF에 전달하면, SMF가 PFCP `Session Modification` 으로 하향 FAR의 목적지를 갱신한다. 이 순간부터 N3 양방향 GTP-U 터널이 동작한다.
+
+=== 유휴 모드와 페이징, 서비스 요청
+
+단말이 일정 시간 데이터를 보내지 않으면 gNB는 RRC를 해제하고 AMF는 단말을 *CM-IDLE* 로 둔다. 이때 SMF는 PFCP로 UPF의 하향 FAR을 *버퍼링* 으로 바꾸거나(UPF 버퍼) 패킷 도착 시 SMF에 알리도록(`Downlink Data Report`) 설정한다. 하향 패킷이 도착하면 SMF가 `N1N2MessageTransfer` 로 AMF에 알리고, AMF는 등록 영역의 gNB들에 *페이징* 을 보낸다. 단말이 `Service Request` 로 응답하면 사용자 평면이 재활성화된다. 대규모 IoT 망에서 페이징 영역과 T3512 같은 타이머 조정이 AMF 부하와 단말 배터리 사이의 핵심 트레이드오프다.
+
+=== 핸드오버: Xn과 N2
+
+gNB 간 *Xn 핸드오버* 는 두 gNB가 직접 컨텍스트를 넘기고 데이터를 포워딩한 뒤, 목표 gNB가 AMF에 `Path Switch Request` 를 보내 하향 경로를 바꾼다. SMF는 PFCP로 UPF의 하향 FAR을 새 gNB TEID로 교체하고, UPF는 기존 경로에 *End Marker* 패킷을 보내 순서 역전을 막는다. Xn 인터페이스가 없거나 AMF가 바뀌는 경우는 AMF가 중재하는 *N2 핸드오버* 로 처리되며, UPF 재배치가 필요하면 중간 UPF(I-UPF)가 끼어든다. MEC 환경에서 단말이 이동할 때 세션 연속성은 SSC 모드로 결정된다. SSC 1은 앵커 UPF를 유지하고, SSC 2는 끊고 다시 만들며, SSC 3은 새 세션을 먼저 만든 뒤 옛 세션을 끊는다(make-before-break).
+
+=== Open5GS 로그로 절차 확인하기
+
+Open5GS는 NF별 로그를 `/var/log/open5gs/*.log` 에 남긴다. UERANSIM UE를 붙인 뒤 다음처럼 보면 위 절차가 그대로 보인다.
+
+```bash
+tail -f /var/log/open5gs/amf.log /var/log/open5gs/smf.log
+# amf.log
+# [amf] INFO: InitialUEMessage
+# [amf] INFO: [Added] Number of gNB-UEs is now 1
+# [gmm] INFO: Registration request
+# [gmm] INFO: [suci-0-999-70-0000-0-0-0000000001] SUCI
+# [gmm] INFO: [imsi-999700000000001] Registration complete
+# smf.log
+# [smf] INFO: [Added] Number of SMF-UEs is now 1
+# [smf] INFO: UE SUPI[imsi-999700000000001] DNN[internet] IPv4[10.45.0.2]
+# [gtp] INFO: gtp_connect() [10.10.0.7]:2152
+```
+
+와이어샤크에서는 `ngap || pfcp || http2 || gtp` 필터로 시간순 흐름을 보고, 메뉴의 *Telephony → VoIP/Flow Graph* 대신 *Statistics → Flow Graph* 를 쓰면 위 그림과 비슷한 시퀀스 다이어그램을 얻는다. PFCP `Session Establishment Request` 를 열어 PDR의 `Source Interface`(Access/Core), `F-TEID`, `UE IP Address`, FAR의 `Apply Action`(FORW/BUFF/DROP) 필드를 확인해 보면 사용자 평면이 "규칙 테이블" 이라는 점이 실감 난다.
+
+#note("Open5GS 설정 형식의 변화")[
+  Open5GS는 v2.7.0(2024년 3월)에서 YAML 설정 구조를 크게 바꿨다. 이전 버전은 `amf: sbi: - addr:` 처럼 목록에 `addr` 키를 썼고, v2.7부터는 `sbi: server: - address:` 와 `client:` 를 나누고 SMF·UPF의 주소 풀을 `session:` 으로 표기한다. 인터넷의 튜토리얼 상당수가 구버전 형식이므로, 설치한 버전의 `/etc/open5gs/*.yaml` 기본 파일을 기준으로 수정하는 것이 안전하다.
+]
+
 == 요약
 
 - 코어망은 가입자 인증, 이동성, 세션, 정책·과금, 사용자 트래픽 전달을 담당한다. EPC는 MME·S-GW·P-GW·HSS·PCRF와 GTP·Diameter로 구성되었고, 점대점 인터페이스·집중형 사용자 평면·단일 목적 구조의 한계가 있었다.

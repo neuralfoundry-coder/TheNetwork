@@ -571,6 +571,173 @@ FEC 정정 오류(corrected codewords) 증가는 링크 다운 전의 대표적 
   [지원 범위], [거의 모든 장비], [최신 라우터·스위치 위주],
 )
 
+== 엔드 투 엔드 텔레메트리 파이프라인 구축 예
+
+이 절에서는 앞에서 따로 다룬 구성 요소를 하나의 파이프라인으로 엮는다. 목표는 "스파인·리프 수백 대의 인터페이스 카운터와 BGP 상태를 10초 주기로 받아, 장비 이름·사이트·역할 라벨을 붙여 시계열 DB와 장기 저장소에 넣고, 애플리케이션 트레이스와 같은 백엔드에서 조회한다" 는 것이다.
+
+#fig("/figures/p03/ch28-e2e.svg", [gNMI 구독에서 OTel Collector, Kafka, 시계열 DB까지의 텔레메트리 파이프라인 예. 수집 계층과 처리 계층을 큐로 분리해 백엔드 장애가 장비 쪽으로 전파되지 않게 한다], width: 96%)
+
+=== 1단계: 장비 쪽 구독 정의
+
+gNMI `Subscribe` 요청은 `SubscriptionList` 안에 모드(STREAM, ONCE, POLL)와 경로별 구독 방식을 담는다. STREAM 모드의 경로별 방식은 세 가지다.
+
+#table(
+  columns: (auto, 1fr, auto),
+  [방식], [동작], [적합한 데이터],
+  [`SAMPLE`], [`sample_interval` 마다 현재 값을 보냄. `suppress_redundant` 로 변하지 않은 값 생략 가능], [카운터, 광 레벨, CPU],
+  [`ON_CHANGE`], [값이 바뀔 때만 보냄. 처음에 전체 스냅숏 후 `sync_response` 표시], [인터페이스 상태, BGP 세션 상태, LLDP 이웃],
+  [`TARGET_DEFINED`], [장비가 경로별로 적절한 방식을 선택], [혼합 경로를 한 번에 구독할 때],
+)
+
+`heartbeat_interval` 은 ON\_CHANGE 경로에서 값이 오래 바뀌지 않아도 주기적으로 현재 값을 다시 보내게 해, 수집기 재시작 뒤 상태가 비는 문제를 막는다. 수집기가 처음 받는 `sync_response: true` 는 "초기 스냅숏이 끝났다" 는 표시이므로, 이 전후로 알림 로직을 달리 적용해야 재연결 때마다 경보가 쏟아지지 않는다.
+
+장비 쪽에서 미리 설정해 두는 dial-out 방식은 다음과 같다.
+
+```text
+! Cisco IOS XR — dial-out 텔레메트리
+telemetry model-driven
+ destination-group COLLECTORS
+  address-family ipv4 10.9.0.21 port 57500
+   encoding self-describing-gpb
+   protocol grpc tls-hostname collector.noc.example
+ sensor-group IF
+  sensor-path openconfig-interfaces:interfaces/interface/state/counters
+ sensor-group BGP
+  sensor-path openconfig-network-instance:network-instances/network-instance/protocols/protocol/bgp/neighbors/neighbor/state
+ subscription S1
+  sensor-group-id IF sample-interval 10000
+  sensor-group-id BGP sample-interval 0        ! 0 = on-change
+  destination-id COLLECTORS
+```
+
+```text
+# Arista EOS — gNMI 서버(dial-in) 활성화
+management api gnmi
+   transport grpc default
+      ssl profile GNMI
+      vrf MGMT
+   provider eos-native
+```
+
+```text
+# Junos — gRPC/gNMI 서버(dial-in)
+set system services extension-service request-response grpc ssl port 32767
+set system services extension-service request-response grpc ssl local-certificate gnmi-cert
+set system services extension-service request-response grpc ssl mutual-authentication certificate-authority noc-ca
+```
+
+=== 2단계: 수집 계층 — gnmic에서 Kafka로
+
+수집기는 상태를 최소화하고, 받은 값을 바로 큐로 넘기는 것이 좋다. gnmic은 출력(outputs)으로 Kafka, NATS, Prometheus, InfluxDB를 지원한다. 여러 수집기 인스턴스가 대상 장비를 나눠 갖도록 *클러스터링* 을 켜면, 한 인스턴스가 죽었을 때 Consul 등 잠금 저장소를 통해 다른 인스턴스가 구독을 넘겨받는다.
+
+```yaml
+# gnmic-collector.yaml (발췌)
+encoding: proto
+clustering:
+  cluster-name: noc-dc1
+  targets-watch-timer: 30s
+  locker:
+    type: consul
+    address: consul.noc.example:8500
+loader:
+  type: file
+  path: /etc/gnmic/targets.yaml      # 인벤토리에서 생성
+subscriptions:
+  if-counters:
+    paths: [ "/interfaces/interface/state/counters" ]
+    mode: stream
+    stream-mode: sample
+    sample-interval: 10s
+  bgp-state:
+    paths: [ "/network-instances/network-instance/protocols/protocol/bgp/neighbors/neighbor/state/session-state" ]
+    mode: stream
+    stream-mode: on-change
+    heartbeat-interval: 5m
+outputs:
+  kafka-raw:
+    type: kafka
+    address: kafka1:9092,kafka2:9092
+    topic: telemetry.gnmi.raw
+    format: event
+    event-processors: [ add-meta ]
+processors:
+  add-meta:
+    event-add-tag:
+      add:
+        site: dc1
+```
+
+=== 3단계: 처리 계층 — OTel Collector
+
+Kafka 뒤에는 OTel Collector를 둬서 정규화와 라벨링, 샘플링, 다중 백엔드 송출을 맡긴다. Collector의 파이프라인은 `receivers → processors → exporters` 순서이며, 운영 환경에서는 `memory_limiter` 를 맨 앞에, `batch` 를 맨 뒤에 두는 것이 공식 권장 순서다.
+
+```yaml
+# otel-processing.yaml (contrib, 발췌)
+receivers:
+  kafka:
+    brokers: [ kafka1:9092, kafka2:9092 ]
+    topic: telemetry.otlp.metrics   # 정규화 서비스가 OTLP로 다시 올린 토픽
+    encoding: otlp_proto
+  prometheus:
+    config:
+      scrape_configs:
+        - job_name: gnmic
+          scrape_interval: 15s
+          static_configs: [ { targets: [ "gnmic-1:9804", "gnmic-2:9804" ] } ]
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_percentage: 80
+    spike_limit_percentage: 20
+  transform:
+    metric_statements:
+      - context: datapoint
+        statements:
+          - set(attributes["role"], "spine") where IsMatch(attributes["source"], "^sp")
+          - set(attributes["role"], "leaf")  where IsMatch(attributes["source"], "^lf")
+  filter/drop-mgmt:
+    metrics:
+      datapoint:
+        - 'attributes["interface_name"] == "Management1"'
+  batch:
+    send_batch_size: 8192
+    timeout: 5s
+
+exporters:
+  prometheusremotewrite:
+    endpoint: https://mimir.noc.example/api/v1/push
+  otlphttp/longterm:
+    endpoint: https://otel-archive.noc.example:4318
+
+extensions:
+  health_check: {}
+
+service:
+  extensions: [ health_check ]
+  pipelines:
+    metrics:
+      receivers: [ kafka, prometheus ]
+      processors: [ memory_limiter, transform, filter/drop-mgmt, batch ]
+      exporters: [ prometheusremotewrite, otlphttp/longterm ]
+```
+
+`transform` 프로세서는 OTTL(OpenTelemetry Transformation Language)로 속성을 바꾸며, 장비 이름 규칙에서 역할 라벨을 뽑아내는 것처럼 인벤토리 조인이 어려운 경우에 유용하다. 정확한 키 이름과 기본값은 Collector 버전에 따라 바뀌므로(예: Kafka 수신기의 토픽 지정 방식은 2025년 이후 신호별 설정으로 재편 중), 배포하는 contrib 버전의 README를 기준으로 검증하고 `otelcol validate --config` 로 문법을 먼저 확인한다.
+
+=== 4단계: 파이프라인 자체를 관측하기
+
+텔레메트리 파이프라인은 그 자체가 중요한 서비스다. 다음 지표를 별도 대시보드로 본다.
+
+- *수집 지연*: 장비 타임스탬프와 수신 시각의 차이. NTP/PTP가 어긋난 장비를 찾는 데도 쓰인다.
+- *구독 상태*: gnmic의 대상별 연결 상태와 재연결 횟수. 장비 업그레이드 후 경로가 바뀌어 구독이 조용히 실패하는 경우가 흔하다.
+- *Kafka 컨슈머 랙*: 처리 계층이 따라오지 못하면 랙이 증가한다. 랙이 계속 쌓이면 Collector 인스턴스를 늘리거나 파티션을 늘린다.
+- *Collector 자체 지표*: `otelcol_receiver_refused_metric_points`, `otelcol_exporter_send_failed_metric_points`, `otelcol_processor_dropped_metric_points` 계열(버전에 따라 이름이 조금 다름)과 큐 크기.
+- *카디널리티*: 시계열 DB의 활성 시계열 수. 새 라벨 하나가 시계열 수를 수십 배로 늘릴 수 있으므로 변경 전후를 비교한다.
+
+#practice("단계적 도입 순서")[
+  처음부터 모든 경로를 구독하지 않는다. (1) 인터페이스 카운터와 상태, (2) BGP·LLDP 상태, (3) 광 모듈 DOM, (4) 큐 드롭과 버퍼 사용률, (5) 플랫폼 하드웨어 오류 순으로 넓혀 가며, 각 단계마다 수집 지연·카디널리티·저장 비용을 측정한다. SNMP 폴링과 병행 운영하면서 같은 카운터의 값이 일치하는지 비교하는 기간을 반드시 둔다.
+]
+
 == 요약
 
 - 관측성은 미리 정하지 않은 질문에도 답할 수 있는 능력이며, 네트워크에서는 메트릭·플로·이벤트·패킷·능동 측정을 공통 라벨로 연결하는 것이 핵심이다.

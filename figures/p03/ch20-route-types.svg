@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Pretendard, sans-serif">
+  <rect x="0" y="0" width="760" height="360" fill="#ffffff"/>
+  <text x="380" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">EVPN 경로 생성 순서 (Leaf 부팅 → 테넌트 통신)</text>
+  <line x1="40" y1="330" x2="720" y2="330" stroke="#1f5fa8" stroke-width="2" marker-end="url(#a)"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker></defs>
+  <text x="720" y="350" text-anchor="end" font-size="11" fill="#1f5fa8">시간</text>
+  <g font-size="12">
+    <rect x="40" y="50" width="120" height="260" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+    <text x="100" y="74" text-anchor="middle" font-weight="700" fill="#1f5fa8">① Type-4</text>
+    <text x="100" y="96" text-anchor="middle" font-size="11">Ethernet Segment</text>
+    <text x="100" y="140" text-anchor="middle" font-size="11">ESI 설정 시</text>
+    <text x="100" y="158" text-anchor="middle" font-size="11">같은 ES 동료 발견</text>
+    <text x="100" y="176" text-anchor="middle" font-size="11">DF 선출</text>
+    <text x="100" y="280" text-anchor="middle" font-size="11" fill="#2a7d4f">ES-Import RT</text>
+
+    <rect x="176" y="50" width="120" height="260" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+    <text x="236" y="74" text-anchor="middle" font-weight="700" fill="#1f5fa8">② Type-1</text>
+    <text x="236" y="96" text-anchor="middle" font-size="11">Ethernet A-D</text>
+    <text x="236" y="140" text-anchor="middle" font-size="11">per ES: mass withdraw</text>
+    <text x="236" y="158" text-anchor="middle" font-size="11">per EVI: 별칭(aliasing)</text>
+    <text x="236" y="280" text-anchor="middle" font-size="11" fill="#2a7d4f">ESI Label (AA/SA)</text>
+
+    <rect x="312" y="50" width="120" height="260" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+    <text x="372" y="74" text-anchor="middle" font-weight="700" fill="#1f5fa8">③ Type-3</text>
+    <text x="372" y="96" text-anchor="middle" font-size="11">IMET</text>
+    <text x="372" y="140" text-anchor="middle" font-size="11">VNI 활성화 시</text>
+    <text x="372" y="158" text-anchor="middle" font-size="11">VTEP 발견</text>
+    <text x="372" y="176" text-anchor="middle" font-size="11">BUM 복제 목록</text>
+    <text x="372" y="280" text-anchor="middle" font-size="11" fill="#2a7d4f">PMSI: IR(6)</text>
+
+    <rect x="448" y="50" width="120" height="260" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+    <text x="508" y="74" text-anchor="middle" font-weight="700" fill="#1f5fa8">④ Type-2</text>
+    <text x="508" y="96" text-anchor="middle" font-size="11">MAC/IP</text>
+    <text x="508" y="140" text-anchor="middle" font-size="11">호스트 학습 시</text>
+    <text x="508" y="158" text-anchor="middle" font-size="11">MAC만 / MAC+IP</text>
+    <text x="508" y="176" text-anchor="middle" font-size="11">ARP 억제, /32</text>
+    <text x="508" y="280" text-anchor="middle" font-size="11" fill="#2a7d4f">L2VNI + L3VNI RT</text>
+
+    <rect x="584" y="50" width="136" height="260" rx="8" fill="#eef4fb" stroke="#b3261e"/>
+    <text x="652" y="74" text-anchor="middle" font-weight="700" fill="#b3261e">⑤ Type-5</text>
+    <text x="652" y="96" text-anchor="middle" font-size="11">IP Prefix</text>
+    <text x="652" y="140" text-anchor="middle" font-size="11">Border 재분배</text>
+    <text x="652" y="158" text-anchor="middle" font-size="11">기본 경로·서브넷</text>
+    <text x="652" y="176" text-anchor="middle" font-size="11">VRF 라우팅 전용</text>
+    <text x="652" y="280" text-anchor="middle" font-size="11" fill="#2a7d4f">L3VNI RT만</text>
+  </g>
+  <rect x="40" y="200" width="256" height="48" rx="6" fill="#ffffff" stroke="#2a7d4f" stroke-dasharray="4 3"/>
+  <text x="168" y="229" text-anchor="middle" font-size="11" fill="#2a7d4f">멀티호밍 (ESI가 있을 때만)</text>
+  <rect x="312" y="200" width="256" height="48" rx="6" fill="#ffffff" stroke="#1f5fa8" stroke-dasharray="4 3"/>
+  <text x="440" y="229" text-anchor="middle" font-size="11" fill="#1f5fa8">L2 확장 (L2VNI)</text>
+</svg>
