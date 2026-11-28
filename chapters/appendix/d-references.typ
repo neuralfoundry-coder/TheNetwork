@@ -14,14 +14,14 @@
 
 + W. Richard Stevens, _TCP/IP Illustrated, Volume 1: The Protocols_. Addison-Wesley, 1994 (2판: Kevin R. Fall 공저, 2011).
 + Andrew S. Tanenbaum, Nick Feamster, David J. Wetherall, _Computer Networks_, 6th ed. Pearson, 2021.
-+ James F. Kurose, Keith W. Ross, _Computer Networking: A Top-Down Approach_, 8th ed. Pearson, 2021.
++ James F. Kurose, Keith W. Ross, _Computer Networking: A Top-Down Approach_, 8th ed. Pearson, 2021(초판 발행 2020).
 + Radia Perlman, _Interconnections: Bridges, Routers, Switches, and Internetworking Protocols_, 2nd ed. Addison-Wesley, 1999.
 + Douglas E. Comer, _Internetworking with TCP/IP, Volume 1_, 6th ed. Pearson, 2013.
-+ Sam Halabi, _Internet Routing Architectures_, 2nd ed. Cisco Press, 2000.
++ Sam Halabi, Danny McPherson, _Internet Routing Architectures_, 2nd ed. Cisco Press, 2000.
 + Jeff Doyle, Jennifer Carroll, _Routing TCP/IP, Volume I_, 2nd ed. Cisco Press, 2005.
 + Larry L. Peterson, Bruce S. Davie, _Computer Networks: A Systems Approach_, 6th ed. Morgan Kaufmann, 2021.
 + Claude E. Shannon, "A Mathematical Theory of Communication." _Bell System Technical Journal_ 27, 1948.
-+ Paul Baran, "On Distributed Communications." RAND Memorandum RM-3420, 1964.
++ Paul Baran, "On Distributed Communications: I. Introduction to Distributed Communications Networks." RAND Memorandum RM-3420-PR, 1964.
 + Norman Abramson, "The ALOHA System — Another Alternative for Computer Communications." AFIPS Fall Joint Computer Conference, 1970.
 + Vinton G. Cerf, Robert E. Kahn, "A Protocol for Packet Network Intercommunication." _IEEE Transactions on Communications_ 22(5), 1974.
 + Robert M. Metcalfe, David R. Boggs, "Ethernet: Distributed Packet Switching for Local Computer Networks." _Communications of the ACM_ 19(7), 1976.
@@ -599,4 +599,6 @@
 == Part 10 Rust 네트워크 프로그래밍 실전
 === 기타 자료
 + 참고: Aya book WireGuard 백서(Donenfeld, NDSS 2017), RFC 1035… #link("https://aya-rs.dev/book/start/hello-xdp")[#raw("aya-rs.dev")]
++ aya 0.16.0 / aya-ebpf 0.3.0 API 문서(79장 예제 대조). #link("https://docs.rs/aya/0.16.0/aya/programs/xdp/struct.Xdp.html")[#raw("docs.rs")]
++ boringtun 0.7.1 `noise::Tunn` 문서(81장). #link("https://docs.rs/boringtun/0.7.1/boringtun/noise/struct.Tunn.html")[#raw("docs.rs")]
 ]

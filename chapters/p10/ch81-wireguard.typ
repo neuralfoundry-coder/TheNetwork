@@ -455,7 +455,7 @@ match tunn.decapsulate(Some(src_ip), &datagram, &mut out) {
 if let TunnResult::WriteToNetwork(b) = tunn.update_timers(&mut out) { udp.send_to(b, ep)?; }
 ```
 
-`encapsulate` 는 세션이 없으면 패킷을 내부 큐에 넣고 개시 메시지를 대신 내보낸다. `decapsulate` 는 메시지 type을 보고 핸드셰이크 응답, 쿠키 응답, 데이터를 처리하며, `WriteToNetwork` 가 나오면 같은 함수를 빈 입력으로 반복 호출해 큐에 쌓였던 패킷을 마저 꺼내야 한다. `update_timers` 가 위 표의 타이머를 모두 처리한다. 정확한 생성자 인자는 버전마다 바뀌어 왔으므로 docs.rs의 해당 버전 문서를 확인하라.
+`encapsulate` 는 세션이 없으면 패킷을 내부 큐에 넣고 개시 메시지를 대신 내보낸다. `decapsulate` 는 메시지 type을 보고 핸드셰이크 응답, 쿠키 응답, 데이터를 처리하며, `WriteToNetwork` 가 나오면 같은 함수를 빈 입력으로 반복 호출해 큐에 쌓였던 패킷을 마저 꺼내야 한다. `update_timers` 가 위 표의 타이머를 모두 처리한다. 위 생성자는 boringtun 0.7.1 기준 시그니처 `Tunn::new(static_private: StaticSecret, peer_static_public: PublicKey, preshared_key: Option<[u8; 32]>, persistent_keepalive: Option<u16>, index: u32, rate_limiter: Option<Arc<RateLimiter>>) -> Self` 를 따른다(0.5 이하에서는 `Result` 를 돌려주는 등 버전마다 바뀌어 왔다). 키 타입은 `boringtun::x25519` 에서 다시 내보낸 것을 쓴다. docs.rs 문서와 대조했으며 이 책에서 컴파일하지는 않았다.
 
 여기에 tun 장치 열기(macOS는 utun, 리눅스는 `/dev/net/tun`), UDP 소켓, AllowedIPs 최장 접두사 테이블, 피어 목록을 붙이면 완전한 VPN이 된다. boringtun 저장소의 `boringtun-cli` 가 그 전체 조립체이며, `wg` 명령의 UAPI(유닉스 소켓 설정 프로토콜)도 구현해 기존 `wg-quick` 과 함께 쓸 수 있다.
 

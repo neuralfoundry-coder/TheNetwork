@@ -2,13 +2,13 @@
 #show: appendix.with("B")
 = RFC 색인
 
-이 부록은 본문에서 인용한 RFC 394건을 번호순으로 정리한 것이다. "관련 장" 열의 숫자는 해당 RFC가 언급된 장 번호다. 제목은 RFC 원문 영문 제목을 따르되 일부는 줄였다. 많은 RFC가 후속 문서로 갱신·대체되었으므로(예: RFC 2460 → RFC 8200, RFC 793 → RFC 9293) 실무에서는 RFC Editor 사이트(rfc-editor.org)에서 "Obsoleted by" 정보를 확인하기 바란다. 제목 끝의 †는 2025년 이후 발행됐거나 저자가 제목을 최종 확인하지 못한 항목이다.
+이 부록은 본문에서 인용한 RFC 394건을 번호순으로 정리한 것이다. "관련 장" 열의 숫자는 해당 RFC가 언급된 장 번호다. 제목은 RFC Editor 색인(rfc-editor.org/rfc-index.txt, 2026년 11월)의 영문 제목을 따르되, 긴 제목은 부제를 생략하거나 약어로 줄였고 괄호 안 약어를 덧붙이기도 했다. 많은 RFC가 후속 문서로 갱신·대체되었으므로(예: RFC 2460 → RFC 8200, RFC 793 → RFC 9293) 실무에서는 RFC Editor 사이트(rfc-editor.org)에서 "Obsoleted by" 정보를 확인하기 바란다.
 
 #set text(8.4pt)
 #set par(justify: false)
 #table(columns: (auto, 1fr, auto), inset: (x: 4pt, y: 3pt), stroke: (x, y) => if y == 0 { (bottom: 0.6pt + accent) } else { (bottom: 0.2pt + gray.lighten(40%)) },
   table.header([RFC], [제목], [관련 장]),
-  [114], [A File Transfer Protocol], [2],
+  [114], [File Transfer Protocol], [2],
   [768], [User Datagram Protocol], [13],
   [790], [Assigned Numbers], [2],
   [791], [Internet Protocol], [2, 7],
@@ -17,7 +17,7 @@
   [801], [NCP/TCP Transition Plan], [2],
   [812], [NICNAME/WHOIS], [38],
   [826], [An Ethernet Address Resolution Protocol], [5, 9],
-  [870], [Network Time Protocol], [2],
+  [870], [Assigned Numbers], [2],
   [882], [Domain Names: Concepts and Facilities], [2],
   [896], [Congestion Control in IP/TCP Internetworks], [82],
   [950], [Internet Standard Subnetting Procedure], [2],
@@ -26,9 +26,9 @@
   [1034], [Domain Names – Concepts and Facilities], [15],
   [1035], [Domain Names – Implementation and Specification], [15, 75],
   [1058], [Routing Information Protocol], [2, 10],
-  [1067], [A Simple Network Management Protocol], [28],
+  [1067], [Simple Network Management Protocol], [28],
   [1071], [Computing the Internet Checksum], [3, 9],
-  [1105], [A Border Gateway Protocol (BGP)], [2],
+  [1105], [Border Gateway Protocol (BGP)], [2],
   [1122], [Requirements for Internet Hosts – Communication Layers], [3, 82],
   [1149], [A Standard for the Transmission of IP Datagrams on Avian Carriers], [2, 38],
   [1191], [Path MTU Discovery], [2, 7],
@@ -367,7 +367,7 @@
   [9256], [Segment Routing Policy Architecture], [18],
   [9259], [Operations, Administration, and Maintenance (OAM) in SRv6], [18],
   [9276], [Guidance for NSEC3 Parameter Settings], [56],
-  [9280], [RFC Editor Operational Model Version 3], [38],
+  [9280], [RFC Editor Model (Version 3)], [38],
   [9293], [Transmission Control Protocol (TCP)], [2, 3, 12],
   [9298], [Proxying UDP in HTTP (CONNECT-UDP)], [23, 36, 38, 77],
   [9315], [Intent-Based Networking – Concepts and Definitions], [71],
@@ -392,14 +392,14 @@
   [9602], [Segment Routing over IPv6 (SRv6) Segment Identifiers in the IPv6 Addressing Architecture], [18],
   [9615], [Automatic DNSSEC Bootstrapping Using Authenticated Signals from the Zone's Operator], [56],
   [9663], [Using DHCPv6-PD to Allocate Unique IPv6 Prefixes per Client in Large Broadcast Networks], [8],
-  [9667], [Dynamic Flooding for IGPs], [11],
+  [9667], [Dynamic Flooding on Dense Graphs], [11],
   [9669], [BPF Instruction Set Architecture (ISA)], [35],
   [9692], [RIFT: Routing in Fat Trees], [11],
-  [9725], [WebRTC-HTTP Ingress Protocol (WHIP)], [13],
+  [9725], [WebRTC-HTTP Ingestion Protocol (WHIP)], [13],
   [9728], [OAuth 2.0 Protected Resource Metadata], [64],
-  [9773], [ACME Renewal Information (ARI)], [54],
+  [9773], [ACME Renewal Information (ARI) Extension], [54],
   [9774], [Deprecation of AS\_SET and AS\_CONFED\_SET in BGP], [78],
-  [9800], [Compressed SRv6 Segment List Encoding †], [18],
-  [9849], [TLS Encrypted Client Hello †], [23],
-  [9855], [Topology Independent Fast Reroute Using Segment Routing (TI-LFA) †], [18],
+  [9800], [Compressed SRv6 Segment List Encoding], [18],
+  [9849], [TLS Encrypted Client Hello], [23],
+  [9855], [Topology Independent Fast Reroute Using Segment Routing (TI-LFA)], [18],
 )

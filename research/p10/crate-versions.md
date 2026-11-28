@@ -13,7 +13,7 @@ cargo search / 로컬 레지스트리 캐시 기준. 모든 예제는 `cargo tes
 | x25519-dalek | 2.0.1 (3.0.0 존재) | static_secrets, StaticSecret::random_from_rng |
 | chacha20poly1305 / blake2 / hmac | 0.10.1 / 0.10.6 / 0.12.1 | SimpleHmac<Blake2s256>, Blake2sMac<U16> |
 | socket2 | 0.6 | set_send_buffer_size, SockRef |
-| aya / aya-ebpf | 0.13 (crates.io 최신 0.16) / 0.3 | 비워크스페이스 예제(Linux 전용, 미빌드). Ebpf::load(include_bytes_aligned!), Xdp::attach(iface, XdpFlags) — Aya book "Hello XDP" |
+| aya / aya-ebpf | 0.16.0 / 0.3.0 | 비워크스페이스 예제(Linux 전용, 미빌드). docs.rs·크레이트 소스 대조: Xdp::attach(impl Into<NetworkInterface> (&CStr|u32), XdpMode), HashMap::insert(&K,&V,flags), PerCpuArray::get(&u32,flags), Ebpf::load+include_bytes_aligned! 유지 |
 | boringtun | 0.7.1 | 본문에서 소개만, 예제는 순수 암호 기본 요소로 구현 |
 | hickory-resolver | 0.26.4 | 본문 비교용 언급, 예제는 직접 구현 |
 

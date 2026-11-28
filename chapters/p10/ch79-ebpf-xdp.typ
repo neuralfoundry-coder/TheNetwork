@@ -226,7 +226,7 @@ XDP 프로그램은 패킷 바이트만 다루므로 CO-RE가 꼭 필요하지�
 )
 
 #note("macOS에서 빌드되지 않는 예제")[
-  `code/ebpf/ch79-xdp-drop` 은 자체 `[workspace]` 를 가진 독립 예제이며 책의 `code/Cargo.toml` 워크스페이스(`crates/*`)에 포함되지 않는다. 따라서 macOS에서 `cargo test` 를 돌려도 이 디렉터리는 빌드되지 않고, 이 책의 검증 과정에서도 컴파일하지 않았다. 버전은 집필 시점 crates.io 기준으로 `aya-ebpf 0.3`, 로더는 `aya 0.13` API(Aya book "Hello XDP")에 맞췄으며, crates.io 최신 `aya` 는 0.16이므로 API 이름이 바뀌었을 수 있다. 확인 내역은 `research/p10/crate-versions.md` 에 있다. 판정 로직의 정확성은 `cargo test -p ch79-xdpcommon` 으로 어디서나 검증된다.
+  `code/ebpf/ch79-xdp-drop` 은 자체 `[workspace]` 를 가진 독립 예제이며 책의 `code/Cargo.toml` 워크스페이스(`crates/*`)에 포함되지 않는다. 따라서 macOS에서 `cargo test` 를 돌려도 이 디렉터리는 빌드되지 않고, 이 책의 검증 과정에서도 컴파일하지 않았다. 버전은 2026년 11월 crates.io 기준 최신인 `aya-ebpf 0.3`, 로더 `aya 0.16` 에 맞췄다. 이 코드는 docs.rs의 aya 0.16.0 / aya-ebpf 0.3.0 API 문서와 크레이트 소스(`Xdp::attach(impl Into<NetworkInterface>, XdpMode)`, `HashMap::insert(&K, &V, flags)`, `PerCpuArray::get(&u32, flags)`)에 대조해 검증했을 뿐, 여기서 컴파일하지는 않았다. 확인 내역은 `research/p10/crate-versions.md` 에 있다. 판정 로직의 정확성은 `cargo test -p ch79-xdpcommon` 으로 어디서나 검증된다.
 ]
 
 === README와 Cargo 설정
@@ -276,11 +276,11 @@ static COUNTERS: PerCpuArray<u64> = PerCpuArray::with_max_entries(2, 0);
 
 `include_bytes_aligned!` 는 eBPF 오브젝트 파일을 실행 파일 안에 8바이트 정렬로 포함시킨다. 일반 `include_bytes!` 는 1바이트 정렬만 보장하는데, aya의 ELF 파서는 정렬된 버퍼를 기대한다. 실행 파일 하나만 배포하면 되므로 운영이 편하다.
 
-`Ebpf::load` 는 ELF를 파싱해 맵을 만들고, `program_mut("xdp_drop")` 은 이름으로 프로그램을 찾는다. `try_into()` 로 `Xdp` 타입으로 바꾼 뒤 `load()` 를 부르는 순간 커널 검증기가 실행된다. 검증 실패는 여기서 에러로 돌아온다. `attach(&iface, flags)` 가 성공하면 그 순간부터 해당 인터페이스로 들어오는 모든 패킷이 우리 프로그램을 지난다. `XdpFlags::default()` 는 커널이 가능한 최선의 모드(보통 네이티브)를 고르게 하며, 실패하면 `--skb` 로 제네릭 모드를 쓰라고 안내한다.
+`Ebpf::load` 는 ELF를 파싱해 맵을 만들고, `program_mut("xdp_drop")` 은 이름으로 프로그램을 찾는다. `try_into()` 로 `Xdp` 타입으로 바꾼 뒤 `load()` 를 부르는 순간 커널 검증기가 실행된다. 검증 실패는 여기서 에러로 돌아온다. `attach(&iface, mode)` 가 성공하면 그 순간부터 해당 인터페이스로 들어오는 모든 패킷이 우리 프로그램을 지난다. aya 0.16에서는 인터페이스를 `&CStr`(이름) 또는 ifindex(`u32`)로, 모드는 `XdpFlags` 비트 플래그 대신 `XdpMode` 열거형으로 넘긴다(0.13의 `attach(&str, XdpFlags)` 에서 바뀜). `XdpMode::Default` 는 커널이 가능한 최선의 모드(보통 네이티브)를 고르게 하며, 실패하면 `--skb` 로 제네릭 모드를 쓰라고 안내한다.
 
 === 맵으로 정책 넣기
 
-`HashMap::try_from(bpf.map_mut("BLOCKLIST"))` 로 맵 핸들을 얻고 `insert(key, value, flags)` 로 항목을 넣는다. 맵 갱신은 즉시 커널에 반영되며 프로그램을 다시 적재할 필요가 없다. 이것이 eBPF 정책 엔진의 큰 장점이다. 프로그램(로직)은 고정해 두고, 데이터(정책)만 바꾼다. 실제 DDoS 완화 시스템은 이 로더를 상주 데몬으로 만들고, 탐지 계층(80장의 미니 IDS 같은)이 만든 차단 목록을 API로 받아 맵에 반영한다.
+`HashMap::try_from(bpf.map_mut("BLOCKLIST"))` 로 맵 핸들을 얻고 `insert(key, value, flags)` 로 항목을 넣는다(0.16에서는 키와 값을 참조 `&K`, `&V` 로 받는다). 맵 갱신은 즉시 커널에 반영되며 프로그램을 다시 적재할 필요가 없다. 이것이 eBPF 정책 엔진의 큰 장점이다. 프로그램(로직)은 고정해 두고, 데이터(정책)만 바꾼다. 실제 DDoS 완화 시스템은 이 로더를 상주 데몬으로 만들고, 탐지 계층(80장의 미니 IDS 같은)이 만든 차단 목록을 API로 받아 맵에 반영한다.
 
 === 관측 루프와 종료
 
