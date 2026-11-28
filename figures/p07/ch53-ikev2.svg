@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker>
+  <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker></defs>
+  <rect x="60" y="10" width="140" height="34" rx="6" fill="#1f5fa8"/><text x="130" y="32" fill="#fff" text-anchor="middle" font-weight="700">Initiator</text>
+  <rect x="480" y="10" width="140" height="34" rx="6" fill="#1f5fa8"/><text x="550" y="32" fill="#fff" text-anchor="middle" font-weight="700">Responder</text>
+  <line x1="130" y1="44" x2="130" y2="330" stroke="#888" stroke-dasharray="4 4"/><line x1="550" y1="44" x2="550" y2="330" stroke="#888" stroke-dasharray="4 4"/>
+  <g stroke="#1f5fa8" stroke-width="1.8" marker-end="url(#a)"><line x1="130" y1="75" x2="546" y2="95"/><line x1="550" y1="115" x2="134" y2="135"/></g>
+  <text x="340" y="72" text-anchor="middle" fill="#1f5fa8">IKE_SA_INIT: SAi1, KEi(X25519), Ni</text>
+  <text x="340" y="148" text-anchor="middle" fill="#1f5fa8">SAr1, KEr, Nr, [N(INTERMEDIATE)]</text>
+  <rect x="200" y="160" width="280" height="40" rx="6" fill="#eef4fb" stroke="#b3261e" stroke-dasharray="4 3"/>
+  <text x="340" y="178" text-anchor="middle" fill="#b3261e" font-size="11">IKE_INTERMEDIATE (RFC 9242/9370)</text>
+  <text x="340" y="193" text-anchor="middle" fill="#b3261e" font-size="11">추가 키 교환: ML-KEM-768 (하이브리드)</text>
+  <g stroke="#2a7d4f" stroke-width="1.8" marker-end="url(#g)"><line x1="130" y1="225" x2="546" y2="245"/><line x1="550" y1="270" x2="134" y2="290"/></g>
+  <text x="340" y="222" text-anchor="middle" fill="#2a7d4f">IKE_AUTH {IDi, AUTH, SAi2, TSi, TSr} (암호화)</text>
+  <text x="340" y="305" text-anchor="middle" fill="#2a7d4f">{IDr, AUTH, SAr2, TSi, TSr} → IKE SA + 첫 CHILD SA(ESP)</text>
+  <text x="10" y="100" font-size="11" fill="#333">평문</text><text x="10" y="260" font-size="11" fill="#333">암호화</text>
+</svg>

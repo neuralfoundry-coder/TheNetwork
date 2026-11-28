@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <text x="350" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">수동형 OT 모니터링과 단방향 반출</text>
+  <rect x="20" y="60" width="160" height="150" rx="8" fill="#eef4fb" stroke="#2a7d4f"/><text x="100" y="84" text-anchor="middle" font-weight="700" fill="#2a7d4f">제어망(L1–L2)</text>
+  <g font-size="11"><text x="35" y="110">HMI ⇄ PLC</text><text x="35" y="130">Modbus/TCP, S7, DNP3</text><text x="35" y="150">EtherNet/IP, GOOSE</text><text x="35" y="175" fill="#b3261e">능동 스캔 금지</text><text x="35" y="195" fill="#b3261e">(PLC 정지 위험)</text></g>
+  <rect x="220" y="100" width="100" height="70" rx="6" fill="#fff" stroke="#1f5fa8"/><text x="270" y="130" text-anchor="middle" font-weight="700" fill="#1f5fa8">TAP</text><text x="270" y="150" text-anchor="middle" font-size="11">수신 전용</text>
+  <rect x="360" y="90" width="150" height="90" rx="6" fill="#1f5fa8"/><text x="435" y="118" text-anchor="middle" fill="#fff" font-weight="700">OT 센서</text><text x="435" y="138" text-anchor="middle" fill="#fff" font-size="11">Zeek ICS / Suricata</text><text x="435" y="156" text-anchor="middle" fill="#fff" font-size="11">자산 식별·기준선</text>
+  <rect x="550" y="90" width="130" height="90" rx="6" fill="#b3261e"/><text x="615" y="122" text-anchor="middle" fill="#fff" font-weight="700">데이터 다이오드</text><text x="615" y="142" text-anchor="middle" fill="#fff" font-size="11">물리적 단방향</text><text x="615" y="160" text-anchor="middle" fill="#fff" font-size="11">→ IT SOC/SIEM</text>
+  <g stroke="#1f5fa8" stroke-width="1.8" marker-end="url(#a)"><line x1="180" y1="135" x2="216" y2="135"/><line x1="320" y1="135" x2="356" y2="135"/><line x1="510" y1="135" x2="546" y2="135"/></g>
+  <rect x="20" y="230" width="660" height="36" rx="6" fill="#eef4fb"/>
+  <text x="350" y="253" text-anchor="middle" font-size="11" fill="#333">탐지 대상: 신규 장비·신규 통신 쌍, 근무 외 프로그램 다운로드, PLC 모드 변경(RUN→PROGRAM), 쓰기 명령 급증</text>
+</svg>

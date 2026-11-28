@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" font-family="Pretendard, sans-serif" font-size="12">
+  <text x="350" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">WireGuard 암호키 라우팅(Cryptokey Routing)</text>
+  <rect x="20" y="45" width="300" height="230" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="170" y="68" text-anchor="middle" font-weight="700" fill="#1f5fa8">wg0 피어 테이블</text>
+  <g font-size="11" fill="#333">
+    <rect x="35" y="80" width="270" height="52" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="45" y="100">피어 A 공개키 xTIB…=</text><text x="45" y="120">AllowedIPs 10.8.0.2/32, 192.168.10.0/24</text>
+    <rect x="35" y="142" width="270" height="52" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="45" y="162">피어 B 공개키 TrMv…=</text><text x="45" y="182">AllowedIPs 10.8.0.3/32</text>
+    <rect x="35" y="204" width="270" height="52" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="45" y="224">피어 C 공개키 gN65…=</text><text x="45" y="244">AllowedIPs 0.0.0.0/0 (기본 게이트웨이)</text>
+  </g>
+  <rect x="360" y="45" width="320" height="105" rx="8" fill="#fff" stroke="#2a7d4f"/>
+  <text x="520" y="68" text-anchor="middle" font-weight="700" fill="#2a7d4f">송신: 목적지 IP → 피어 선택</text>
+  <text x="375" y="92" font-size="11" fill="#333">dst 192.168.10.7 → 최장 일치 → 피어 A</text>
+  <text x="375" y="112" font-size="11" fill="#333">피어 A의 세션 키로 ChaCha20-Poly1305 암호화</text>
+  <text x="375" y="132" font-size="11" fill="#333">피어 A의 최근 엔드포인트(UDP)로 전송</text>
+  <rect x="360" y="170" width="320" height="105" rx="8" fill="#fff" stroke="#b3261e"/>
+  <text x="520" y="193" text-anchor="middle" font-weight="700" fill="#b3261e">수신: 복호화 피어 ↔ 내부 src 검증</text>
+  <text x="375" y="217" font-size="11" fill="#333">피어 B 키로 복호화 성공, 내부 src 10.8.0.9</text>
+  <text x="375" y="237" font-size="11" fill="#333">10.8.0.9 ∉ 피어 B AllowedIPs → 폐기</text>
+  <text x="375" y="257" font-size="11" fill="#333">= 키가 곧 신원, 위조 출발지 원천 차단</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker></defs>
+  <text x="360" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">2025 SKT 침해: 공개 조사 결과 기반 흐름 요약</text>
+  <g text-anchor="middle">
+    <rect x="10" y="50" width="130" height="70" rx="6" fill="#b3261e"/><text x="75" y="78" fill="#fff" font-weight="700">2021.8</text><text x="75" y="98" fill="#fff" font-size="11">초기 악성코드 설치</text>
+    <rect x="165" y="50" width="130" height="70" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="230" y="78" font-weight="700" fill="#1f5fa8">내부 확산</text><text x="230" y="98" font-size="11">서버 내 평문 계정정보</text>
+    <rect x="320" y="50" width="130" height="70" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="385" y="78" font-weight="700" fill="#1f5fa8">장기 은닉</text><text x="385" y="98" font-size="11">BPFDoor 등 33종</text>
+    <rect x="475" y="50" width="110" height="70" rx="6" fill="#b3261e"/><text x="530" y="78" fill="#fff" font-weight="700">2025.4.18</text><text x="530" y="98" fill="#fff" font-size="11">HSS 9.82GB 반출</text>
+    <rect x="605" y="50" width="105" height="70" rx="6" fill="#2a7d4f"/><text x="657" y="78" fill="#fff" font-weight="700">탐지·신고</text><text x="657" y="98" fill="#fff" font-size="11">트래픽 이상</text>
+  </g>
+  <g stroke="#b3261e" stroke-width="1.8" marker-end="url(#r)"><line x1="140" y1="85" x2="161" y2="85"/><line x1="295" y1="85" x2="316" y2="85"/><line x1="450" y1="85" x2="471" y2="85"/><line x1="585" y1="85" x2="601" y2="85"/></g>
+  <rect x="10" y="150" width="700" height="135" rx="8" fill="#fff" stroke="#1f5fa8"/>
+  <text x="30" y="174" font-weight="700" fill="#1f5fa8">조사단이 지적한 주요 문제(과기정통부 2025.7.4 발표)</text>
+  <g font-size="11" fill="#333"><text x="30" y="198">① 계정정보 관리 부실 — 서버 파일에 평문 저장된 계정으로 다른 서버 접근</text>
+  <text x="30" y="218">② 과거 침해 대응 미흡 — 2022년 이상 징후 인지 후 충분한 조사·신고 미흡</text>
+  <text x="30" y="238">③ 주요 정보 암호화 미흡 — 유심 인증키(Ki) 암호화 미적용</text>
+  <text x="30" y="258">유출 규모: 유심정보 25종, IMSI 기준 약 2,696만 건. 감염 서버 28대(전수조사 4만여 대)</text>
+  <text x="30" y="276">일부 기간은 로그 부재로 유출 여부 확인 불가 — 로그 보존 정책의 중요성</text></g>
+</svg>

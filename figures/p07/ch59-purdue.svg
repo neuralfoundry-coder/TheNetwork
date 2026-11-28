@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Pretendard, sans-serif" font-size="12">
+  <text x="360" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">Purdue 참조 모델과 IEC 62443 존·컨딧</text>
+  <g font-size="12">
+    <rect x="20" y="40" width="480" height="40" rx="4" fill="#eef4fb" stroke="#1f5fa8"/><text x="35" y="65" font-weight="700" fill="#1f5fa8">L5/L4 기업망(IT)</text><text x="300" y="65" font-size="11">ERP, 메일, 인터넷</text>
+    <rect x="20" y="95" width="480" height="40" rx="4" fill="#fff" stroke="#b3261e" stroke-width="2"/><text x="35" y="120" font-weight="700" fill="#b3261e">L3.5 IT/OT DMZ</text><text x="300" y="120" font-size="11">히스토리안 복제, 패치·백신 중계, 원격 접속 점프</text>
+    <rect x="20" y="150" width="480" height="40" rx="4" fill="#eef4fb" stroke="#2a7d4f"/><text x="35" y="175" font-weight="700" fill="#2a7d4f">L3 운영·제어 관리</text><text x="300" y="175" font-size="11">MES, 히스토리안, 도메인</text>
+    <rect x="20" y="205" width="480" height="40" rx="4" fill="#eef4fb" stroke="#2a7d4f"/><text x="35" y="230" font-weight="700" fill="#2a7d4f">L2 감시 제어</text><text x="300" y="230" font-size="11">HMI, SCADA, EWS</text>
+    <rect x="20" y="260" width="480" height="40" rx="4" fill="#eef4fb" stroke="#2a7d4f"/><text x="35" y="285" font-weight="700" fill="#2a7d4f">L1 기본 제어</text><text x="300" y="285" font-size="11">PLC, RTU, IED, SIS</text>
+    <rect x="20" y="315" width="480" height="40" rx="4" fill="#eef4fb" stroke="#2a7d4f"/><text x="35" y="340" font-weight="700" fill="#2a7d4f">L0 물리 공정</text><text x="300" y="340" font-size="11">센서, 밸브, 모터</text>
+  </g>
+  <rect x="520" y="40" width="190" height="315" rx="8" fill="#fff" stroke="#1f5fa8"/>
+  <text x="615" y="64" text-anchor="middle" font-weight="700" fill="#1f5fa8">62443 관점</text>
+  <g font-size="11" fill="#333"><text x="532" y="90">존(Zone): 같은 보안 요구</text><text x="532" y="108">를 공유하는 자산 묶음</text>
+  <text x="532" y="136">컨딧(Conduit): 존 사이</text><text x="532" y="154">통신 경로 + 통제</text>
+  <text x="532" y="182">SL-T(목표 보안 수준)</text><text x="532" y="200">1: 우발적 오용</text><text x="532" y="218">2: 단순 의도적 공격</text><text x="532" y="236">3: 전문 기술 공격자</text><text x="532" y="254">4: 국가급 자원</text>
+  <text x="532" y="284" fill="#b3261e">원칙: IT→OT 직접 연결 금지</text><text x="532" y="302" fill="#b3261e">모든 흐름은 DMZ 종단</text><text x="532" y="320" fill="#b3261e">SIS는 별도 존</text></g>
+</svg>

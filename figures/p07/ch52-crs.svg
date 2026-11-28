@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <text x="350" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">OWASP CRS 이상 점수(Anomaly Scoring) 모드</text>
+  <rect x="10" y="60" width="100" height="50" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="60" y="90" text-anchor="middle" fill="#1f5fa8" font-weight="700">요청</text>
+  <rect x="140" y="45" width="130" height="80" rx="6" fill="#fff" stroke="#1f5fa8"/><text x="205" y="68" text-anchor="middle" font-weight="700" fill="#1f5fa8">Phase 1·2 규칙</text><text x="205" y="88" text-anchor="middle" font-size="11" fill="#333">SQLi +5 (critical)</text><text x="205" y="106" text-anchor="middle" font-size="11" fill="#333">XSS +4 (error) …</text>
+  <rect x="300" y="45" width="130" height="80" rx="6" fill="#eef4fb" stroke="#2a7d4f"/><text x="365" y="70" text-anchor="middle" font-weight="700" fill="#2a7d4f">점수 누적</text><text x="365" y="92" text-anchor="middle" font-size="11" fill="#333">inbound_anomaly</text><text x="365" y="108" text-anchor="middle" font-size="11" fill="#333">_score = Σ</text>
+  <rect x="460" y="45" width="110" height="80" rx="6" fill="#fff" stroke="#b3261e"/><text x="515" y="72" text-anchor="middle" font-weight="700" fill="#b3261e">949110</text><text x="515" y="92" text-anchor="middle" font-size="11" fill="#333">score ≥ 임계값</text><text x="515" y="108" text-anchor="middle" font-size="11" fill="#333">(기본 5)</text>
+  <rect x="600" y="30" width="90" height="40" rx="6" fill="#b3261e"/><text x="645" y="55" text-anchor="middle" fill="#fff" font-weight="700">403 차단</text>
+  <rect x="600" y="100" width="90" height="40" rx="6" fill="#2a7d4f"/><text x="645" y="125" text-anchor="middle" fill="#fff" font-weight="700">통과</text>
+  <g stroke="#1f5fa8" stroke-width="1.8" marker-end="url(#a)"><line x1="110" y1="85" x2="136" y2="85"/><line x1="270" y1="85" x2="296" y2="85"/><line x1="430" y1="85" x2="456" y2="85"/><line x1="570" y1="70" x2="596" y2="52"/><line x1="570" y1="100" x2="596" y2="118"/></g>
+  <rect x="10" y="170" width="680" height="95" rx="6" fill="#eef4fb"/>
+  <text x="30" y="195" fill="#1f5fa8" font-weight="700">편집증 수준(Paranoia Level)</text>
+  <text x="30" y="217" fill="#333" font-size="11">PL1: 기본, 오탐 최소 · PL2: 일반 기업 권장 상한 · PL3: 금융·공공 고위험 · PL4: 매우 엄격(대량 튜닝 필요)</text>
+  <text x="30" y="239" fill="#333" font-size="11">운영 순서: 탐지 전용(DetectionOnly) → 로그로 예외 규칙 작성 → 높은 임계값으로 차단 시작 → 임계값을 단계적으로 5까지 낮춤</text>
+</svg>

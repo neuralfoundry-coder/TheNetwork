@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker>
+  <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker>
+  <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker></defs>
+  <text x="360" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">애니캐스트 클라우드 스크러빙: BGP 우회 → 정화 → GRE 반환</text>
+  <rect x="10" y="60" width="120" height="50" rx="6" fill="#b3261e"/><text x="70" y="82" text-anchor="middle" fill="#fff" font-weight="700">봇넷</text><text x="70" y="99" text-anchor="middle" fill="#fff" font-size="11">수 Tbps</text>
+  <rect x="10" y="200" width="120" height="50" rx="6" fill="#1f5fa8"/><text x="70" y="230" text-anchor="middle" fill="#fff" font-weight="700">정상 사용자</text>
+  <rect x="200" y="40" width="220" height="230" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="310" y="62" text-anchor="middle" fill="#1f5fa8" font-weight="700">스크러빙 센터(애니캐스트 다수 PoP)</text>
+  <rect x="220" y="80" width="180" height="36" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="310" y="103" text-anchor="middle" font-size="11">1. 엣지 ACL·FlowSpec(반사 포트)</text>
+  <rect x="220" y="126" width="180" height="36" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="310" y="149" text-anchor="middle" font-size="11">2. SYN 프록시·상태 검증</text>
+  <rect x="220" y="172" width="180" height="36" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="310" y="195" text-anchor="middle" font-size="11">3. L7 챌린지·평판·레이트</text>
+  <rect x="220" y="218" width="180" height="36" rx="4" fill="#fff" stroke="#2a7d4f"/><text x="310" y="241" text-anchor="middle" font-size="11">4. 정상 트래픽만 전달</text>
+  <rect x="520" y="120" width="180" height="80" rx="8" fill="#fff" stroke="#2a7d4f"/>
+  <text x="610" y="146" text-anchor="middle" fill="#2a7d4f" font-weight="700">고객 데이터센터</text><text x="610" y="166" text-anchor="middle" font-size="11" fill="#333">GRE/전용회선 수신</text><text x="610" y="184" text-anchor="middle" font-size="11" fill="#333">/24 광고는 스크러버가</text>
+  <g stroke-width="2"><line x1="130" y1="85" x2="196" y2="100" stroke="#b3261e" marker-end="url(#r)"/><line x1="130" y1="225" x2="196" y2="200" stroke="#1f5fa8" marker-end="url(#a)"/>
+  <line x1="420" y1="236" x2="516" y2="180" stroke="#2a7d4f" marker-end="url(#g)"/></g>
+  <text x="470" y="245" font-size="11" fill="#2a7d4f">GRE 터널</text>
+  <rect x="10" y="285" width="700" height="28" rx="4" fill="#eef4fb"/>
+  <text x="360" y="304" text-anchor="middle" font-size="11" fill="#333">평시 직접 수신(on-demand) 또는 항상 경유(always-on). 원 서버 IP가 노출되면 우회 공격을 받으므로 오리진은 스크러버 IP만 허용.</text>
+</svg>

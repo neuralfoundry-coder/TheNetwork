@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <text x="360" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">소프트웨어 공급망 공격 지점과 방어 통제</text>
+  <g text-anchor="middle">
+    <rect x="10" y="50" width="120" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="70" y="76" font-weight="700" fill="#1f5fa8">소스·기여자</text><text x="70" y="96" font-size="11">XZ Utils</text>
+    <rect x="155" y="50" width="120" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="215" y="76" font-weight="700" fill="#1f5fa8">의존성</text><text x="215" y="96" font-size="11">3CX(상위 앱)</text>
+    <rect x="300" y="50" width="120" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="360" y="76" font-weight="700" fill="#1f5fa8">빌드 시스템</text><text x="360" y="96" font-size="11">SolarWinds</text>
+    <rect x="445" y="50" width="120" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="505" y="76" font-weight="700" fill="#1f5fa8">배포·업데이트</text><text x="505" y="96" font-size="11">서명된 업데이트</text>
+    <rect x="590" y="50" width="120" height="60" rx="6" fill="#b3261e"/><text x="650" y="76" fill="#fff" font-weight="700">고객 환경</text><text x="650" y="96" fill="#fff" font-size="11">수천~수만 조직</text>
+  </g>
+  <g stroke="#1f5fa8" stroke-width="1.8" marker-end="url(#a)"><line x1="130" y1="80" x2="151" y2="80"/><line x1="275" y1="80" x2="296" y2="80"/><line x1="420" y1="80" x2="441" y2="80"/><line x1="565" y1="80" x2="586" y2="80"/></g>
+  <g font-size="11" fill="#2a7d4f" text-anchor="middle">
+    <text x="70" y="140">관리자 다중화</text><text x="70" y="158">릴리스 재현성</text>
+    <text x="215" y="140">SBOM·버전 고정</text><text x="215" y="158">취약점 추적</text>
+    <text x="360" y="140">SLSA 빌드 격리</text><text x="360" y="158">빌드 출처 증명</text>
+    <text x="505" y="140">서명 검증(Sigstore)</text><text x="505" y="158">단계적 배포</text>
+    <text x="650" y="140">egress 통제</text><text x="650" y="158">행위 탐지(NDR)</text>
+  </g>
+  <rect x="10" y="185" width="700" height="80" rx="8" fill="#eef4fb"/>
+  <text x="360" y="210" text-anchor="middle" fill="#333">공통 교훈: "서명되어 있다"는 "안전하다"가 아니다</text>
+  <text x="360" y="232" text-anchor="middle" fill="#333" font-size="11">정상 서명된 업데이트도 감염될 수 있으므로, 업데이트 이후의 네트워크 행위(신규 외부 통신)를 감시하는 것이 마지막 방어선이다</text>
+  <text x="360" y="252" text-anchor="middle" fill="#333" font-size="11">SolarWinds는 FireEye의 이상 MFA 등록 탐지로, XZ는 한 엔지니어의 SSH 지연 관찰로 발견됐다</text>
+</svg>

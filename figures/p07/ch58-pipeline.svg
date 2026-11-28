@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <text x="360" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">보안 텔레메트리 파이프라인: 수집 → 정규화 → 탐지 → 대응</text>
+  <rect x="10" y="45" width="140" height="210" rx="8" fill="#fff" stroke="#1f5fa8"/><text x="80" y="68" text-anchor="middle" font-weight="700" fill="#1f5fa8">소스</text>
+  <g font-size="11"><text x="22" y="94">NetFlow/IPFIX</text><text x="22" y="116">Zeek 로그</text><text x="22" y="138">Suricata eve.json</text><text x="22" y="160">EDR·OS 로그</text><text x="22" y="182">IdP·SaaS 감사 로그</text><text x="22" y="204">방화벽·프록시·DNS</text><text x="22" y="226">PCAP(링 버퍼)</text></g>
+  <rect x="180" y="45" width="140" height="210" rx="8" fill="#eef4fb" stroke="#1f5fa8"/><text x="250" y="68" text-anchor="middle" font-weight="700" fill="#1f5fa8">수집·정규화</text>
+  <g font-size="11"><text x="192" y="94">에이전트·syslog</text><text x="192" y="116">Kafka 버퍼</text><text x="192" y="138">파싱·OCSF/ECS 매핑</text><text x="192" y="160">자산·사용자 보강</text><text x="192" y="182">위협 인텔 매칭</text><text x="192" y="204">핫/웜/콜드 저장</text></g>
+  <rect x="350" y="45" width="160" height="210" rx="8" fill="#fff" stroke="#b3261e"/><text x="430" y="68" text-anchor="middle" font-weight="700" fill="#b3261e">탐지(SIEM/NDR)</text>
+  <g font-size="11"><text x="362" y="94">Sigma 규칙(코드)</text><text x="362" y="116">상관 분석·시퀀스</text><text x="362" y="138">통계·ML 이상 탐지</text><text x="362" y="160">비콘·JA4 분석</text><text x="362" y="182">위험 점수 누적</text><text x="362" y="204">ATT&amp;CK 태깅</text></g>
+  <rect x="540" y="45" width="170" height="210" rx="8" fill="#eef4fb" stroke="#2a7d4f"/><text x="625" y="68" text-anchor="middle" font-weight="700" fill="#2a7d4f">대응(SOAR)</text>
+  <g font-size="11"><text x="552" y="94">경보 중복 제거·그룹화</text><text x="552" y="116">자동 보강(WHOIS, 평판)</text><text x="552" y="138">분석가 판정(사람)</text><text x="552" y="160">격리: EDR·NAC·FW</text><text x="552" y="182">계정 세션 회수</text><text x="552" y="204">티켓·보고·학습</text></g>
+  <g stroke="#1f5fa8" stroke-width="1.8" marker-end="url(#a)"><line x1="150" y1="150" x2="176" y2="150"/><line x1="320" y1="150" x2="346" y2="150"/><line x1="510" y1="150" x2="536" y2="150"/></g>
+  <path d="M625,255 L625,285 L250,285 L250,259" fill="none" stroke="#2a7d4f" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text x="437" y="280" text-anchor="middle" font-size="11" fill="#2a7d4f">피드백: 오탐 튜닝·새 탐지 규칙</text>
+</svg>

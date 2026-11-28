@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Pretendard, sans-serif" font-size="12">
+  <rect x="0" y="0" width="720" height="300" fill="#eef4fb"/>
+  <text x="360" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">Lockheed Martin Cyber Kill Chain과 방어 개입 지점</text>
+  <g font-weight="700" fill="#fff" text-anchor="middle">
+    <rect x="12" y="50" width="90" height="56" rx="6" fill="#1f5fa8"/><text x="57" y="74">1 정찰</text><text x="57" y="92" font-size="11" font-weight="400">Recon</text>
+    <rect x="112" y="50" width="90" height="56" rx="6" fill="#1f5fa8"/><text x="157" y="74">2 무기화</text><text x="157" y="92" font-size="11" font-weight="400">Weaponize</text>
+    <rect x="212" y="50" width="90" height="56" rx="6" fill="#1f5fa8"/><text x="257" y="74">3 전달</text><text x="257" y="92" font-size="11" font-weight="400">Delivery</text>
+    <rect x="312" y="50" width="90" height="56" rx="6" fill="#b3261e"/><text x="357" y="74">4 익스플로잇</text><text x="357" y="92" font-size="11" font-weight="400">Exploitation</text>
+    <rect x="412" y="50" width="90" height="56" rx="6" fill="#b3261e"/><text x="457" y="74">5 설치</text><text x="457" y="92" font-size="11" font-weight="400">Installation</text>
+    <rect x="512" y="50" width="90" height="56" rx="6" fill="#b3261e"/><text x="557" y="74">6 C2</text><text x="557" y="92" font-size="11" font-weight="400">Command</text>
+    <rect x="612" y="50" width="96" height="56" rx="6" fill="#b3261e"/><text x="660" y="74">7 목표 수행</text><text x="660" y="92" font-size="11" font-weight="400">Actions</text>
+  </g>
+  <g fill="#333" font-size="11" text-anchor="middle">
+    <text x="57" y="135">외부 노출 자산</text><text x="57" y="150">관리(EASM)</text>
+    <text x="157" y="135">위협 인텔</text><text x="157" y="150">(관측 어려움)</text>
+    <text x="257" y="135">메일 게이트웨이</text><text x="257" y="150">WAF·URL 필터</text>
+    <text x="357" y="135">패치·EDR</text><text x="357" y="150">IPS 가상패치</text>
+    <text x="457" y="135">애플리케이션</text><text x="457" y="150">허용목록</text>
+    <text x="557" y="135">egress 통제</text><text x="557" y="150">DNS 싱크홀·NDR</text>
+    <text x="660" y="135">DLP·세분화</text><text x="660" y="150">백업·복구</text>
+  </g>
+  <line x1="20" y1="185" x2="700" y2="185" stroke="#2a7d4f" stroke-width="2"/>
+  <rect x="20" y="200" width="330" height="80" rx="6" fill="#fff" stroke="#2a7d4f"/>
+  <text x="185" y="225" text-anchor="middle" fill="#2a7d4f" font-weight="700">왼쪽에서 끊을수록 비용이 작다</text>
+  <text x="185" y="248" text-anchor="middle" fill="#333" font-size="11">전달 단계 차단 = 사고가 아닌 '이벤트'</text>
+  <text x="185" y="266" text-anchor="middle" fill="#333" font-size="11">설치 이후 = 포렌식·복구 비용 발생</text>
+  <rect x="370" y="200" width="330" height="80" rx="6" fill="#fff" stroke="#b3261e"/>
+  <text x="535" y="225" text-anchor="middle" fill="#b3261e" font-weight="700">한계: 선형 모델</text>
+  <text x="535" y="248" text-anchor="middle" fill="#333" font-size="11">내부자·클라우드·공급망은 1–3단계를 건너뜀</text>
+  <text x="535" y="266" text-anchor="middle" fill="#333" font-size="11">→ ATT&amp;CK 전술/기법 매트릭스로 보완</text>
+</svg>

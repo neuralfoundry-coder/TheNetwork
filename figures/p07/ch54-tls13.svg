@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker>
+  <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker></defs>
+  <rect x="60" y="10" width="140" height="34" rx="6" fill="#1f5fa8"/><text x="130" y="32" fill="#fff" text-anchor="middle" font-weight="700">클라이언트</text>
+  <rect x="480" y="10" width="140" height="34" rx="6" fill="#1f5fa8"/><text x="550" y="32" fill="#fff" text-anchor="middle" font-weight="700">서버</text>
+  <line x1="130" y1="44" x2="130" y2="350" stroke="#888" stroke-dasharray="4 4"/><line x1="550" y1="44" x2="550" y2="350" stroke="#888" stroke-dasharray="4 4"/>
+  <line x1="130" y1="80" x2="546" y2="100" stroke="#1f5fa8" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="340" y="70" text-anchor="middle" fill="#1f5fa8">ClientHello: key_share(X25519MLKEM768 ≈1.2KB), sig_algs, SNI/ECH</text>
+  <line x1="550" y1="125" x2="134" y2="145" stroke="#1f5fa8" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="340" y="120" text-anchor="middle" fill="#1f5fa8">ServerHello: key_share(X25519 공개값 + ML-KEM 암호문)</text>
+  <rect x="160" y="160" width="360" height="24" rx="4" fill="#eef4fb"/><text x="340" y="177" text-anchor="middle" fill="#333" font-size="11">이후 handshake 키로 암호화 (ECDHE 비밀 ‖ ML-KEM 공유 비밀 → HKDF)</text>
+  <line x1="550" y1="200" x2="134" y2="230" stroke="#2a7d4f" stroke-width="1.8" marker-end="url(#g)"/>
+  <text x="340" y="198" text-anchor="middle" fill="#2a7d4f">{EncryptedExtensions, Certificate, CertificateVerify, Finished}</text>
+  <line x1="130" y1="260" x2="546" y2="280" stroke="#2a7d4f" stroke-width="1.8" marker-end="url(#g)"/>
+  <text x="340" y="256" text-anchor="middle" fill="#2a7d4f">{Finished} + 애플리케이션 데이터</text>
+  <text x="340" y="320" text-anchor="middle" fill="#b3261e" font-size="11">1-RTT 완료. 인증서도 암호화되어 중간 장비는 볼 수 없다. 서명(인증)은 아직 고전 알고리즘.</text>
+  <text x="340" y="340" text-anchor="middle" fill="#b3261e" font-size="11">키 교환(기밀성)을 먼저 PQ로 — HNDL 방어가 우선이기 때문</text>
+</svg>

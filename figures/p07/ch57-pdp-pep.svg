@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <text x="360" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">NIST SP 800-207 논리 구성 요소</text>
+  <rect x="230" y="40" width="260" height="100" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="360" y="62" text-anchor="middle" font-weight="700" fill="#1f5fa8">정책 결정 지점(PDP)</text>
+  <rect x="245" y="75" width="110" height="50" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="300" y="98" text-anchor="middle" font-size="11">Policy Engine</text><text x="300" y="114" text-anchor="middle" font-size="11">신뢰 알고리즘</text>
+  <rect x="365" y="75" width="110" height="50" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="420" y="98" text-anchor="middle" font-size="11">Policy Admin</text><text x="420" y="114" text-anchor="middle" font-size="11">세션 토큰 발급</text>
+  <rect x="10" y="40" width="190" height="200" rx="8" fill="#fff" stroke="#2a7d4f"/>
+  <text x="105" y="62" text-anchor="middle" font-weight="700" fill="#2a7d4f">신호(입력)</text>
+  <g font-size="11" fill="#333"><text x="25" y="88">ID 제공자(IdP)·MFA</text><text x="25" y="110">단말 상태(EDR, 패치)</text><text x="25" y="132">위협 인텔·UEBA</text><text x="25" y="154">데이터 분류(C/S/O)</text><text x="25" y="176">활동 로그·SIEM</text><text x="25" y="198">PKI·워크로드 신원</text><text x="25" y="220">규정·정책</text></g>
+  <line x1="200" y1="100" x2="226" y2="100" stroke="#2a7d4f" stroke-width="1.8" marker-end="url(#a)"/>
+  <rect x="80" y="260" width="130" height="50" rx="6" fill="#1f5fa8"/><text x="145" y="290" text-anchor="middle" fill="#fff" font-weight="700">주체(사용자·단말)</text>
+  <rect x="290" y="250" width="140" height="70" rx="6" fill="#b3261e"/><text x="360" y="280" text-anchor="middle" fill="#fff" font-weight="700">PEP</text><text x="360" y="300" text-anchor="middle" fill="#fff" font-size="11">프록시·게이트웨이</text>
+  <rect x="510" y="260" width="140" height="50" rx="6" fill="#2a7d4f"/><text x="580" y="290" text-anchor="middle" fill="#fff" font-weight="700">자원(앱·데이터)</text>
+  <g stroke="#1f5fa8" stroke-width="1.8" marker-end="url(#a)"><line x1="210" y1="285" x2="286" y2="285"/><line x1="430" y1="285" x2="506" y2="285"/></g>
+  <line x1="360" y1="140" x2="360" y2="246" stroke="#b3261e" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a)"/>
+  <text x="372" y="200" font-size="11" fill="#b3261e">제어 평면: 허용/거부·세션 조건</text>
+  <text x="480" y="245" font-size="11" fill="#333">데이터 평면: 요청 단위 시행</text>
+</svg>
