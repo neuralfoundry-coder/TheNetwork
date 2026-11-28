@@ -17,11 +17,15 @@
 
 #counter(page).update(1)
 
-// ── 본문: 부(Part)별 include. 집필 진행에 따라 추가 ──
-#part(2, "고전 프로토콜", [IP, TCP/UDP, 라우팅, DNS — 인터넷을 지탱해 온 프로토콜을 바닥부터.])
-#counter(heading).update(11)
-#include "chapters/p02/ch12-tcp.typ"
-
-#part(10, "Rust 네트워크 프로그래밍 실전", [std::net에서 tokio, QUIC, eBPF까지 — 직접 만들며 이해한다.])
-#counter(heading).update(71)
-#include "chapters/p10/ch72-tcp-proxy.typ"
+// ── 본문: 부별 part.typ 가 자기 장들을 include ──
+#include "chapters/p01/part.typ"
+#include "chapters/p02/part.typ"
+#include "chapters/p03/part.typ"
+#include "chapters/p04/part.typ"
+#include "chapters/p05/part.typ"
+#include "chapters/p06/part.typ"
+#include "chapters/p07/part.typ"
+#include "chapters/p08/part.typ"
+#include "chapters/p09/part.typ"
+#include "chapters/p10/part.typ"
+#include "chapters/appendix/part.typ"
