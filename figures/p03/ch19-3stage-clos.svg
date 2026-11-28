@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" font-family="Pretendard, sans-serif" font-size="12">
+  <rect x="0" y="0" width="680" height="400" fill="#ffffff"/>
+  <text x="340" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">3-stage Clos (Leaf–Spine) : 모든 Leaf는 모든 Spine에 연결</text>
+  <g stroke="#1f5fa8" stroke-width="1.2" opacity="0.7">
+    <line x1="140" y1="95" x2="90" y2="215"/><line x1="140" y1="95" x2="210" y2="215"/><line x1="140" y1="95" x2="330" y2="215"/><line x1="140" y1="95" x2="450" y2="215"/><line x1="140" y1="95" x2="570" y2="215"/>
+    <line x1="270" y1="95" x2="90" y2="215"/><line x1="270" y1="95" x2="210" y2="215"/><line x1="270" y1="95" x2="330" y2="215"/><line x1="270" y1="95" x2="450" y2="215"/><line x1="270" y1="95" x2="570" y2="215"/>
+    <line x1="400" y1="95" x2="90" y2="215"/><line x1="400" y1="95" x2="210" y2="215"/><line x1="400" y1="95" x2="330" y2="215"/><line x1="400" y1="95" x2="450" y2="215"/><line x1="400" y1="95" x2="570" y2="215"/>
+    <line x1="530" y1="95" x2="90" y2="215"/><line x1="530" y1="95" x2="210" y2="215"/><line x1="530" y1="95" x2="330" y2="215"/><line x1="530" y1="95" x2="450" y2="215"/><line x1="530" y1="95" x2="570" y2="215"/>
+  </g>
+  <g fill="#1f5fa8">
+    <rect x="95" y="60" width="90" height="35" rx="5"/><rect x="225" y="60" width="90" height="35" rx="5"/>
+    <rect x="355" y="60" width="90" height="35" rx="5"/><rect x="485" y="60" width="90" height="35" rx="5"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-weight="700">
+    <text x="140" y="82">Spine 1</text><text x="270" y="82">Spine 2</text><text x="400" y="82">Spine 3</text><text x="530" y="82">Spine 4</text>
+  </g>
+  <g fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5">
+    <rect x="50" y="215" width="80" height="35" rx="5"/><rect x="170" y="215" width="80" height="35" rx="5"/>
+    <rect x="290" y="215" width="80" height="35" rx="5"/><rect x="410" y="215" width="80" height="35" rx="5"/>
+    <rect x="530" y="215" width="80" height="35" rx="5" fill="#fbeeee" stroke="#b3261e"/>
+  </g>
+  <g fill="#1f5fa8" text-anchor="middle" font-weight="700">
+    <text x="90" y="237">Leaf 1</text><text x="210" y="237">Leaf 2</text><text x="330" y="237">Leaf 3</text><text x="450" y="237">Leaf 4</text>
+    <text x="570" y="237" fill="#b3261e">Border Leaf</text>
+  </g>
+  <g stroke="#2a7d4f" stroke-width="1.2">
+    <line x1="75" y1="250" x2="70" y2="300"/><line x1="105" y1="250" x2="110" y2="300"/>
+    <line x1="195" y1="250" x2="190" y2="300"/><line x1="225" y1="250" x2="230" y2="300"/>
+    <line x1="315" y1="250" x2="310" y2="300"/><line x1="345" y1="250" x2="350" y2="300"/>
+    <line x1="435" y1="250" x2="430" y2="300"/><line x1="465" y1="250" x2="470" y2="300"/>
+    <line x1="570" y1="250" x2="570" y2="300"/>
+  </g>
+  <g fill="#2a7d4f">
+    <rect x="58" y="300" width="24" height="30"/><rect x="98" y="300" width="24" height="30"/>
+    <rect x="178" y="300" width="24" height="30"/><rect x="218" y="300" width="24" height="30"/>
+    <rect x="298" y="300" width="24" height="30"/><rect x="338" y="300" width="24" height="30"/>
+    <rect x="418" y="300" width="24" height="30"/><rect x="458" y="300" width="24" height="30"/>
+  </g>
+  <rect x="535" y="300" width="70" height="30" rx="4" fill="#b3261e"/>
+  <text x="570" y="319" fill="#fff" text-anchor="middle" font-size="11">WAN / FW</text>
+  <text x="270" y="352" text-anchor="middle" fill="#2a7d4f" font-size="11">서버(랙 단위, ToR = Leaf)</text>
+  <text x="20" y="82" font-size="11" fill="#333">Stage 2</text>
+  <text x="20" y="237" font-size="11" fill="#333">Stage 1/3</text>
+  <text x="340" y="380" text-anchor="middle" font-size="11" fill="#333">서버 → 서버 경로는 항상 Leaf → Spine → Leaf (홉 수 일정), Spine 수 = ECMP 경로 수</text>
+</svg>

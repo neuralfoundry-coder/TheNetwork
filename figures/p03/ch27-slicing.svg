@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="Pretendard, sans-serif" font-size="12">
+  <text x="340" y="22" text-anchor="middle" font-weight="700" font-size="13" fill="#1f5fa8">종단 간 네트워크 슬라이스 — RAN·전송·코어를 S-NSSAI로 묶는다</text>
+  <g text-anchor="middle" font-weight="700" fill="#1f5fa8"><text x="110" y="50">RAN</text><text x="290" y="50">전송망(Transport)</text><text x="480" y="50">5G 코어</text><text x="620" y="50">DN</text></g>
+  <rect x="50" y="60" width="120" height="200" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+  <rect x="200" y="60" width="180" height="200" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+  <rect x="410" y="60" width="140" height="200" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+  <g stroke-width="10" stroke-linecap="round" opacity="0.85">
+    <line x1="70" y1="100" x2="640" y2="100" stroke="#1f5fa8"/>
+    <line x1="70" y1="160" x2="640" y2="160" stroke="#2a7d4f"/>
+    <line x1="70" y1="220" x2="640" y2="220" stroke="#b3261e"/>
+  </g>
+  <g font-size="11"><text x="60" y="88">SST=1 eMBB (SD 미지정)</text><text x="60" y="148">SST=2 URLLC (SD 0x000010)</text><text x="60" y="208">SST=3 mIoT · 공장 특화</text></g>
+  <g font-size="11" fill="#333"><text x="210" y="122">SR Policy·Flex-Algo 128</text><text x="210" y="182">FlexE 하드 격리·저지연</text><text x="210" y="242">VRF·QoS 큐</text>
+  <text x="420" y="122">공용 AMF, SMF-a/UPF-a</text><text x="420" y="182">전용 SMF-b, 엣지 UPF</text><text x="420" y="242">전용 UPF·로컬 DN</text></g>
+  <text x="340" y="285" text-anchor="middle" font-size="11" fill="#555">NSSF가 허용 NSSAI를 결정하고, 슬라이스별로 다른 SMF·UPF·전송 경로가 선택된다</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" font-family="Pretendard, sans-serif" font-size="12">
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker>
+  </defs>
+  <rect width="680" height="400" fill="#fff"/>
+  <text x="340" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">EVPN 제어 평면 학습과 VXLAN 데이터 평면</text>
+  <rect x="270" y="45" width="140" height="40" rx="6" fill="#1f5fa8"/>
+  <text x="340" y="63" fill="#fff" text-anchor="middle" font-weight="700">Spine (RR / eBGP)</text>
+  <text x="340" y="78" fill="#fff" text-anchor="middle" font-size="11">L2VPN EVPN AFI 25 / SAFI 70</text>
+  <rect x="60" y="180" width="150" height="50" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5"/>
+  <text x="135" y="202" text-anchor="middle" fill="#1f5fa8" font-weight="700">Leaf1 VTEP</text><text x="135" y="220" text-anchor="middle" font-size="11">10.0.1.101</text>
+  <rect x="470" y="180" width="150" height="50" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5"/>
+  <text x="545" y="202" text-anchor="middle" fill="#1f5fa8" font-weight="700">Leaf2 VTEP</text><text x="545" y="220" text-anchor="middle" font-size="11">10.0.1.102</text>
+  <rect x="85" y="300" width="100" height="40" rx="5" fill="#2a7d4f"/><text x="135" y="318" fill="#fff" text-anchor="middle" font-weight="700">VM-A</text><text x="135" y="333" fill="#fff" text-anchor="middle" font-size="11">10.10.1.11</text>
+  <rect x="495" y="300" width="100" height="40" rx="5" fill="#2a7d4f"/><text x="545" y="318" fill="#fff" text-anchor="middle" font-weight="700">VM-B</text><text x="545" y="333" fill="#fff" text-anchor="middle" font-size="11">10.10.1.22</text>
+  <line x1="135" y1="300" x2="135" y2="232" stroke="#2a7d4f" stroke-width="1.8" marker-end="url(#g)"/>
+  <text x="145" y="270" fill="#2a7d4f" font-size="11">① ARP/GARP → MAC·IP 로컬 학습</text>
+  <line x1="170" y1="180" x2="290" y2="87" stroke="#2a7d4f" stroke-width="1.8" marker-end="url(#g)"/>
+  <text x="40" y="130" fill="#2a7d4f" font-size="11">② Type-2 광고: MAC-A, IP-A,</text>
+  <text x="40" y="145" fill="#2a7d4f" font-size="11">L2VNI 10100, NH 10.0.1.101, RT</text>
+  <line x1="390" y1="87" x2="510" y2="180" stroke="#2a7d4f" stroke-width="1.8" marker-end="url(#g)"/>
+  <text x="455" y="130" fill="#2a7d4f" font-size="11">③ 반사/전달 → Leaf2 가</text>
+  <text x="455" y="145" fill="#2a7d4f" font-size="11">MAC 테이블·ARP 억제 캐시 설치</text>
+  <path d="M470,215 C340,260 340,260 212,215" fill="none" stroke="#1f5fa8" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#b)"/>
+  <text x="340" y="262" text-anchor="middle" fill="#1f5fa8" font-size="11" font-weight="700">④ VM-B→VM-A: VXLAN 터널 (VNI 10100) — 언더레이 ECMP 경유</text>
+  <text x="340" y="375" text-anchor="middle" fill="#b3261e" font-size="11">홍수(flood-and-learn) 없이 제어 평면으로 MAC/IP 를 배포 — BUM 은 Type-3 로 구성한 Ingress Replication 또는 멀티캐스트</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <text x="320" y="22" text-anchor="middle" font-weight="700" font-size="13" fill="#1f5fa8">계층형 캐시(Tiered Cache)와 오리진 실드</text>
+  <g text-anchor="middle">
+    <rect x="20" y="70" width="110" height="60" rx="6" fill="#fff" stroke="#2a7d4f"/><text x="75" y="96">사용자</text><text x="75" y="114" font-size="11">브라우저 캐시</text>
+    <rect x="170" y="50" width="120" height="100" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="230" y="80" font-weight="700">엣지 PoP</text><text x="230" y="100" font-size="11">L1 캐시(RAM·NVMe)</text><text x="230" y="118" font-size="11">TLS 종단·WAF</text><text x="230" y="136" font-size="11">히트율 85~95%</text>
+    <rect x="330" y="50" width="130" height="100" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="395" y="80" font-weight="700">상위 계층/실드</text><text x="395" y="100" font-size="11">L2 지역 캐시</text><text x="395" y="118" font-size="11">요청 병합(collapse)</text><text x="395" y="136" font-size="11">미스 집약</text>
+    <rect x="500" y="60" width="120" height="80" rx="6" fill="#1f5fa8"/><text x="560" y="94" fill="#fff" font-weight="700">오리진</text><text x="560" y="114" fill="#fff" font-size="11">웹·객체 스토리지</text>
+  </g>
+  <g stroke="#1f5fa8" stroke-width="2" marker-end="url(#a)"><line x1="132" y1="100" x2="168" y2="100"/><line x1="292" y1="100" x2="328" y2="100"/><line x1="462" y1="100" x2="498" y2="100"/></g>
+  <text x="320" y="185" text-anchor="middle" font-size="11">엣지 미스만 실드로, 실드 미스만 오리진으로 — 오리진 요청은 엣지 수가 아닌 실드 수에 비례</text>
+  <text x="320" y="210" text-anchor="middle" font-size="11" fill="#b3261e">오리진 IP는 실드 대역에서만 접근 허용(ACL·mTLS)해 우회 공격을 차단</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" font-family="Pretendard, sans-serif" font-size="12">
+  <text x="340" y="22" text-anchor="middle" font-weight="700" font-size="13" fill="#1f5fa8">5G 코어 서비스 기반 아키텍처(SBA) — 제어 평면은 HTTP/2 버스, 사용자 평면은 N3/N6</text>
+  <rect x="30" y="40" width="620" height="150" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="44" y="58" font-size="11" fill="#1f5fa8" font-weight="700">제어 평면(Control Plane)</text>
+  <g fill="#fff" stroke="#1f5fa8" stroke-width="1.5">
+    <rect x="50" y="68" width="70" height="34" rx="5"/><rect x="130" y="68" width="70" height="34" rx="5"/><rect x="210" y="68" width="70" height="34" rx="5"/><rect x="290" y="68" width="70" height="34" rx="5"/><rect x="370" y="68" width="70" height="34" rx="5"/><rect x="450" y="68" width="70" height="34" rx="5"/><rect x="530" y="68" width="100" height="34" rx="5"/>
+    <rect x="90" y="146" width="70" height="34" rx="5"/><rect x="210" y="146" width="70" height="34" rx="5"/><rect x="330" y="146" width="70" height="34" rx="5"/><rect x="450" y="146" width="70" height="34" rx="5"/>
+  </g>
+  <g text-anchor="middle" font-weight="700">
+    <text x="85" y="90">NSSF</text><text x="165" y="90">NEF</text><text x="245" y="90">NRF</text><text x="325" y="90">PCF</text><text x="405" y="90">UDM</text><text x="485" y="90">AF</text><text x="580" y="90">SEPP(로밍)</text>
+    <text x="125" y="168">AUSF</text><text x="245" y="168">AMF</text><text x="365" y="168">SMF</text><text x="485" y="168">UDR</text>
+  </g>
+  <line x1="50" y1="124" x2="630" y2="124" stroke="#1f5fa8" stroke-width="4"/>
+  <text x="340" y="119" text-anchor="middle" font-size="11" fill="#1f5fa8">SBI: HTTP/2 + JSON(OpenAPI), TLS·OAuth2 토큰</text>
+  <g stroke="#1f5fa8" stroke-width="1.2"><line x1="85" y1="102" x2="85" y2="124"/><line x1="165" y1="102" x2="165" y2="124"/><line x1="245" y1="102" x2="245" y2="124"/><line x1="325" y1="102" x2="325" y2="124"/><line x1="405" y1="102" x2="405" y2="124"/><line x1="485" y1="102" x2="485" y2="124"/><line x1="580" y1="102" x2="580" y2="124"/><line x1="125" y1="124" x2="125" y2="146"/><line x1="245" y1="124" x2="245" y2="146"/><line x1="365" y1="124" x2="365" y2="146"/><line x1="485" y1="124" x2="485" y2="146"/></g>
+  <rect x="40" y="250" width="70" height="40" rx="20" fill="#fff" stroke="#2a7d4f" stroke-width="1.5"/><text x="75" y="275" text-anchor="middle" font-weight="700">UE</text>
+  <rect x="170" y="250" width="90" height="40" rx="5" fill="#fff" stroke="#2a7d4f" stroke-width="1.5"/><text x="215" y="275" text-anchor="middle" font-weight="700">gNB(RAN)</text>
+  <rect x="340" y="250" width="90" height="40" rx="5" fill="#2a7d4f"/><text x="385" y="275" text-anchor="middle" font-weight="700" fill="#fff">UPF</text>
+  <rect x="520" y="250" width="120" height="40" rx="5" fill="#fff" stroke="#2a7d4f" stroke-width="1.5"/><text x="580" y="275" text-anchor="middle" font-weight="700">DN(인터넷·MEC)</text>
+  <g stroke="#2a7d4f" stroke-width="2"><line x1="110" y1="270" x2="170" y2="270"/><line x1="260" y1="270" x2="340" y2="270"/><line x1="430" y1="270" x2="520" y2="270"/></g>
+  <g font-size="11" fill="#2a7d4f" text-anchor="middle"><text x="140" y="262">Uu</text><text x="300" y="262">N3 (GTP-U)</text><text x="475" y="262">N6</text></g>
+  <g stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 3"><line x1="215" y1="250" x2="245" y2="180"/><line x1="385" y1="250" x2="365" y2="180"/><line x1="75" y1="250" x2="235" y2="180"/></g>
+  <g font-size="11" fill="#b3261e"><text x="236" y="222">N2 (NGAP/SCTP)</text><text x="380" y="222">N4 (PFCP/UDP 8805)</text><text x="70" y="222">N1 (NAS)</text></g>
+  <text x="340" y="320" text-anchor="middle" font-size="11" fill="#555">빨간 점선은 SBI가 아닌 기준점(reference point) 인터페이스, 초록 실선은 사용자 트래픽 경로</text>
+</svg>

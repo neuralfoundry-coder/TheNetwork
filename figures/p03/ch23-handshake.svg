@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker>
+  <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker>
+  <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker></defs>
+  <text x="320" y="22" text-anchor="middle" font-weight="700" font-size="13" fill="#1f5fa8">TCP+TLS 1.3 대비 QUIC의 연결 수립 왕복 수</text>
+  <rect x="10" y="34" width="300" height="286" rx="6" fill="#eef4fb"/>
+  <rect x="330" y="34" width="300" height="286" rx="6" fill="#eef4fb"/>
+  <text x="160" y="54" text-anchor="middle" font-weight="700">TCP + TLS 1.3 (2-RTT)</text>
+  <text x="480" y="54" text-anchor="middle" font-weight="700">QUIC 1-RTT / 0-RTT</text>
+  <text x="40" y="76" text-anchor="middle">클라이언트</text><text x="280" y="76" text-anchor="middle">서버</text>
+  <text x="360" y="76" text-anchor="middle">클라이언트</text><text x="600" y="76" text-anchor="middle">서버</text>
+  <g stroke="#555" stroke-width="1"><line x1="40" y1="84" x2="40" y2="310"/><line x1="280" y1="84" x2="280" y2="310"/><line x1="360" y1="84" x2="360" y2="310"/><line x1="600" y1="84" x2="600" y2="310"/></g>
+  <g stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#a)">
+    <line x1="40" y1="96" x2="278" y2="116"/><line x1="280" y1="122" x2="42" y2="142"/>
+    <line x1="40" y1="160" x2="278" y2="180"/><line x1="280" y1="186" x2="42" y2="206"/>
+    <line x1="360" y1="96" x2="598" y2="116"/><line x1="600" y1="122" x2="362" y2="142"/>
+  </g>
+  <g stroke="#2a7d4f" stroke-width="1.6" marker-end="url(#g)"><line x1="40" y1="222" x2="278" y2="242"/><line x1="360" y1="158" x2="598" y2="178"/></g>
+  <g font-size="11">
+    <text x="150" y="100" text-anchor="middle">SYN</text><text x="170" y="128" text-anchor="middle">SYN-ACK</text>
+    <text x="150" y="164" text-anchor="middle">ACK + ClientHello(key_share)</text>
+    <text x="170" y="198" text-anchor="middle">ServerHello … Finished</text>
+    <text x="150" y="228" text-anchor="middle" fill="#2a7d4f">Finished + HTTP 요청</text>
+    <text x="470" y="100" text-anchor="middle">Initial: ClientHello</text>
+    <text x="490" y="128" text-anchor="middle">Initial+Handshake: SH…Fin</text>
+    <text x="470" y="164" text-anchor="middle" fill="#2a7d4f">Fin + HTTP/3 요청</text>
+  </g>
+  <line x1="330" y1="200" x2="630" y2="200" stroke="#1f5fa8" stroke-dasharray="4 3"/>
+  <text x="480" y="220" text-anchor="middle" font-weight="700">재연결(0-RTT, 세션 티켓 보유)</text>
+  <g stroke="#b3261e" stroke-width="1.6" marker-end="url(#r)"><line x1="360" y1="236" x2="598" y2="256"/></g>
+  <text x="470" y="242" text-anchor="middle" font-size="11" fill="#b3261e">Initial + 0-RTT 요청(early data)</text>
+  <g stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#a)"><line x1="600" y1="262" x2="362" y2="282"/></g>
+  <text x="490" y="290" text-anchor="middle" font-size="11">응답 즉시 도착</text>
+  <text x="160" y="290" text-anchor="middle" font-size="11" fill="#b3261e">첫 응답까지 최소 2 RTT</text>
+  <text x="480" y="312" text-anchor="middle" font-size="11" fill="#b3261e">0-RTT 데이터는 재전송 공격 가능</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <text x="340" y="22" text-anchor="middle" font-weight="700" font-size="13" fill="#1f5fa8">현대적 네트워크 관측성 파이프라인</text>
+  <g font-weight="700" fill="#1f5fa8" text-anchor="middle"><text x="85" y="48">장비(소스)</text><text x="265" y="48">수집기</text><text x="430" y="48">버스·저장</text><text x="590" y="48">소비</text></g>
+  <g fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5">
+    <rect x="20" y="60" width="130" height="40" rx="5"/><rect x="20" y="115" width="130" height="40" rx="5"/><rect x="20" y="170" width="130" height="40" rx="5"/><rect x="20" y="225" width="130" height="40" rx="5"/>
+  </g>
+  <g text-anchor="middle" font-size="11"><text x="85" y="84">gNMI 스트리밍(gRPC)</text><text x="85" y="139">SNMP 폴링 / Trap</text><text x="85" y="194">NetFlow·IPFIX·sFlow</text><text x="85" y="249">Syslog · BMP</text></g>
+  <g fill="#fff" stroke="#2a7d4f" stroke-width="1.5"><rect x="200" y="60" width="130" height="50" rx="5"/><rect x="200" y="125" width="130" height="50" rx="5"/><rect x="200" y="200" width="130" height="50" rx="5"/></g>
+  <g text-anchor="middle" font-size="11"><text x="265" y="82">gnmic / Telegraf</text><text x="265" y="98">OTel Collector</text><text x="265" y="147">snmp_exporter</text><text x="265" y="163">OTel snmpreceiver</text><text x="265" y="222">nfcapd · pmacct</text><text x="265" y="238">goflow2 · Akvorado</text></g>
+  <rect x="370" y="60" width="120" height="50" rx="5" fill="#1f5fa8"/><text x="430" y="90" text-anchor="middle" fill="#fff" font-weight="700">Kafka</text>
+  <g fill="#fff" stroke="#1f5fa8" stroke-width="1.5"><rect x="370" y="135" width="120" height="40" rx="5"/><rect x="370" y="200" width="120" height="40" rx="5"/></g>
+  <g text-anchor="middle" font-size="11"><text x="430" y="159">시계열(Prometheus·VM)</text><text x="430" y="224">ClickHouse(플로)</text></g>
+  <g fill="#fff" stroke="#b3261e" stroke-width="1.5"><rect x="530" y="70" width="120" height="40" rx="5"/><rect x="530" y="135" width="120" height="40" rx="5"/><rect x="530" y="200" width="120" height="40" rx="5"/></g>
+  <g text-anchor="middle" font-size="11"><text x="590" y="94">Grafana 대시보드</text><text x="590" y="159">알림·이상 탐지</text><text x="590" y="224">용량 계획·보안 분석</text></g>
+  <g stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#a)" fill="none">
+    <line x1="150" y1="80" x2="198" y2="84"/><line x1="150" y1="135" x2="198" y2="148"/><line x1="150" y1="190" x2="198" y2="220"/><line x1="150" y1="245" x2="198" y2="232"/>
+    <line x1="330" y1="85" x2="368" y2="85"/><line x1="330" y1="150" x2="368" y2="153"/><line x1="330" y1="225" x2="368" y2="220"/>
+    <line x1="430" y1="110" x2="430" y2="133"/><line x1="490" y1="155" x2="528" y2="155"/><line x1="490" y1="220" x2="528" y2="220"/><line x1="490" y1="85" x2="528" y2="90"/>
+  </g>
+  <text x="340" y="290" text-anchor="middle" font-size="11" fill="#555">푸시(스트리밍·플로)와 풀(SNMP)을 한 버스로 정규화하고, 메트릭·플로·로그를 같은 라벨 체계로 연결한다</text>
+</svg>

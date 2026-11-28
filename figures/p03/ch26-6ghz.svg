@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" font-family="Pretendard, sans-serif" font-size="12">
+  <text x="320" y="22" text-anchor="middle" font-weight="700" font-size="13" fill="#1f5fa8">6 GHz 대역(5,925~7,125 MHz)과 채널 폭</text>
+  <rect x="20" y="45" width="600" height="28" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="320" y="64" text-anchor="middle">1,200 MHz — 20 MHz 채널 59개</text>
+  <g fill="#fff" stroke="#1f5fa8">
+    <rect x="20" y="85" width="80" height="22"/><rect x="100" y="85" width="80" height="22"/><rect x="180" y="85" width="80" height="22"/><rect x="260" y="85" width="80" height="22"/><rect x="340" y="85" width="80" height="22"/><rect x="420" y="85" width="80" height="22"/><rect x="500" y="85" width="80" height="22"/>
+  </g>
+  <text x="600" y="101" font-size="11">160 MHz ×7</text>
+  <g fill="#eef4fb" stroke="#2a7d4f">
+    <rect x="20" y="115" width="160" height="22"/><rect x="180" y="115" width="160" height="22"/><rect x="340" y="115" width="160" height="22"/>
+  </g>
+  <text x="510" y="131" font-size="11">320 MHz ×3 (비중첩, 320-1)</text>
+  <g fill="none" stroke="#b3261e" stroke-dasharray="4 3">
+    <rect x="100" y="145" width="160" height="22"/><rect x="260" y="145" width="160" height="22"/><rect x="420" y="145" width="160" height="22"/>
+  </g>
+  <text x="590" y="161" font-size="11" text-anchor="end" fill="#b3261e">320-2 (중첩)</text>
+  <text x="20" y="195" font-size="11">한국: 2020년 1.2 GHz 전체를 비면허(실내 LPI)로 공급 · 2026년 고시로 하위 500 MHz 실내 출력 상향</text>
+  <text x="20" y="214" font-size="11">2.4 GHz는 20 MHz 3개, 5 GHz는 DFS 포함 160 MHz 2개 남짓 — 320 MHz는 6 GHz에서만 가능</text>
+</svg>

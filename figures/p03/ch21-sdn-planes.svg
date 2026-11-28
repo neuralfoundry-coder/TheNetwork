@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Pretendard, sans-serif" font-size="13">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <rect x="20" y="10" width="600" height="80" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="320" y="32" text-anchor="middle" font-weight="700" fill="#1f5fa8">애플리케이션 평면</text>
+  <g font-size="12"><rect x="50" y="45" width="140" height="32" rx="5" fill="#fff" stroke="#1f5fa8"/><text x="120" y="66" text-anchor="middle">트래픽 엔지니어링</text>
+  <rect x="250" y="45" width="140" height="32" rx="5" fill="#fff" stroke="#1f5fa8"/><text x="320" y="66" text-anchor="middle">방화벽·세그먼트</text>
+  <rect x="450" y="45" width="140" height="32" rx="5" fill="#fff" stroke="#1f5fa8"/><text x="520" y="66" text-anchor="middle">부하 분산</text></g>
+  <text x="330" y="112" font-size="12" fill="#333">Northbound API (REST, gRPC, 인텐트)</text>
+  <line x1="320" y1="92" x2="320" y2="128" stroke="#1f5fa8" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="120" y="130" width="400" height="70" rx="8" fill="#1f5fa8"/>
+  <text x="320" y="160" text-anchor="middle" fill="#fff" font-weight="700">SDN 컨트롤러 (ONOS, OpenDaylight, 자체 구현)</text>
+  <text x="320" y="182" text-anchor="middle" fill="#fff" font-size="12">토폴로지 DB · 경로 계산 · 상태 동기화 · 클러스터</text>
+  <text x="330" y="226" font-size="12" fill="#333">Southbound API (OpenFlow, P4Runtime, gNMI, NETCONF)</text>
+  <g stroke="#2a7d4f" stroke-width="2" marker-end="url(#a)"><line x1="200" y1="202" x2="110" y2="258"/><line x1="320" y1="202" x2="320" y2="258"/><line x1="440" y1="202" x2="530" y2="258"/></g>
+  <rect x="20" y="260" width="600" height="130" rx="8" fill="#fff" stroke="#2a7d4f"/>
+  <text x="320" y="282" text-anchor="middle" font-weight="700" fill="#2a7d4f">데이터 평면 (포워딩만 수행)</text>
+  <g font-size="12"><rect x="50" y="300" width="120" height="70" rx="6" fill="#eef4fb" stroke="#2a7d4f"/><text x="110" y="330" text-anchor="middle">스위치 A</text><text x="110" y="350" text-anchor="middle">플로 테이블</text>
+  <rect x="260" y="300" width="120" height="70" rx="6" fill="#eef4fb" stroke="#2a7d4f"/><text x="320" y="330" text-anchor="middle">스위치 B</text><text x="320" y="350" text-anchor="middle">P4 파이프라인</text>
+  <rect x="470" y="300" width="120" height="70" rx="6" fill="#eef4fb" stroke="#2a7d4f"/><text x="530" y="330" text-anchor="middle">스위치 C</text><text x="530" y="350" text-anchor="middle">플로 테이블</text></g>
+  <g stroke="#b3261e" stroke-width="2"><line x1="170" y1="335" x2="260" y2="335"/><line x1="380" y1="335" x2="470" y2="335"/></g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" font-family="Pretendard, sans-serif" font-size="12">
+  <text x="340" y="22" text-anchor="middle" font-weight="700" font-size="13" fill="#1f5fa8">5분 SNMP 폴링 vs 10초 스트리밍 — 마이크로버스트가 보이는가</text>
+  <line x1="50" y1="220" x2="650" y2="220" stroke="#333"/><line x1="50" y1="40" x2="50" y2="220" stroke="#333"/>
+  <text x="40" y="60" text-anchor="end" font-size="11">100%</text><text x="40" y="220" text-anchor="end" font-size="11">0</text>
+  <line x1="50" y1="60" x2="650" y2="60" stroke="#b3261e" stroke-dasharray="4 3"/><text x="645" y="55" text-anchor="end" font-size="11" fill="#b3261e">링크 용량</text>
+  <polyline fill="none" stroke="#2a7d4f" stroke-width="2" points="50,180 80,175 110,182 140,170 170,178 200,80 215,62 230,90 245,176 275,172 305,180 335,168 365,175 395,70 405,62 420,170 450,176 480,172 510,180 540,174 570,85 580,64 595,175 625,178 650,176"/>
+  <polyline fill="none" stroke="#1f5fa8" stroke-width="3" points="50,165 250,165 450,168 650,160"/>
+  <g fill="#1f5fa8"><circle cx="50" cy="165" r="4"/><circle cx="250" cy="165" r="4"/><circle cx="450" cy="168" r="4"/><circle cx="650" cy="160" r="4"/></g>
+  <rect x="440" y="190" width="200" height="22" fill="#eef4fb"/>
+  <g font-size="11"><text x="450" y="205" fill="#1f5fa8">파랑: 5분 평균(SNMP) ≈ 30%</text></g>
+  <text x="60" y="245" font-size="11" fill="#2a7d4f">초록: 10초 샘플(gNMI) — 100% 근접 버스트 3회, 출력 큐 드롭과 상관관계 확인 가능</text>
+</svg>

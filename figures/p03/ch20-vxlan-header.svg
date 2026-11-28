@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="Pretendard, sans-serif" font-size="12">
+  <rect width="680" height="300" fill="#fff"/>
+  <text x="340" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">VXLAN 캡슐화 (RFC 7348) — 바깥 헤더 50바이트(IPv4)</text>
+  <g stroke="#fff" stroke-width="1.5">
+    <rect x="20" y="50" width="100" height="50" fill="#b3261e"/>
+    <rect x="120" y="50" width="110" height="50" fill="#b3261e"/>
+    <rect x="230" y="50" width="80" height="50" fill="#b3261e"/>
+    <rect x="310" y="50" width="80" height="50" fill="#1f5fa8"/>
+    <rect x="390" y="50" width="270" height="50" fill="#2a7d4f"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-weight="700">
+    <text x="70" y="72">Outer Ethernet</text><text x="70" y="90" font-size="11" font-weight="400">14 B (+4 VLAN)</text>
+    <text x="175" y="72">Outer IPv4</text><text x="175" y="90" font-size="11" font-weight="400">20 B, VTEP→VTEP</text>
+    <text x="270" y="72">UDP</text><text x="270" y="90" font-size="11" font-weight="400">8 B, dst 4789</text>
+    <text x="350" y="72">VXLAN</text><text x="350" y="90" font-size="11" font-weight="400">8 B</text>
+    <text x="525" y="72">원래 L2 프레임 (Inner Ethernet + IP + Payload)</text><text x="525" y="90" font-size="11" font-weight="400">MAC 주소 그대로 보존</text>
+  </g>
+  <line x1="310" y1="100" x2="80" y2="150" stroke="#1f5fa8" stroke-dasharray="4 3"/>
+  <line x1="390" y1="100" x2="600" y2="150" stroke="#1f5fa8" stroke-dasharray="4 3"/>
+  <g stroke="#1f5fa8" stroke-width="1.2" fill="#eef4fb">
+    <rect x="80" y="150" width="90" height="40"/><rect x="170" y="150" width="430" height="40"/>
+    <rect x="80" y="190" width="430" height="40"/><rect x="510" y="190" width="90" height="40"/>
+  </g>
+  <g text-anchor="middle" fill="#1f5fa8">
+    <text x="125" y="175">Flags 8 (I=1)</text><text x="385" y="175">Reserved 24 bit</text>
+    <text x="295" y="215" font-weight="700">VNI (VXLAN Network Identifier) 24 bit → 약 1,677만 개 세그먼트</text>
+    <text x="555" y="215">Reserved 8 bit</text>
+  </g>
+  <text x="340" y="262" text-anchor="middle" fill="#333" font-size="11">UDP 출발지 포트 = 안쪽 프레임 해시 → 언더레이 ECMP 엔트로피 확보</text>
+  <text x="340" y="282" text-anchor="middle" fill="#b3261e" font-size="11">언더레이 MTU ≥ 서버 MTU + 50 (IPv6 바깥 헤더면 +70) — 보통 9,216 으로 통일</text>
+</svg>

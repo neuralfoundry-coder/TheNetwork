@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" font-family="Pretendard, sans-serif" font-size="12">
+  <rect x="5" y="5" width="670" height="270" rx="8" fill="#eef4fb"/>
+  <text x="340" y="30" text-anchor="middle" font-weight="700" fill="#1f5fa8" font-size="13">SRv6 SID (128비트 IPv6 주소) 구조</text>
+  <g text-anchor="middle" font-weight="700" fill="#fff">
+    <rect x="40" y="50" width="300" height="44" fill="#1f5fa8"/><text x="190" y="77">Locator (B:N) — 예: fcbb:bb00:0001::/48</text>
+    <rect x="340" y="50" width="160" height="44" fill="#b3261e"/><text x="420" y="77">Function</text>
+    <rect x="500" y="50" width="140" height="44" fill="#2a7d4f"/><text x="570" y="77">Argument</text>
+  </g>
+  <g font-size="11" fill="#333">
+    <text x="40" y="115">Locator: IGP가 일반 IPv6 프리픽스처럼 광고 → 노드까지 라우팅</text>
+    <text x="40" y="133">Function: 노드 안에서 수행할 동작(End, End.X, End.DT4/DT6/DT46, End.DX2 ...)</text>
+    <text x="40" y="151">Argument: 선택 사항(예: EVPN ESI 필터링)</text>
+  </g>
+  <text x="40" y="185" font-weight="700" fill="#1f5fa8">uSID (NEXT-CSID, RFC 9800): 128비트에 16비트 마이크로 SID 여러 개를 압축</text>
+  <g text-anchor="middle" font-size="11" fill="#fff">
+    <rect x="40" y="200" width="120" height="34" fill="#1f5fa8"/><text x="100" y="222">fcbb:bb00 (블록)</text>
+    <rect x="160" y="200" width="70" height="34" fill="#b3261e"/><text x="195" y="222">0002</text>
+    <rect x="230" y="200" width="70" height="34" fill="#b3261e"/><text x="265" y="222">0005</text>
+    <rect x="300" y="200" width="70" height="34" fill="#b3261e"/><text x="335" y="222">0006</text>
+    <rect x="370" y="200" width="70" height="34" fill="#2a7d4f"/><text x="405" y="222">e004</text>
+    <rect x="440" y="200" width="200" height="34" fill="#888"/><text x="540" y="222">0000 ... (End-of-Carrier)</text>
+  </g>
+  <text x="40" y="262" font-size="11" fill="#333">각 노드는 자기 uSID를 처리한 뒤 주소를 16비트 왼쪽으로 시프트 — SRH 없이 한 주소로 4–6홉 경로 표현</text>
+</svg>
