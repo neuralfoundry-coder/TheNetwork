@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Pretendard, sans-serif" font-size="12">
+<rect width="760" height="300" fill="#fff"/>
+<text x="380" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">모바일 이체 거래 흐름 참조 모델</text>
+<g fill="#eef4fb" stroke="#1f5fa8">
+<rect x="15" y="110" width="90" height="60" rx="5"/><rect x="125" y="110" width="95" height="60" rx="5"/>
+<rect x="240" y="110" width="95" height="60" rx="5"/><rect x="355" y="110" width="95" height="60" rx="5"/>
+<rect x="470" y="110" width="95" height="60" rx="5"/><rect x="585" y="40" width="160" height="60" rx="5"/>
+<rect x="585" y="190" width="160" height="60" rx="5"/></g>
+<g text-anchor="middle"><text x="60" y="137">모바일 앱</text><text x="60" y="155">(TLS 1.3)</text>
+<text x="172" y="137">DDoS·WAF</text><text x="172" y="155">외부 DMZ</text>
+<text x="287" y="137">웹/앱 서버</text><text x="287" y="155">인증·FDS 연동</text>
+<text x="402" y="137">MCI/API GW</text><text x="402" y="155">내부 DMZ</text>
+<text x="517" y="137">계정계 AP</text><text x="517" y="155">원장 갱신</text>
+<text x="665" y="67">대외계 FEP</text><text x="665" y="85">타행이체 전문→금결원</text>
+<text x="665" y="217">정보계</text><text x="665" y="235">CDC·배치 적재(단방향)</text></g>
+<g stroke="#2a7d4f" stroke-width="2"><line x1="105" y1="140" x2="125" y2="140"/><line x1="220" y1="140" x2="240" y2="140"/><line x1="335" y1="140" x2="355" y2="140"/><line x1="450" y1="140" x2="470" y2="140"/><line x1="565" y1="130" x2="585" y2="75"/></g>
+<line x1="565" y1="155" x2="585" y2="215" stroke="#b3261e" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="380" y="285" text-anchor="middle" fill="#b3261e">영역 경계마다 방화벽 정책 · 세션 로그 · 전문 무결성 검증 (점선: 단방향 복제)</text>
+</svg>

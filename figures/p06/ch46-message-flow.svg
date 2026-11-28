@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Pretendard, sans-serif" font-size="12">
+<rect width="760" height="330" fill="#fff"/>
+<text x="380" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">타행이체 전문 흐름 참조 모델 (개시·응답·불능 시 재처리)</text>
+<g text-anchor="middle" font-weight="700"><text x="90" y="50">송금 은행 FEP</text><text x="380" y="50">금융결제원 중계</text><text x="670" y="50">수취 은행 FEP</text></g>
+<g stroke="#1f5fa8" stroke-width="1.5"><line x1="90" y1="60" x2="90" y2="310"/><line x1="380" y1="60" x2="380" y2="310"/><line x1="670" y1="60" x2="670" y2="310"/></g>
+<g stroke="#2a7d4f" stroke-width="2"><line x1="90" y1="90" x2="380" y2="90"/><line x1="380" y1="120" x2="670" y2="120"/><line x1="670" y1="155" x2="380" y2="155"/><line x1="380" y1="185" x2="90" y2="185"/></g>
+<g font-size="11.5"><text x="235" y="84" text-anchor="middle">① 입금의뢰 전문 (거래고유번호)</text><text x="525" y="114" text-anchor="middle">② 중계·형식 검증 후 전달</text>
+<text x="525" y="149" text-anchor="middle">③ 입금 처리 응답(응답코드)</text><text x="235" y="179" text-anchor="middle">④ 결과 응답 → 계정계 확정</text></g>
+<line x1="90" y1="225" x2="380" y2="225" stroke="#b3261e" stroke-width="2" stroke-dasharray="5 3"/>
+<line x1="380" y1="255" x2="670" y2="255" stroke="#b3261e" stroke-width="2" stroke-dasharray="5 3"/>
+<g font-size="11.5" fill="#b3261e"><text x="235" y="219" text-anchor="middle">⑤ 타임아웃 시 결과조회 전문</text><text x="525" y="249" text-anchor="middle">⑥ 원거래 상태 조회</text>
+<text x="380" y="295" text-anchor="middle">무응답을 실패로 단정하지 않는다: 조회로 상태 확정 후 취소·재처리</text></g>
+</svg>

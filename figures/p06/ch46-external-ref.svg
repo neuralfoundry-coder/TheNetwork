@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="Pretendard, sans-serif" font-size="12">
+<rect width="760" height="420" fill="#fff"/>
+<text x="380" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">은행 대외계 연동 참조 모델 (공개 자료 기반 일반화)</text>
+<rect x="15" y="40" width="250" height="365" rx="6" fill="#e8f3ec" stroke="#2a7d4f"/>
+<text x="140" y="60" text-anchor="middle" font-weight="700" fill="#2a7d4f">은행 내부</text>
+<g fill="#fff" stroke="#2a7d4f"><rect x="30" y="75" width="100" height="50" rx="4"/><rect x="150" y="75" width="100" height="50" rx="4"/>
+<rect x="30" y="150" width="220" height="55" rx="4"/><rect x="30" y="230" width="220" height="55" rx="4"/><rect x="30" y="310" width="220" height="45" rx="4"/></g>
+<g text-anchor="middle"><text x="80" y="104">계정계</text><text x="200" y="98">카드·외환</text><text x="200" y="114">업무계</text>
+<text x="140" y="173" font-weight="700">대외계 EAI/FEP</text><text x="140" y="191">기관별 어댑터·전문 변환·재전송</text>
+<text x="140" y="253" font-weight="700">대외 방화벽 · IPS</text><text x="140" y="271">기관 IP/포트 단위 허용</text>
+<text x="140" y="338">전용회선 라우터 (A사 / B사 이원화)</text></g>
+<rect x="290" y="40" width="130" height="365" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-dasharray="5 3"/>
+<text x="355" y="60" text-anchor="middle" font-weight="700" fill="#1f5fa8">전용회선 구간</text>
+<text x="355" y="200" text-anchor="middle">통신사 A 회선</text><text x="355" y="260" text-anchor="middle">통신사 B 회선</text>
+<text x="355" y="330" text-anchor="middle" fill="#b3261e">IPsec/전용 암호장비</text>
+<rect x="445" y="40" width="300" height="365" rx="6" fill="#fdecea" stroke="#b3261e"/>
+<text x="595" y="60" text-anchor="middle" font-weight="700" fill="#b3261e">대외기관</text>
+<g fill="#fff" stroke="#b3261e"><rect x="460" y="75" width="270" height="55" rx="4"/><rect x="460" y="145" width="130" height="50" rx="4"/><rect x="600" y="145" width="130" height="50" rx="4"/>
+<rect x="460" y="210" width="130" height="50" rx="4"/><rect x="600" y="210" width="130" height="50" rx="4"/><rect x="460" y="275" width="270" height="50" rx="4"/><rect x="460" y="340" width="270" height="50" rx="4"/></g>
+<g text-anchor="middle"><text x="595" y="98" font-weight="700">금융결제원</text><text x="595" y="116">타행환·CD/전자금융공동망·오픈뱅킹</text>
+<text x="525" y="175">VAN사</text><text x="665" y="175">카드사</text><text x="525" y="240">신용정보기관</text><text x="665" y="240">한국은행 BOK-Wire</text>
+<text x="595" y="305">공공기관(국세청·법원·행정망 연계)</text><text x="595" y="370">핀테크·마이데이터 (인터넷 API 경로)</text></g>
+<g stroke="#1f5fa8" stroke-width="2"><line x1="140" y1="125" x2="140" y2="150"/><line x1="140" y1="205" x2="140" y2="230"/><line x1="140" y1="285" x2="140" y2="310"/>
+<line x1="250" y1="330" x2="460" y2="100"/><line x1="250" y1="335" x2="460" y2="235"/><line x1="250" y1="340" x2="460" y2="300"/></g>
+<line x1="250" y1="180" x2="460" y2="365" stroke="#b3261e" stroke-width="2" stroke-dasharray="5 3"/>
+</svg>

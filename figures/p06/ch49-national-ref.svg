@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="Pretendard" font-size="12">
+<rect width="760" height="440" fill="#fff"/>
+<text x="380" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">국가 행정망 참조 모델 (공개 자료 기반 일반화)</text>
+<rect x="20" y="50" width="220" height="150" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="130" y="72" text-anchor="middle" font-weight="700">통합데이터센터 A (주센터)</text>
+<text x="130" y="96" text-anchor="middle">코어 라우터 ×2 / L4·LB</text>
+<text x="130" y="116" text-anchor="middle">인증(GPKI·통합인증)</text>
+<text x="130" y="136" text-anchor="middle">업무 시스템 (클라우드)</text>
+<text x="130" y="156" text-anchor="middle">통합관제·운영관리</text>
+<rect x="520" y="50" width="220" height="150" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="630" y="72" text-anchor="middle" font-weight="700">통합데이터센터 B</text>
+<text x="630" y="96" text-anchor="middle">코어 라우터 ×2 / L4·LB</text>
+<text x="630" y="116" text-anchor="middle">업무 시스템 / 일부 DR</text>
+<text x="630" y="136" text-anchor="middle">백업 데이터 복제</text>
+<rect x="290" y="70" width="180" height="60" rx="6" fill="#fff" stroke="#2a7d4f"/>
+<text x="380" y="94" text-anchor="middle" font-weight="700">센터 간 연동망</text>
+<text x="380" y="114" text-anchor="middle">다중 전용회선(이원화)</text>
+<line x1="240" y1="100" x2="290" y2="100" stroke="#2a7d4f" stroke-width="2"/>
+<line x1="470" y1="100" x2="520" y2="100" stroke="#2a7d4f" stroke-width="2"/>
+<rect x="250" y="160" width="260" height="60" rx="6" fill="#fff" stroke="#b3261e"/>
+<text x="380" y="184" text-anchor="middle" font-weight="700" fill="#b3261e">DR 전용 센터 (원격지)</text>
+<text x="380" y="204" text-anchor="middle">백업 소산 · 핵심 시스템 대기</text>
+<line x1="130" y1="200" x2="250" y2="200" stroke="#b3261e" stroke-dasharray="5 4"/>
+<line x1="630" y1="200" x2="510" y2="200" stroke="#b3261e" stroke-dasharray="5 4"/>
+<rect x="150" y="260" width="460" height="56" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="380" y="283" text-anchor="middle" font-weight="700">국가정보통신망 (백본·지역 POP, 통신사업자 회선 이원화)</text>
+<text x="380" y="303" text-anchor="middle">중앙부처 · 광역/기초 지자체 · 공공기관 접속</text>
+<line x1="130" y1="200" x2="300" y2="260" stroke="#1f5fa8" stroke-width="2"/>
+<line x1="630" y1="200" x2="460" y2="260" stroke="#1f5fa8" stroke-width="2"/>
+<rect x="30" y="350" width="160" height="60" rx="6" fill="#fff" stroke="#1f5fa8"/><text x="110" y="385" text-anchor="middle">중앙부처 업무망</text>
+<rect x="210" y="350" width="160" height="60" rx="6" fill="#fff" stroke="#1f5fa8"/><text x="290" y="385" text-anchor="middle">시·군·구 / 읍면동</text>
+<rect x="390" y="350" width="160" height="60" rx="6" fill="#fff" stroke="#1f5fa8"/><text x="470" y="385" text-anchor="middle">공공기관</text>
+<rect x="570" y="350" width="160" height="60" rx="6" fill="#fff" stroke="#b3261e"/><text x="650" y="378" text-anchor="middle">대국민 인터넷</text><text x="650" y="396" text-anchor="middle">(정부24 등, DMZ 경유)</text>
+<line x1="110" y1="350" x2="250" y2="316" stroke="#1f5fa8"/><line x1="290" y1="350" x2="330" y2="316" stroke="#1f5fa8"/><line x1="470" y1="350" x2="430" y2="316" stroke="#1f5fa8"/><line x1="650" y1="350" x2="560" y2="316" stroke="#b3261e"/>
+</svg>

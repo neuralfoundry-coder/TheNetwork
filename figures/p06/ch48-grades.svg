@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="Pretendard, sans-serif" font-size="12">
+<rect width="760" height="400" fill="#fff"/>
+<text x="380" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">N²SF 등급 분류 기반 망 구성 참조 모델</text>
+<rect x="20" y="50" width="230" height="300" rx="8" fill="#fdecea" stroke="#b3261e" stroke-width="2"/>
+<text x="135" y="75" text-anchor="middle" font-weight="700" fill="#b3261e" font-size="13">C (기밀, Classified)</text>
+<text x="135" y="100" text-anchor="middle">비밀·국가안보·대량 민감정보</text>
+<text x="135" y="125" text-anchor="middle">외부 연결 원칙적 차단</text>
+<text x="135" y="150" text-anchor="middle">기존 망분리 수준 유지</text>
+<text x="135" y="175" text-anchor="middle">국가·공공기관 전용 시스템</text>
+<rect x="265" y="50" width="230" height="300" rx="8" fill="#eef4fb" stroke="#1f5fa8" stroke-width="2"/>
+<text x="380" y="75" text-anchor="middle" font-weight="700" fill="#1f5fa8" font-size="13">S (민감, Sensitive)</text>
+<text x="380" y="100" text-anchor="middle">개인정보·내부 의사결정 자료</text>
+<text x="380" y="125" text-anchor="middle">통제된 외부 연계 허용</text>
+<text x="380" y="150" text-anchor="middle">보안통제 적용한 SaaS/AI</text>
+<text x="380" y="175" text-anchor="middle">가명처리·DLP·접근 로그</text>
+<rect x="510" y="50" width="230" height="300" rx="8" fill="#e8f3ec" stroke="#2a7d4f" stroke-width="2"/>
+<text x="625" y="75" text-anchor="middle" font-weight="700" fill="#2a7d4f" font-size="13">O (공개, Open)</text>
+<text x="625" y="100" text-anchor="middle">공개 정보·대국민 서비스</text>
+<text x="625" y="125" text-anchor="middle">인터넷·민간 클라우드 활용</text>
+<text x="625" y="150" text-anchor="middle">기본 보안통제</text>
+<text x="625" y="175" text-anchor="middle">생성형 AI·협업 SaaS</text>
+<rect x="40" y="215" width="680" height="110" rx="6" fill="#fff" stroke="#1f5fa8" stroke-dasharray="5 3"/>
+<text x="380" y="238" text-anchor="middle" font-weight="700" fill="#1f5fa8">공통 보안통제 6개 분류</text>
+<text x="380" y="262" text-anchor="middle">권한(Authorization) · 인증(Authentication) · 분리 및 격리(Segmentation)</text>
+<text x="380" y="284" text-anchor="middle">통제(Control) · 데이터(Data) · 정보자산(Asset)</text>
+<text x="380" y="308" text-anchor="middle">등급이 높을수록 적용 통제 항목 수·강도 증가</text>
+<text x="380" y="380" text-anchor="middle" fill="#555">출처: 국가정보원 N²SF 가이드라인(초안 2025.1, 1.0 2025.9) 공개 보도 기반 일반화</text>
+</svg>

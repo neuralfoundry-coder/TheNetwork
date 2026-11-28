@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Pretendard" font-size="12">
+<rect width="760" height="360" fill="#fff"/>
+<text x="380" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">두 장애의 전파 경로 비교 (참조 모델, 공개 보도 기반)</text>
+<text x="30" y="56" font-weight="700" fill="#1f5fa8">① 2023.11.17 행정전산망 장애 — 네트워크 단일 장애점</text>
+<g>
+<rect x="30" y="70" width="150" height="50" rx="5" fill="#eef4fb" stroke="#1f5fa8"/><text x="105" y="92" text-anchor="middle">센터 간 라우터</text><text x="105" y="110" text-anchor="middle">포트 불량</text>
+<rect x="210" y="70" width="150" height="50" rx="5" fill="#eef4fb" stroke="#1f5fa8"/><text x="285" y="92" text-anchor="middle">인증 트래픽</text><text x="285" y="110" text-anchor="middle">지연·패킷 손실</text>
+<rect x="390" y="70" width="150" height="50" rx="5" fill="#eef4fb" stroke="#1f5fa8"/><text x="465" y="92" text-anchor="middle">통합인증 실패</text><text x="465" y="110" text-anchor="middle">(공무원 로그인)</text>
+<rect x="570" y="70" width="160" height="50" rx="5" fill="#fff" stroke="#b3261e"/><text x="650" y="92" text-anchor="middle" fill="#b3261e">새올·정부24</text><text x="650" y="110" text-anchor="middle" fill="#b3261e">민원 발급 중단</text>
+<path d="M180 95h30M360 95h30M540 95h30" stroke="#1f5fa8" stroke-width="2"/>
+<text x="30" y="145">관제 이벤트는 발생했으나 인지 지연 → 원인 특정·우회 지연 (감사원 지적)</text>
+</g>
+<text x="30" y="196" font-weight="700" fill="#b3261e">② 2025.9.26 국정자원 대전 화재 — 물리 시설 단일 장애점</text>
+<rect x="30" y="210" width="150" height="50" rx="5" fill="#fff" stroke="#b3261e"/><text x="105" y="232" text-anchor="middle">UPS 리튬이온</text><text x="105" y="250" text-anchor="middle">배터리 이설 중 발화</text>
+<rect x="210" y="210" width="150" height="50" rx="5" fill="#fff" stroke="#b3261e"/><text x="285" y="232" text-anchor="middle">전산실 소실</text><text x="285" y="250" text-anchor="middle">항온항습 정지</text>
+<rect x="390" y="210" width="150" height="50" rx="5" fill="#fff" stroke="#b3261e"/><text x="465" y="232" text-anchor="middle">센터 전체</text><text x="465" y="250" text-anchor="middle">선제 전원 차단</text>
+<rect x="570" y="210" width="160" height="50" rx="5" fill="#fff" stroke="#b3261e"/><text x="650" y="232" text-anchor="middle" fill="#b3261e">709개 시스템 중단</text><text x="650" y="250" text-anchor="middle" fill="#b3261e">(최초 647개로 집계)</text>
+<path d="M180 235h30M360 235h30M540 235h30" stroke="#b3261e" stroke-width="2"/>
+<text x="30" y="285">운영관리 시스템(nTOPS) 자체도 같은 센터에 있어 피해 범위 파악이 지연</text>
+<rect x="30" y="305" width="700" height="38" rx="5" fill="#eef4fb" stroke="#2a7d4f"/>
+<text x="380" y="329" text-anchor="middle" fill="#2a7d4f" font-weight="700">공통 교훈: 장애 도메인을 분리하고, 관제·인증·운영관리를 피해 범위 밖에 둔다</text>
+</svg>

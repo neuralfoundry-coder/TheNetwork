@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="Pretendard, sans-serif" font-size="12">
+<rect width="760" height="400" fill="#fff"/>
+<text x="380" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">제로트러스트 논리 구성 참조 모델 (NIST SP 800-207·국내 가이드라인 기반)</text>
+<rect x="230" y="45" width="300" height="110" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="380" y="65" text-anchor="middle" font-weight="700" fill="#1f5fa8">제어 평면 (Control Plane)</text>
+<rect x="250" y="78" width="125" height="60" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="312" y="103" text-anchor="middle" font-weight="700">정책 엔진(PE)</text><text x="312" y="122" text-anchor="middle">신뢰도 평가</text>
+<rect x="390" y="78" width="125" height="60" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="452" y="103" text-anchor="middle" font-weight="700">정책 관리자(PA)</text><text x="452" y="122" text-anchor="middle">세션 허가·철회</text>
+<rect x="20" y="45" width="190" height="300" rx="6" fill="#e8f3ec" stroke="#2a7d4f"/>
+<text x="115" y="65" text-anchor="middle" font-weight="700" fill="#2a7d4f">정책 입력(신호)</text>
+<g text-anchor="middle"><text x="115" y="95">ID·IdP·다중인증</text><text x="115" y="125">단말 상태(EDR·MDM)</text><text x="115" y="155">위협 인텔리전스</text><text x="115" y="185">SIEM·행위 분석</text><text x="115" y="215">데이터 등급·DLP</text><text x="115" y="245">자산·CMDB</text><text x="115" y="275">컴플라이언스 정책</text></g>
+<line x1="210" y1="110" x2="250" y2="108" stroke="#2a7d4f" stroke-width="2"/>
+<rect x="230" y="200" width="300" height="150" rx="6" fill="#fff" stroke="#b3261e"/>
+<text x="380" y="220" text-anchor="middle" font-weight="700" fill="#b3261e">데이터 평면 (Data Plane)</text>
+<rect x="250" y="240" width="90" height="60" rx="4" fill="#fdecea" stroke="#b3261e"/><text x="295" y="265" text-anchor="middle">사용자</text><text x="295" y="282" text-anchor="middle">단말</text>
+<rect x="335" y="240" width="90" height="60" rx="4" fill="#eef4fb" stroke="#1f5fa8" transform="translate(10 0)"/><text x="390" y="265" text-anchor="middle">PEP</text><text x="390" y="282" text-anchor="middle">(ZTNA·SDP)</text>
+<rect x="440" y="240" width="80" height="60" rx="4" fill="#e8f3ec" stroke="#2a7d4f"/><text x="480" y="265" text-anchor="middle">자원</text><text x="480" y="282" text-anchor="middle">앱·데이터</text>
+<g stroke="#b3261e" stroke-width="2"><line x1="340" y1="270" x2="345" y2="270"/><line x1="435" y1="270" x2="440" y2="270"/></g>
+<line x1="390" y1="240" x2="452" y2="138" stroke="#1f5fa8" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="380" y="330" text-anchor="middle" fill="#b3261e">세션마다 인증·인가, 최소 권한, 지속 검증</text>
+<rect x="550" y="45" width="190" height="300" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="645" y="65" text-anchor="middle" font-weight="700" fill="#1f5fa8">가이드라인 6대 요소</text>
+<g text-anchor="middle"><text x="645" y="100">식별자·신원</text><text x="645" y="135">기기·엔드포인트</text><text x="645" y="170">네트워크</text><text x="645" y="205">시스템</text><text x="645" y="240">애플리케이션·워크로드</text><text x="645" y="275">데이터</text></g>
+<text x="645" y="320" text-anchor="middle" font-size="11">+ 가시성·분석, 자동화·통합</text>
+</svg>

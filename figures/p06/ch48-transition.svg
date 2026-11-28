@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Pretendard, sans-serif" font-size="12">
+<rect width="760" height="360" fill="#fff"/>
+<text x="380" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">망분리(현재) → N²SF(목표) 전환 참조 모델</text>
+<text x="190" y="52" text-anchor="middle" font-weight="700">기존: 물리·논리 망분리</text>
+<rect x="30" y="65" width="140" height="200" rx="6" fill="#e8f3ec" stroke="#2a7d4f"/><text x="100" y="90" text-anchor="middle" font-weight="700">업무망</text><text x="100" y="115" text-anchor="middle">모든 정보 동일 취급</text>
+<rect x="210" y="65" width="140" height="200" rx="6" fill="#fdecea" stroke="#b3261e"/><text x="280" y="90" text-anchor="middle" font-weight="700">인터넷망</text><text x="280" y="115" text-anchor="middle">외부 서비스 접근</text>
+<rect x="160" y="160" width="60" height="40" rx="4" fill="#eef4fb" stroke="#1f5fa8"/><text x="190" y="185" text-anchor="middle">망연계</text>
+<path d="M375 165 L405 165" stroke="#1f5fa8" stroke-width="3"/><polygon points="405,158 418,165 405,172" fill="#1f5fa8"/>
+<text x="590" y="52" text-anchor="middle" font-weight="700">N²SF: 등급별 차등 통제</text>
+<rect x="430" y="65" width="310" height="55" rx="6" fill="#fdecea" stroke="#b3261e"/><text x="585" y="88" text-anchor="middle" font-weight="700">C 영역</text><text x="585" y="106" text-anchor="middle">강한 격리, 외부 연결 없음</text>
+<rect x="430" y="135" width="310" height="55" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="585" y="158" text-anchor="middle" font-weight="700">S 영역</text><text x="585" y="176" text-anchor="middle">SaaS·AI 연계 = 보안 GW + DLP + 인증</text>
+<rect x="430" y="205" width="310" height="55" rx="6" fill="#e8f3ec" stroke="#2a7d4f"/><text x="585" y="228" text-anchor="middle" font-weight="700">O 영역</text><text x="585" y="246" text-anchor="middle">인터넷·민간 클라우드 직접 활용</text>
+<rect x="30" y="290" width="710" height="45" rx="6" fill="#fff" stroke="#1f5fa8" stroke-dasharray="5 3"/>
+<text x="385" y="318" text-anchor="middle">절차: 업무·정보 식별 → C/S/O 분류 → 위협 식별 → 보안통제 적용 → 적절성 평가·조정</text>
+</svg>

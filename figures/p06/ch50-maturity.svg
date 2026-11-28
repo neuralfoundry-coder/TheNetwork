@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Pretendard, sans-serif" font-size="12">
+<rect width="760" height="320" fill="#fff"/>
+<text x="380" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">성숙도 4단계와 전환 경로 참조 모델 (가이드라인 2.0 요지)</text>
+<g stroke="#1f5fa8">
+<rect x="20" y="220" width="170" height="70" fill="#fdecea" stroke="#b3261e"/>
+<rect x="200" y="170" width="170" height="120" fill="#eef4fb"/>
+<rect x="380" y="120" width="170" height="170" fill="#eef4fb"/>
+<rect x="560" y="60" width="180" height="230" fill="#e8f3ec" stroke="#2a7d4f"/></g>
+<g text-anchor="middle"><text x="105" y="245" font-weight="700" fill="#b3261e">1 기존</text><text x="105" y="265">경계 중심·정적 정책</text><text x="105" y="282">수동 관리</text>
+<text x="285" y="195" font-weight="700">2 초기</text><text x="285" y="215">MFA·IdP 통합 시작</text><text x="285" y="235">일부 ZTNA·자산 식별</text><text x="285" y="255">부분 자동화</text>
+<text x="465" y="145" font-weight="700">3 향상</text><text x="465" y="165">세션별 동적 정책</text><text x="465" y="185">마이크로세그멘테이션</text><text x="465" y="205">단말 상태 연동</text><text x="465" y="225">중앙 로그·분석</text>
+<text x="650" y="85" font-weight="700" fill="#2a7d4f">4 최적화</text><text x="650" y="105">위험 기반 지속 인가</text><text x="650" y="125">데이터 단위 통제</text><text x="650" y="145">자동 대응(SOAR)</text><text x="650" y="165">전 요소 통합 가시성</text></g>
+<path d="M60 210 Q300 60 640 50" stroke="#2a7d4f" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+<text x="380" y="310" text-anchor="middle" fill="#1f5fa8">요소(신원·기기·네트워크·시스템·앱·데이터)마다 단계가 다를 수 있음 → 요소별 자가 진단</text>
+</svg>

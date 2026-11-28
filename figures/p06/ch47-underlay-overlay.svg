@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Pretendard, sans-serif" font-size="12">
+<rect width="760" height="320" fill="#fff"/>
+<text x="380" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">언더레이·오버레이·세그먼트 계층 참조 모델</text>
+<rect x="20" y="45" width="720" height="60" rx="6" fill="#e8f3ec" stroke="#2a7d4f"/>
+<text x="380" y="68" text-anchor="middle" font-weight="700" fill="#2a7d4f">세그먼트(VPN ID): CORP · OT-DMZ · 결제 · GUEST</text>
+<text x="380" y="90" text-anchor="middle">세그먼트 간 누설은 허브 방화벽에서만 허용</text>
+<rect x="20" y="120" width="720" height="70" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="380" y="145" text-anchor="middle" font-weight="700" fill="#1f5fa8">오버레이: IPsec 터널 + 컨트롤 플레인(경로·키 배포)</text>
+<text x="380" y="168" text-anchor="middle">허브 앤 스포크 / 지역 부분 메시 · 회선별 SLA 측정 · MSS 클램핑</text>
+<rect x="20" y="205" width="230" height="70" rx="6" fill="#fff" stroke="#b3261e"/><text x="135" y="232" text-anchor="middle" font-weight="700">인터넷 ISP-A</text><text x="135" y="252" text-anchor="middle">국사·관로 1</text>
+<rect x="265" y="205" width="230" height="70" rx="6" fill="#fff" stroke="#b3261e"/><text x="380" y="232" text-anchor="middle" font-weight="700">인터넷 ISP-B / MPLS</text><text x="380" y="252" text-anchor="middle">국사·관로 2</text>
+<rect x="510" y="205" width="230" height="70" rx="6" fill="#fff" stroke="#b3261e"/><text x="625" y="232" text-anchor="middle" font-weight="700">LTE / 5G</text><text x="625" y="252" text-anchor="middle">무선 백업</text>
+<text x="380" y="300" text-anchor="middle" fill="#b3261e">언더레이: 신뢰하지 않음 — 모든 구간 오버레이 암호화, 물리 경로 다양성 확인</text>
+</svg>

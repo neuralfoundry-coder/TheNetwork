@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="Pretendard, sans-serif" font-size="12">
+<rect width="760" height="440" fill="#fff"/>
+<text x="380" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">그룹망·글로벌 법인 연결 참조 모델 (공개 자료 기반 일반화)</text>
+<rect x="290" y="45" width="180" height="90" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="380" y="68" text-anchor="middle" font-weight="700">그룹 IT 계열사 IDC</text>
+<text x="380" y="88" text-anchor="middle">공용 서비스(ERP·메일·IdP)</text>
+<text x="380" y="106" text-anchor="middle">그룹 보안관제(SOC)</text>
+<text x="380" y="124" text-anchor="middle">인터넷 출구·SASE PoP 연동</text>
+<rect x="20" y="170" width="160" height="70" rx="5" fill="#e8f3ec" stroke="#2a7d4f"/><text x="100" y="196" text-anchor="middle" font-weight="700">계열사 A 본사</text><text x="100" y="214" text-anchor="middle">자체 DC · 독립 정책</text><text x="100" y="230" text-anchor="middle">VRF-A</text>
+<rect x="200" y="170" width="160" height="70" rx="5" fill="#e8f3ec" stroke="#2a7d4f"/><text x="280" y="196" text-anchor="middle" font-weight="700">계열사 B 공장</text><text x="280" y="214" text-anchor="middle">OT 망 분리(제59장)</text><text x="280" y="230" text-anchor="middle">VRF-B</text>
+<rect x="400" y="170" width="160" height="70" rx="5" fill="#e8f3ec" stroke="#2a7d4f"/><text x="480" y="196" text-anchor="middle" font-weight="700">금융 계열사</text><text x="480" y="214" text-anchor="middle">망분리 대상(제44장)</text><text x="480" y="230" text-anchor="middle">물리 분리 회선</text>
+<rect x="580" y="170" width="160" height="70" rx="5" fill="#e8f3ec" stroke="#2a7d4f"/><text x="660" y="196" text-anchor="middle" font-weight="700">국내 지점·물류</text><text x="660" y="214" text-anchor="middle">SD-WAN CPE</text><text x="660" y="230" text-anchor="middle">인터넷+LTE</text>
+<rect x="20" y="300" width="230" height="110" rx="6" fill="#fdecea" stroke="#b3261e"/><text x="135" y="324" text-anchor="middle" font-weight="700" fill="#b3261e">중국 법인</text><text x="135" y="344" text-anchor="middle">허가 사업자 국제전용회선/MPLS</text><text x="135" y="362" text-anchor="middle">현지 데이터 저장(PIPL·DSL)</text><text x="135" y="380" text-anchor="middle">현지 인터넷 출구 별도</text>
+<rect x="265" y="300" width="230" height="110" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="380" y="324" text-anchor="middle" font-weight="700">미주·유럽 법인</text><text x="380" y="344" text-anchor="middle">SD-WAN 오버레이(인터넷 2회선)</text><text x="380" y="362" text-anchor="middle">지역 허브(클라우드 리전)</text><text x="380" y="380" text-anchor="middle">GDPR·현지 로그 보관</text>
+<rect x="510" y="300" width="230" height="110" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="625" y="324" text-anchor="middle" font-weight="700">동남아·인도 법인</text><text x="625" y="344" text-anchor="middle">SD-WAN + 백업 MPLS</text><text x="625" y="362" text-anchor="middle">싱가포르 지역 허브</text><text x="625" y="380" text-anchor="middle">현지화 규제 확인</text>
+<g stroke="#1f5fa8" stroke-width="2"><line x1="100" y1="170" x2="320" y2="135"/><line x1="280" y1="170" x2="350" y2="135"/><line x1="660" y1="170" x2="440" y2="135"/><line x1="380" y1="300" x2="380" y2="135"/><line x1="625" y1="300" x2="450" y2="135"/></g>
+<line x1="480" y1="170" x2="410" y2="135" stroke="#b3261e" stroke-width="2" stroke-dasharray="5 3"/>
+<line x1="135" y1="300" x2="300" y2="135" stroke="#b3261e" stroke-width="2"/>
+<text x="380" y="432" text-anchor="middle" fill="#b3261e">빨강 실선: 규제 사업자 회선 필수 구간 · 점선: 금융 계열사는 별도 통제 경로</text>
+</svg>

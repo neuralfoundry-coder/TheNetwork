@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="Pretendard" font-size="12">
+<rect width="720" height="320" fill="#fff"/>
+<text x="360" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">생성형AI·SaaS 망분리 예외 연결 참조 모델</text>
+<rect x="20" y="50" width="230" height="230" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="135" y="72" text-anchor="middle" font-weight="700" fill="#1f5fa8">내부 업무망</text>
+<rect x="40" y="90" width="190" height="40" rx="5" fill="#fff" stroke="#1f5fa8"/><text x="135" y="115" text-anchor="middle">업무 단말 / 내부 앱</text>
+<rect x="40" y="150" width="190" height="40" rx="5" fill="#fff" stroke="#1f5fa8"/><text x="135" y="175" text-anchor="middle">가명처리·DLP 게이트</text>
+<rect x="40" y="210" width="190" height="40" rx="5" fill="#fff" stroke="#1f5fa8"/><text x="135" y="235" text-anchor="middle">통합 로그·감사</text>
+<rect x="290" y="110" width="140" height="100" rx="8" fill="#2a7d4f"/>
+<text x="360" y="140" text-anchor="middle" fill="#fff" font-weight="700">AI/SaaS 게이트웨이</text>
+<text x="360" y="160" text-anchor="middle" fill="#fff" font-size="11">허용 목적지만 egress</text>
+<text x="360" y="176" text-anchor="middle" fill="#fff" font-size="11">TLS 검사·프롬프트 필터</text>
+<text x="360" y="192" text-anchor="middle" fill="#fff" font-size="11">사용자·용도 인가</text>
+<rect x="470" y="50" width="230" height="230" rx="8" fill="#fff" stroke="#b3261e"/>
+<text x="585" y="72" text-anchor="middle" font-weight="700" fill="#b3261e">외부 클라우드</text>
+<rect x="490" y="100" width="190" height="40" rx="5" fill="#fff" stroke="#b3261e"/><text x="585" y="125" text-anchor="middle">생성형AI API (LLM)</text>
+<rect x="490" y="170" width="190" height="40" rx="5" fill="#fff" stroke="#b3261e"/><text x="585" y="195" text-anchor="middle">SaaS (협업·CRM·보안)</text>
+<line x1="230" y1="170" x2="290" y2="160" stroke="#2a7d4f" stroke-width="2"/>
+<line x1="430" y1="145" x2="490" y2="120" stroke="#2a7d4f" stroke-width="2"/>
+<line x1="430" y1="175" x2="490" y2="190" stroke="#2a7d4f" stroke-width="2"/>
+<text x="360" y="305" text-anchor="middle" font-size="11" fill="#555">1단계: 가명정보만 송신 → 2단계: 개인신용정보 처리 (금융위 로드맵 기반 일반화)</text>
+</svg>
