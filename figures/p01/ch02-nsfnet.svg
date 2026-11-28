@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Pretendard" font-size="12">
+<rect width="760" height="320" fill="#fff"/>
+<text x="380" y="24" text-anchor="middle" font-weight="700" font-size="13">연구망에서 상용 인터넷으로: 계층 구조의 변화</text>
+<g text-anchor="middle">
+<rect x="20" y="50" width="220" height="250" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="130" y="72" font-weight="700" fill="#1f5fa8">1986–1995 NSFNET</text>
+<rect x="45" y="90" width="170" height="40" fill="#1f5fa8"/><text x="130" y="115" fill="#fff">NSFNET 백본 (56k→T1→T3)</text>
+<rect x="45" y="160" width="170" height="40" fill="#fff" stroke="#1f5fa8"/><text x="130" y="185">지역망 (BARRNet, NYSERNet…)</text>
+<rect x="45" y="230" width="170" height="40" fill="#fff" stroke="#1f5fa8"/><text x="130" y="255">대학·연구소 캠퍼스망</text>
+<line x1="130" y1="130" x2="130" y2="160" stroke="#1f5fa8" stroke-width="2"/><line x1="130" y1="200" x2="130" y2="230" stroke="#1f5fa8" stroke-width="2"/>
+<text x="380" y="170" font-size="22" fill="#b3261e">→</text><text x="380" y="195" fill="#b3261e">1995.4.30</text><text x="380" y="211" fill="#b3261e">백본 퇴역</text>
+<rect x="520" y="50" width="220" height="250" fill="#fff" stroke="#2a7d4f"/>
+<text x="630" y="72" font-weight="700" fill="#2a7d4f">1995– 상용 인터넷</text>
+<rect x="540" y="90" width="80" height="40" fill="#2a7d4f"/><text x="580" y="115" fill="#fff">Tier-1 A</text>
+<rect x="640" y="90" width="80" height="40" fill="#2a7d4f"/><text x="680" y="115" fill="#fff">Tier-1 B</text>
+<line x1="620" y1="110" x2="640" y2="110" stroke="#2a7d4f" stroke-width="3"/>
+<rect x="545" y="160" width="170" height="40" fill="#eef4fb" stroke="#2a7d4f"/><text x="630" y="185">NAP / IXP (공개 피어링)</text>
+<rect x="545" y="230" width="170" height="40" fill="#fff" stroke="#2a7d4f"/><text x="630" y="255">지역 ISP · 기업 · 가정</text>
+<line x1="630" y1="130" x2="630" y2="160" stroke="#2a7d4f" stroke-width="2"/><line x1="630" y1="200" x2="630" y2="230" stroke="#2a7d4f" stroke-width="2"/>
+</g>
+</svg>

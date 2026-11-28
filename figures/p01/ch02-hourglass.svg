@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" font-family="Pretendard" font-size="12">
+<rect width="700" height="340" fill="#fff"/>
+<text x="350" y="24" text-anchor="middle" font-weight="700" font-size="13">인터넷의 모래시계: 가는 허리(IP) 위아래로 다양성이 폭발한다</text>
+<polygon points="80,50 620,50 380,165 620,290 80,290 320,165" fill="#eef4fb" stroke="#1f5fa8" stroke-width="2"/>
+<g text-anchor="middle">
+<text x="350" y="72" font-weight="700" fill="#1f5fa8">응용</text>
+<text x="350" y="90">HTTP · DNS · SMTP · SSH · gRPC · 게임 · 화상회의</text>
+<text x="350" y="118" font-weight="700" fill="#1f5fa8">전송</text>
+<text x="350" y="134">TCP · UDP · QUIC · SCTP</text>
+<rect x="300" y="152" width="100" height="26" fill="#1f5fa8"/><text x="350" y="170" fill="#fff" font-weight="700">IP</text>
+<text x="350" y="212" font-weight="700" fill="#2a7d4f">링크</text>
+<text x="350" y="228">이더넷 · Wi-Fi · LTE/5G · PPP · MPLS</text>
+<text x="350" y="258" font-weight="700" fill="#2a7d4f">물리</text>
+<text x="350" y="274">구리 · 광섬유 · 동축 · 전파 · 위성</text>
+</g>
+<text x="350" y="318" text-anchor="middle" fill="#b3261e">허리를 바꾸는 일(IPv4→IPv6)이 가장 어렵다 — 모두가 그 위·아래에 의존하기 때문</text>
+</svg>

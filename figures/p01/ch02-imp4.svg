@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Pretendard" font-size="12">
+<rect width="720" height="360" fill="#fff"/>
+<text x="360" y="26" text-anchor="middle" font-weight="700" font-size="13">ARPANET 1969년 12월 — 4개 IMP</text>
+<g stroke="#1f5fa8" stroke-width="3">
+<line x1="150" y1="110" x2="150" y2="260"/><line x1="150" y1="110" x2="400" y2="110"/><line x1="150" y1="260" x2="400" y2="110"/><line x1="400" y1="110" x2="600" y2="110"/>
+</g>
+<g fill="#eef4fb" stroke="#1f5fa8" stroke-width="2">
+<rect x="90" y="80" width="120" height="60" rx="6"/><rect x="90" y="230" width="120" height="60" rx="6"/><rect x="340" y="80" width="120" height="60" rx="6"/><rect x="540" y="80" width="120" height="60" rx="6"/>
+</g>
+<g text-anchor="middle">
+<text x="150" y="104" font-weight="700">SRI (IMP 2)</text><text x="150" y="122">SDS-940</text>
+<text x="150" y="254" font-weight="700">UCLA (IMP 1)</text><text x="150" y="272">SDS Sigma 7</text>
+<text x="400" y="104" font-weight="700">UCSB (IMP 3)</text><text x="400" y="122">IBM 360/75</text>
+<text x="600" y="104" font-weight="700">Utah (IMP 4)</text><text x="600" y="122">DEC PDP-10</text>
+</g>
+<text x="290" y="200" fill="#1f5fa8">50 kb/s 임대 회선</text>
+<rect x="380" y="200" width="300" height="120" fill="#fff" stroke="#2a7d4f"/>
+<text x="395" y="222" font-weight="700" fill="#2a7d4f">요소</text>
+<text x="395" y="244">IMP: Honeywell DDP-516 기반 패킷 교환기</text>
+<text x="395" y="264">호스트 ↔ IMP: BBN Report 1822 인터페이스</text>
+<text x="395" y="284">호스트 간: NCP (1970–1983)</text>
+<text x="395" y="304" fill="#b3261e">첫 메시지 1969.10.29 "LO" 후 다운</text>
+</svg>

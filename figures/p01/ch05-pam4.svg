@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" font-family="Pretendard" font-size="12">
+<rect width="760" height="260" fill="#fff"/>
+<text x="20" y="24" font-size="14" font-weight="700" fill="#1f5fa8">NRZ와 PAM4: 같은 심볼률, 두 배의 비트, 1/3의 간격</text>
+<text x="190" y="50" text-anchor="middle" font-weight="700">NRZ (1비트/심볼)</text>
+<text x="560" y="50" text-anchor="middle" font-weight="700">PAM4 (2비트/심볼)</text>
+<g stroke="#444"><line x1="60" y1="70" x2="60" y2="220"/><line x1="430" y1="70" x2="430" y2="220"/></g>
+<polyline points="70,200 110,200 120,80 160,80 170,200 210,200 220,80 300,80 310,200 330,200" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+<g fill="#222" font-size="11"><text x="40" y="84">1</text><text x="40" y="204">0</text></g>
+<polyline points="440,210 480,210 488,160 528,160 536,80 576,80 584,120 624,120 632,210 672,210 680,160 720,160" fill="none" stroke="#2a7d4f" stroke-width="2"/>
+<g fill="#222" font-size="11"><text x="400" y="84">10</text><text x="400" y="124">11</text><text x="400" y="164">01</text><text x="400" y="214">00</text></g>
+<g stroke="#b3261e" stroke-dasharray="3 3"><line x1="430" y1="100" x2="740" y2="100"/><line x1="430" y1="140" x2="740" y2="140"/><line x1="430" y1="185" x2="740" y2="185"/></g>
+<text x="380" y="245" text-anchor="middle" fill="#b3261e">판정 임계값 3개(빨강): 레벨 간격이 NRZ의 1/3 → SNR 약 9.5 dB 손해 → RS-FEC로 보상 (그레이 부호: 인접 레벨은 1비트만 다름)</text>
+</svg>

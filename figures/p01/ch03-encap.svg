@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="Pretendard" font-size="12">
+<rect width="720" height="330" fill="#fff"/>
+<text x="20" y="28" font-size="13" font-weight="700" fill="#1f5fa8">송신 측: 위에서 아래로 헤더가 붙는다 (캡슐화)</text>
+<g>
+<text x="20" y="70">응용 (L7)</text><rect x="400" y="52" width="160" height="28" fill="#eef4fb" stroke="#1f5fa8"/><text x="480" y="71" text-anchor="middle">데이터 (메시지)</text>
+<text x="20" y="120">전송 (L4)</text><rect x="340" y="102" width="60" height="28" fill="#2a7d4f"/><text x="370" y="121" text-anchor="middle" fill="#fff">TCP/UDP</text><rect x="400" y="102" width="160" height="28" fill="#eef4fb" stroke="#1f5fa8"/><text x="480" y="121" text-anchor="middle">세그먼트/데이터그램</text>
+<text x="20" y="170">네트워크 (L3)</text><rect x="280" y="152" width="60" height="28" fill="#1f5fa8"/><text x="310" y="171" text-anchor="middle" fill="#fff">IP 20B</text><rect x="340" y="152" width="220" height="28" fill="#eef4fb" stroke="#1f5fa8"/><text x="450" y="171" text-anchor="middle">패킷</text>
+<text x="20" y="220">데이터링크 (L2)</text><rect x="210" y="202" width="70" height="28" fill="#b3261e"/><text x="245" y="221" text-anchor="middle" fill="#fff">Eth 14B</text><rect x="280" y="202" width="280" height="28" fill="#eef4fb" stroke="#1f5fa8"/><text x="420" y="221" text-anchor="middle">프레임</text><rect x="560" y="202" width="50" height="28" fill="#b3261e"/><text x="585" y="221" text-anchor="middle" fill="#fff">FCS 4B</text>
+<text x="20" y="270">물리 (L1)</text><rect x="130" y="252" width="80" height="28" fill="#777"/><text x="170" y="271" text-anchor="middle" fill="#fff">프리앰블 8B</text><rect x="210" y="252" width="400" height="28" fill="#fff" stroke="#777" stroke-dasharray="4 3"/><text x="410" y="271" text-anchor="middle">비트/심볼 + IFG 12B</text>
+</g>
+<text x="20" y="312" fill="#555">MTU 1500B 기준: 이더넷 선로 위 1538B 중 TCP 페이로드 1460B(약 94.9%)가 실제 데이터</text>
+</svg>

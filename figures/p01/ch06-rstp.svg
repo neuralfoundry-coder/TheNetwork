@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Pretendard" font-size="12">
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="24" font-size="14" font-weight="700" fill="#1f5fa8">RSTP 제안/합의(proposal/agreement)와 동기화</text>
+<line x1="150" y1="60" x2="150" y2="280" stroke="#1f5fa8" stroke-width="2"/>
+<line x1="560" y1="60" x2="560" y2="280" stroke="#1f5fa8" stroke-width="2"/>
+<text x="150" y="52" text-anchor="middle" font-weight="700">상위 스위치 (루트 쪽, DP 후보)</text>
+<text x="560" y="52" text-anchor="middle" font-weight="700">하위 스위치</text>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fa8"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2a7d4f"/></marker></defs>
+<line x1="150" y1="90" x2="555" y2="120" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#m)"/>
+<text x="230" y="95" fill="#1f5fa8">① BPDU(Proposal 플래그) — 포트는 Discarding</text>
+<rect x="575" y="125" width="170" height="60" rx="4" fill="#fbeaea" stroke="#b3261e"/>
+<text x="585" y="145" fill="#b3261e">② 동기화(sync):</text>
+<text x="585" y="162" font-size="11">비엣지 지정 포트를 모두</text>
+<text x="585" y="177" font-size="11">Discarding으로 내림</text>
+<line x1="555" y1="200" x2="155" y2="230" stroke="#2a7d4f" stroke-width="1.5" marker-end="url(#g)"/>
+<text x="250" y="200" fill="#2a7d4f">③ BPDU(Agreement 플래그)</text>
+<rect x="20" y="240" width="250" height="40" rx="4" fill="#eaf5ee" stroke="#2a7d4f"/>
+<text x="30" y="265" fill="#2a7d4f">④ 즉시 Forwarding (타이머 대기 없음)</text>
+<text x="590" y="225" fill="#444" font-size="11">이후 하위 스위치가 아래쪽으로</text>
+<text x="590" y="241" fill="#444" font-size="11">같은 과정을 반복 → 파도처럼</text>
+<text x="590" y="257" fill="#444" font-size="11">트리 끝까지 수 ms~수백 ms</text>
+</svg>

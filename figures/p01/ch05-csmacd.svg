@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Pretendard" font-size="12">
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="24" font-size="14" font-weight="700" fill="#1f5fa8">슬롯 타임: 왜 최소 프레임은 64바이트인가</text>
+<line x1="120" y1="50" x2="120" y2="280" stroke="#1f5fa8" stroke-width="2"/>
+<line x1="640" y1="50" x2="640" y2="280" stroke="#1f5fa8" stroke-width="2"/>
+<text x="120" y="45" text-anchor="middle" font-weight="700">호스트 A</text>
+<text x="640" y="45" text-anchor="middle" font-weight="700">호스트 B (망의 반대 끝)</text>
+<line x1="120" y1="70" x2="630" y2="160" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="330" y="100" fill="#1f5fa8">t=0: A 송신 시작, 신호가 전파 지연 τ 동안 이동</text>
+<line x1="640" y1="155" x2="640" y2="165" stroke="#b3261e" stroke-width="6"/>
+<text x="650" y="150" fill="#b3261e">t≈τ: B도 송신 → 충돌</text>
+<line x1="640" y1="162" x2="125" y2="250" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="250" y="230" fill="#b3261e">충돌 신호(잼)가 다시 τ 걸려 A로 돌아옴</text>
+<rect x="100" y="70" width="14" height="182" fill="#eaf5ee" stroke="#2a7d4f"/>
+<text x="20" y="165" fill="#2a7d4f">송신 중이어야</text>
+<text x="20" y="181" fill="#2a7d4f">하는 구간 2τ</text>
+<text x="380" y="285" text-anchor="middle" fill="#444">10 Mb/s, 최대 망 지름 기준 2τ ≈ 51.2 μs = 512비트 = 64바이트. 이보다 짧은 프레임은 충돌을 모른 채 끝난다.</text>
+</svg>

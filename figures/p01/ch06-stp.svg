@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Pretendard" font-size="12">
+<rect width="760" height="320" fill="#fff"/>
+<text x="20" y="24" font-size="14" font-weight="700" fill="#1f5fa8">물리적 루프와 STP 논리 트리</text>
+<g stroke="#444" stroke-width="2">
+<line x1="380" y1="80" x2="200" y2="230"/><line x1="380" y1="80" x2="560" y2="230"/>
+</g>
+<line x1="200" y1="230" x2="560" y2="230" stroke="#b3261e" stroke-width="2" stroke-dasharray="7 5"/>
+<g fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5">
+<rect x="320" y="55" width="120" height="50" rx="6"/>
+<rect x="140" y="205" width="120" height="50" rx="6"/>
+<rect x="500" y="205" width="120" height="50" rx="6"/>
+</g>
+<g text-anchor="middle" fill="#222">
+<text x="380" y="76" font-weight="700">SW-A (루트)</text><text x="380" y="94" font-size="11">BID 4096.aa</text>
+<text x="200" y="226" font-weight="700">SW-B</text><text x="200" y="244" font-size="11">BID 32768.bb</text>
+<text x="560" y="226" font-weight="700">SW-C</text><text x="560" y="244" font-size="11">BID 32768.cc</text>
+</g>
+<g font-size="11" fill="#2a7d4f">
+<text x="300" y="120">DP</text><text x="220" y="196">RP</text>
+<text x="445" y="120">DP</text><text x="520" y="196">RP</text>
+<text x="268" y="224">DP</text>
+</g>
+<text x="470" y="224" font-size="11" fill="#b3261e" font-weight="700">ALT(차단)</text>
+<text x="380" y="285" text-anchor="middle" fill="#b3261e">B–C 링크: 루트 비용 같음 → 브리지 ID가 낮은 B 쪽이 DP, C 쪽 포트는 차단</text>
+<text x="380" y="305" text-anchor="middle" fill="#444">루프가 끊겨 브로드캐스트 폭풍이 방지된다. A–C 장애 시 ALT 포트가 즉시 RP로 승격(RSTP)</text>
+</svg>

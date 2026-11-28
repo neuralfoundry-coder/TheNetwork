@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Pretendard" font-size="12">
+<rect width="720" height="360" fill="#fff"/>
+<text x="110" y="24" text-anchor="middle" font-weight="700" fill="#1f5fa8">OSI 참조 모델</text>
+<text x="330" y="24" text-anchor="middle" font-weight="700" fill="#1f5fa8">TCP/IP (RFC 1122)</text>
+<text x="580" y="24" text-anchor="middle" font-weight="700" fill="#1f5fa8">대표 프로토콜·장비</text>
+<g fill="#eef4fb" stroke="#1f5fa8">
+<rect x="40" y="36" width="140" height="40"/><rect x="40" y="76" width="140" height="40"/><rect x="40" y="116" width="140" height="40"/>
+<rect x="40" y="156" width="140" height="40"/><rect x="40" y="196" width="140" height="40"/><rect x="40" y="236" width="140" height="40"/><rect x="40" y="276" width="140" height="40"/>
+<rect x="260" y="36" width="140" height="120"/><rect x="260" y="156" width="140" height="40"/><rect x="260" y="196" width="140" height="40"/><rect x="260" y="236" width="140" height="80"/>
+</g>
+<g text-anchor="middle">
+<text x="110" y="61">7 응용</text><text x="110" y="101">6 표현</text><text x="110" y="141">5 세션</text><text x="110" y="181">4 전송</text><text x="110" y="221">3 네트워크</text><text x="110" y="261">2 데이터링크</text><text x="110" y="301">1 물리</text>
+<text x="330" y="101">응용</text><text x="330" y="181">전송</text><text x="330" y="221">인터넷</text><text x="330" y="281">링크</text>
+</g>
+<g fill="#333">
+<text x="440" y="70">HTTP, DNS, TLS*, SSH, SMTP</text><text x="440" y="90">* TLS는 OSI 어디에도 딱 맞지 않는다</text>
+<text x="440" y="181">TCP, UDP, QUIC(UDP 위)</text>
+<text x="440" y="221">IPv4, IPv6, ICMP — 라우터</text>
+<text x="440" y="261">이더넷, Wi-Fi(MAC) — 스위치</text>
+<text x="440" y="301">광/구리/무선 PHY — 트랜시버</text>
+</g>
+<text x="40" y="345" fill="#b3261e">허리가 좁은 모래시계: 위·아래는 다양해도 가운데는 IP 하나</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Pretendard" font-size="12">
+<rect width="760" height="300" fill="#fff"/>
+<text x="380" y="24" text-anchor="middle" font-weight="700" font-size="13">디지털 전송 계층: 음성 64 kb/s에서 광 전송까지</text>
+<g text-anchor="middle">
+<rect x="20" y="120" width="110" height="50" fill="#eef4fb" stroke="#1f5fa8"/><text x="75" y="142" font-weight="700">DS0</text><text x="75" y="160">64 kb/s 음성 1회선</text>
+<rect x="170" y="70" width="120" height="50" fill="#eef4fb" stroke="#1f5fa8"/><text x="230" y="92" font-weight="700">E1 (한국·유럽)</text><text x="230" y="110">32 슬롯 2.048 Mb/s</text>
+<rect x="170" y="170" width="120" height="50" fill="#fff" stroke="#1f5fa8"/><text x="230" y="192" font-weight="700">T1 (북미·일본)</text><text x="230" y="210">24 슬롯 1.544 Mb/s</text>
+<rect x="330" y="120" width="120" height="50" fill="#eef4fb" stroke="#1f5fa8"/><text x="390" y="142" font-weight="700">PDH E3 / T3</text><text x="390" y="160">34 / 45 Mb/s</text>
+<rect x="490" y="120" width="120" height="50" fill="#1f5fa8"/><text x="550" y="142" font-weight="700" fill="#fff">SDH STM-N</text><text x="550" y="160" fill="#fff">155M · 622M · 2.5G · 10G</text>
+<rect x="640" y="120" width="105" height="50" fill="#2a7d4f"/><text x="692" y="142" font-weight="700" fill="#fff">OTN / DWDM</text><text x="692" y="160" fill="#fff">100G–1.6T/파장</text>
+</g>
+<g stroke="#1f5fa8" stroke-width="2" fill="none">
+<path d="M130 140 L170 95"/><path d="M130 150 L170 195"/><path d="M290 95 L330 140"/><path d="M290 195 L330 150"/><path d="M450 145 L490 145"/><path d="M610 145 L640 145"/>
+</g>
+<text x="380" y="262" text-anchor="middle">PDH: 장비마다 클록이 조금씩 달라 비트 스터핑 필요 → SDH: 망 전체 동기, 포인터로 직접 분기·삽입</text>
+<text x="380" y="282" text-anchor="middle" fill="#b3261e">오늘날 이더넷·IP 패킷도 장거리 구간에서는 결국 OTN 프레임에 실려 광 파장으로 전송된다</text>
+</svg>

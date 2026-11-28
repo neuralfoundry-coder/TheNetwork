@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Pretendard" font-size="12">
+<rect width="720" height="300" fill="#fff"/>
+<text x="20" y="26" font-weight="700" fill="#1f5fa8">DWDM: 한 가닥 광섬유에 수십~수백 개 파장(λ)을 겹친다</text>
+<g font-size="11">
+<rect x="20" y="50" width="90" height="26" fill="#eef4fb" stroke="#1f5fa8"/><text x="65" y="67" text-anchor="middle">400ZR λ1</text>
+<rect x="20" y="90" width="90" height="26" fill="#eef4fb" stroke="#1f5fa8"/><text x="65" y="107" text-anchor="middle">400ZR λ2</text>
+<rect x="20" y="130" width="90" height="26" fill="#eef4fb" stroke="#1f5fa8"/><text x="65" y="147" text-anchor="middle">800ZR λ3</text>
+<text x="65" y="182" text-anchor="middle">⋮</text>
+<rect x="20" y="200" width="90" height="26" fill="#eef4fb" stroke="#1f5fa8"/><text x="65" y="217" text-anchor="middle">λn</text>
+</g>
+<g stroke="#1f5fa8"><line x1="110" y1="63" x2="160" y2="140"/><line x1="110" y1="103" x2="160" y2="140"/><line x1="110" y1="143" x2="160" y2="140"/><line x1="110" y1="213" x2="160" y2="140"/></g>
+<rect x="160" y="100" width="60" height="80" fill="#1f5fa8"/><text x="190" y="145" text-anchor="middle" fill="#fff">MUX</text>
+<line x1="220" y1="140" x2="280" y2="140" stroke="#b3261e" stroke-width="4"/>
+<rect x="280" y="115" width="60" height="50" fill="#2a7d4f"/><text x="310" y="137" text-anchor="middle" fill="#fff">EDFA</text><text x="310" y="153" text-anchor="middle" fill="#fff" font-size="11">증폭</text>
+<line x1="340" y1="140" x2="400" y2="140" stroke="#b3261e" stroke-width="4"/>
+<rect x="400" y="110" width="70" height="60" fill="#fff" stroke="#2a7d4f"/><text x="435" y="137" text-anchor="middle">ROADM</text><text x="435" y="155" text-anchor="middle" font-size="11">add/drop</text>
+<line x1="470" y1="140" x2="530" y2="140" stroke="#b3261e" stroke-width="4"/>
+<rect x="530" y="100" width="60" height="80" fill="#1f5fa8"/><text x="560" y="145" text-anchor="middle" fill="#fff">DEMUX</text>
+<g stroke="#1f5fa8"><line x1="590" y1="140" x2="640" y2="63"/><line x1="590" y1="140" x2="640" y2="103"/><line x1="590" y1="140" x2="640" y2="143"/><line x1="590" y1="140" x2="640" y2="213"/></g>
+<text x="650" y="67">수신 λ1</text><text x="650" y="107">수신 λ2</text><text x="650" y="147">수신 λ3</text><text x="650" y="217">수신 λn</text>
+<text x="250" y="200" fill="#555">C-band 1530–1565 nm, 50/75 GHz 그리드(ITU-T G.694.1)</text>
+<text x="250" y="220" fill="#555">EDFA 간격 약 80 km, 장거리는 코히어런트 DSP가 분산 보상</text>
+<text x="20" y="270" fill="#b3261e">예: 64λ × 400G = 25.6 Tbps / 광섬유 한 쌍</text>
+</svg>

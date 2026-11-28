@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Pretendard" font-size="12">
+<rect width="760" height="340" fill="#ffffff"/>
+<line x1="30" y1="170" x2="730" y2="170" stroke="#1f5fa8" stroke-width="3"/>
+<g fill="#1f5fa8">
+<circle cx="50" cy="170" r="6"/><circle cx="130" cy="170" r="6"/><circle cx="210" cy="170" r="6"/><circle cx="290" cy="170" r="6"/><circle cx="370" cy="170" r="6"/><circle cx="450" cy="170" r="6"/><circle cx="530" cy="170" r="6"/><circle cx="610" cy="170" r="6"/><circle cx="690" cy="170" r="6"/>
+</g>
+<g text-anchor="middle">
+<text x="50" y="150" font-weight="700">1844</text><text x="50" y="200">모스 전신</text><text x="50" y="216">워싱턴–볼티모어</text>
+<text x="130" y="130" font-weight="700">1866</text><text x="130" y="110">대서양 해저</text><text x="130" y="94">전신 케이블</text>
+<text x="210" y="150" font-weight="700">1876</text><text x="210" y="200">벨 전화 특허</text><text x="210" y="216">회선 교환의 시작</text>
+<text x="290" y="130" font-weight="700">1948</text><text x="290" y="110">섀넌 정보이론</text><text x="290" y="94">트랜지스터 발표</text>
+<text x="370" y="150" font-weight="700">1962–64</text><text x="370" y="200">T1(1.544Mb/s)</text><text x="370" y="216">배런 분산망 보고서</text>
+<text x="450" y="130" font-weight="700">1969</text><text x="450" y="110">ARPANET</text><text x="450" y="94">첫 IMP 4노드</text>
+<text x="530" y="150" font-weight="700">1983</text><text x="530" y="200">TCP/IP 전환</text><text x="530" y="216">한국 TDX·SDN</text>
+<text x="610" y="130" font-weight="700">1991–98</text><text x="610" y="110">WWW 공개</text><text x="610" y="94">한국 ADSL 상용화</text>
+<text x="690" y="150" font-weight="700">2019–</text><text x="690" y="200">5G·400G/800G</text><text x="690" y="216">AI 데이터센터</text>
+</g>
+<rect x="30" y="260" width="330" height="56" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="195" y="284" text-anchor="middle" fill="#1f5fa8" font-weight="700">회선 교환 시대 (전신·전화)</text>
+<text x="195" y="302" text-anchor="middle">연결을 먼저 만들고 자원을 독점</text>
+<rect x="380" y="260" width="350" height="56" fill="#ffffff" stroke="#2a7d4f"/>
+<text x="555" y="284" text-anchor="middle" fill="#2a7d4f" font-weight="700">패킷 교환 시대 (인터넷)</text>
+<text x="555" y="302" text-anchor="middle">데이터를 잘게 나누어 회선을 통계적으로 공유</text>
+</svg>

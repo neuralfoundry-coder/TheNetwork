@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="Pretendard" font-size="12">
+<rect width="720" height="340" fill="#fff"/>
+<text x="360" y="22" text-anchor="middle" font-weight="700" fill="#1f5fa8">인터넷 모래시계: 좁은 허리(IP)가 위아래의 독립 진화를 가능하게 한다</text>
+<polygon points="80,40 640,40 400,160 400,180 640,300 80,300 320,180 320,160" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="360" y="62" text-anchor="middle">HTTP/1.1·2·3 · DNS · SMTP · SSH · gRPC · MQTT · WebRTC · 게임</text>
+<text x="360" y="92" text-anchor="middle">TLS 1.3 · QUIC</text>
+<text x="360" y="128" text-anchor="middle" fill="#2a7d4f" font-weight="700">TCP · UDP</text>
+<rect x="320" y="158" width="80" height="24" fill="#1f5fa8"/><text x="360" y="175" text-anchor="middle" fill="#fff" font-weight="700">IPv4 / IPv6</text>
+<text x="360" y="218" text-anchor="middle" fill="#b3261e" font-weight="700">이더넷 · Wi-Fi · PPP · MPLS</text>
+<text x="360" y="252" text-anchor="middle">LTE/5G · DOCSIS · PON · DSL · 위성</text>
+<text x="360" y="284" text-anchor="middle">구리 · 광섬유(DWDM) · 전파 · 레이저</text>
+<text x="20" y="328" fill="#555">위로 갈수록 응용 다양성, 아래로 갈수록 매체 다양성. 허리를 바꾸는 일(IPv6)은 가장 느리다.</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" font-family="Pretendard" font-size="12">
+<rect width="720" height="280" fill="#fff"/>
+<text x="20" y="24" font-weight="700" fill="#1f5fa8">변조 방식과 심볼당 비트 수</text>
+<g transform="translate(20,40)">
+<text x="0" y="14" font-weight="700">NRZ (PAM2): 1 bit/심볼</text>
+<polyline points="0,70 40,70 40,30 120,30 120,70 160,70 160,30 200,30" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+<text x="0" y="100" fill="#555" font-size="11">10G/25G 레인</text>
+</g>
+<g transform="translate(250,40)">
+<text x="0" y="14" font-weight="700">PAM4: 2 bit/심볼</text>
+<g stroke="#ccc"><line x1="0" y1="30" x2="200" y2="30"/><line x1="0" y1="43" x2="200" y2="43"/><line x1="0" y1="57" x2="200" y2="57"/><line x1="0" y1="70" x2="200" y2="70"/></g>
+<polyline points="0,70 40,70 40,43 80,43 80,30 120,30 120,57 160,57 160,70 200,70" fill="none" stroke="#b3261e" stroke-width="2"/>
+<text x="0" y="100" fill="#555" font-size="11">100G/200G 레인 (400G·800G 이더넷)</text>
+</g>
+<g transform="translate(500,40)">
+<text x="0" y="14" font-weight="700">16-QAM: 4 bit/심볼</text>
+<line x1="0" y1="80" x2="160" y2="80" stroke="#999"/><line x1="80" y1="20" x2="80" y2="140" stroke="#999"/>
+<g fill="#2a7d4f">
+<circle cx="35" cy="35" r="4"/><circle cx="65" cy="35" r="4"/><circle cx="95" cy="35" r="4"/><circle cx="125" cy="35" r="4"/>
+<circle cx="35" cy="65" r="4"/><circle cx="65" cy="65" r="4"/><circle cx="95" cy="65" r="4"/><circle cx="125" cy="65" r="4"/>
+<circle cx="35" cy="95" r="4"/><circle cx="65" cy="95" r="4"/><circle cx="95" cy="95" r="4"/><circle cx="125" cy="95" r="4"/>
+<circle cx="35" cy="125" r="4"/><circle cx="65" cy="125" r="4"/><circle cx="95" cy="125" r="4"/><circle cx="125" cy="125" r="4"/>
+</g>
+<text x="0" y="160" fill="#555" font-size="11">I/Q 평면 · Wi-Fi·코히어런트 광</text>
+</g>
+<text x="20" y="230">심볼당 비트가 늘수록 같은 보드율로 더 많이 보내지만, 레벨 간격이 좁아져 SNR 요구치가 높아진다.</text>
+<text x="20" y="252" fill="#b3261e">PAM4는 NRZ 대비 눈(eye) 높이가 1/3 → 약 9.5 dB 손해, FEC(RS-544) 필수</text>
+</svg>
