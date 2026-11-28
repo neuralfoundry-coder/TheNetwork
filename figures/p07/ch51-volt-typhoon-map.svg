@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="Pretendard, sans-serif" font-size="12">
+  <rect x="0" y="0" width="720" height="330" fill="#eef4fb"/>
+  <text x="360" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">LotL 침입 흐름(Volt Typhoon 공개 보고 기반)과 네트워크 탐지 지점</text>
+  <g font-weight="700" fill="#fff" text-anchor="middle">
+    <rect x="14" y="50" width="128" height="58" rx="6" fill="#b3261e"/><text x="78" y="74">초기 접근</text><text x="78" y="94" font-size="11" font-weight="400">T1190 엣지 장비</text>
+    <rect x="156" y="50" width="128" height="58" rx="6" fill="#b3261e"/><text x="220" y="74">자격증명 접근</text><text x="220" y="94" font-size="11" font-weight="400">T1003.003 NTDS</text>
+    <rect x="298" y="50" width="128" height="58" rx="6" fill="#b3261e"/><text x="362" y="74">탐색·내부 이동</text><text x="362" y="94" font-size="11" font-weight="400">T1016 · T1021.001</text>
+    <rect x="440" y="50" width="128" height="58" rx="6" fill="#b3261e"/><text x="504" y="74">은닉 경로</text><text x="504" y="94" font-size="11" font-weight="400">T1090 portproxy·SOHO</text>
+    <rect x="582" y="50" width="124" height="58" rx="6" fill="#b3261e"/><text x="644" y="74">방어 회피</text><text x="644" y="94" font-size="11" font-weight="400">T1070 로그 삭제</text>
+  </g>
+  <g stroke="#1f5fa8" stroke-width="2" fill="none">
+    <path d="M142 79 h14"/><path d="M284 79 h14"/><path d="M426 79 h14"/><path d="M568 79 h14"/>
+    <path d="M78 108 v34"/><path d="M220 108 v34"/><path d="M362 108 v34"/><path d="M504 108 v34"/><path d="M644 108 v34"/>
+  </g>
+  <g fill="#fff" stroke="#2a7d4f" stroke-width="1.5">
+    <rect x="14" y="142" width="128" height="96" rx="6"/><rect x="156" y="142" width="128" height="96" rx="6"/>
+    <rect x="298" y="142" width="128" height="96" rx="6"/><rect x="440" y="142" width="128" height="96" rx="6"/>
+    <rect x="582" y="142" width="124" height="96" rx="6"/>
+  </g>
+  <g font-size="11" fill="#222" text-anchor="middle">
+    <text x="78" y="162" font-weight="700" fill="#2a7d4f">탐지·통제</text>
+    <text x="78" y="182">KEV 패치 SLA</text><text x="78" y="199">엣지 로그 SIEM 전송</text><text x="78" y="216">관리 UI 비노출</text>
+    <text x="220" y="162" font-weight="700" fill="#2a7d4f">탐지·통제</text>
+    <text x="220" y="182">ntdsutil ifm 규칙</text><text x="220" y="199">섀도 복사 이벤트</text><text x="220" y="216">DC 접근 경로 제한</text>
+    <text x="362" y="162" font-weight="700" fill="#2a7d4f">탐지·통제</text>
+    <text x="362" y="182">동서 RDP 기준선</text><text x="362" y="199">점프 서버 강제</text><text x="362" y="216">MGMT-DENY 카운터</text>
+    <text x="504" y="162" font-weight="700" fill="#2a7d4f">탐지·통제</text>
+    <text x="504" y="182">portproxy Sigma</text><text x="504" y="199">egress 기본 차단</text><text x="504" y="216">SOHO 대역 평판</text>
+    <text x="644" y="162" font-weight="700" fill="#2a7d4f">탐지·통제</text>
+    <text x="644" y="182">로그 끊김 경보</text><text x="644" y="199">외부 로그 보관</text><text x="644" y="216">삭제 이벤트 규칙</text>
+  </g>
+  <rect x="14" y="258" width="692" height="56" rx="6" fill="#1f5fa8"/>
+  <text x="360" y="281" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">공통 원칙: 악성 파일이 아닌 "정상 도구·정상 계정의 비정상 맥락"을 본다</text>
+  <text x="360" y="300" text-anchor="middle" fill="#fff" font-size="11">누가 · 어디서 · 평소와 다르게 — 해시·IP 차단보다 행위 기준선과 관리 경로 축소가 효과적</text>
+</svg>

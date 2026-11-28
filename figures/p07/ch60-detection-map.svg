@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">침해 단계별 탐지 기회와 실제로 탐지된 지점</text>
+  <g text-anchor="middle">
+    <rect x="10" y="44" width="135" height="44" rx="6" fill="#1f5fa8"/><text x="77" y="71" fill="#fff" font-weight="700">초기 침투</text>
+    <rect x="160" y="44" width="135" height="44" rx="6" fill="#1f5fa8"/><text x="227" y="71" fill="#fff" font-weight="700">지속성·은닉</text>
+    <rect x="310" y="44" width="135" height="44" rx="6" fill="#1f5fa8"/><text x="377" y="71" fill="#fff" font-weight="700">자격증명·수평 이동</text>
+    <rect x="460" y="44" width="135" height="44" rx="6" fill="#1f5fa8"/><text x="527" y="71" fill="#fff" font-weight="700">수집·C2</text>
+    <rect x="610" y="44" width="140" height="44" rx="6" fill="#1f5fa8"/><text x="680" y="71" fill="#fff" font-weight="700">반출·영향</text>
+    <line x1="145" y1="66" x2="158" y2="66" stroke="#1f5fa8" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="295" y1="66" x2="308" y2="66" stroke="#1f5fa8" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="445" y1="66" x2="458" y2="66" stroke="#1f5fa8" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="595" y1="66" x2="608" y2="66" stroke="#1f5fa8" stroke-width="2" marker-end="url(#a)"/>
+  </g>
+  <g font-size="11">
+    <rect x="10" y="100" width="740" height="150" rx="6" fill="#eef4fb"/>
+    <text x="20" y="118" font-weight="700" fill="#1f5fa8">탐지 기회(통제)</text>
+    <text x="20" y="140">엣지 장비 KEV 패치</text><text x="20" y="158">노출 자산 스캔</text><text x="20" y="176">업데이트 단계적 배포</text><text x="20" y="194">펨토셀 장비별 인증</text>
+    <text x="170" y="140">설정 diff 경보</text><text x="170" y="158">패킷 소켓·BPF 기준선</text><text x="170" y="176">(deleted) 실행 파일</text><text x="170" y="194">신규 MFA 장치 등록</text>
+    <text x="320" y="140">평문 비밀 스캔</text><text x="320" y="158">PAM·세션 기록</text><text x="320" y="176">비정상 관리자 로그인</text><text x="320" y="194">세분화 위반 흐름</text>
+    <text x="470" y="140">DNS 이상(DGA·긴 서브도메인)</text><text x="470" y="158">서버 egress 위반</text><text x="470" y="176">장비 내장 캡처 사용</text><text x="470" y="194">신규 터널(GRE)</text>
+    <text x="620" y="140">대용량 아웃바운드</text><text x="620" y="158">DB 대량 조회</text><text x="620" y="176">인증 DB 접근 이상</text><text x="620" y="194">결제 이상 패턴</text>
+    <text x="20" y="230" fill="#555">위 기회 중 대부분은 실제 사례에서 놓쳤고, 발견은 오른쪽 끝(영향) 또는 우연한 이상 징후에서 일어났다.</text>
+  </g>
+  <g font-size="11">
+    <text x="20" y="278" font-weight="700" fill="#b3261e">실제 발견 지점</text>
+    <rect x="160" y="264" width="135" height="40" rx="6" fill="#b3261e"/><text x="227" y="282" fill="#fff" text-anchor="middle">SolarWinds</text><text x="227" y="297" fill="#fff" text-anchor="middle">새 MFA 장치</text>
+    <rect x="460" y="264" width="135" height="40" rx="6" fill="#b3261e"/><text x="527" y="282" fill="#fff" text-anchor="middle">XZ Utils</text><text x="527" y="297" fill="#fff" text-anchor="middle">SSH 지연 0.5초</text>
+    <rect x="610" y="264" width="140" height="40" rx="6" fill="#b3261e"/><text x="680" y="282" fill="#fff" text-anchor="middle">SKT</text><text x="680" y="297" fill="#fff" text-anchor="middle">과금 서버 트래픽 이상</text>
+    <rect x="610" y="312" width="140" height="40" rx="6" fill="#b3261e"/><text x="680" y="330" fill="#fff" text-anchor="middle">KT</text><text x="680" y="345" fill="#fff" text-anchor="middle">소액결제 피해 신고</text>
+    <rect x="310" y="312" width="135" height="40" rx="6" fill="#2a7d4f"/><text x="377" y="330" fill="#fff" text-anchor="middle">목표</text><text x="377" y="345" fill="#fff" text-anchor="middle">왼쪽으로 당기기</text>
+  </g>
+</svg>

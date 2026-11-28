@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker></defs>
+  <text x="360" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">국내 침해 사고 대응·신고 흐름(통신·대형 사업자 기준 개요)</text>
+  <g text-anchor="middle">
+    <rect x="10" y="45" width="120" height="60" rx="6" fill="#b3261e"/><text x="70" y="70" fill="#fff" font-weight="700">인지</text><text x="70" y="90" fill="#fff" font-size="11">이상 징후 확인</text>
+    <rect x="150" y="45" width="130" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="215" y="70" font-weight="700" fill="#1f5fa8">격리·증거 보존</text><text x="215" y="90" font-size="11">메모리·디스크·로그</text>
+    <rect x="300" y="45" width="130" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="365" y="70" font-weight="700" fill="#1f5fa8">KISA 신고</text><text x="365" y="90" font-size="11">인지 후 24시간 내</text>
+    <rect x="450" y="45" width="130" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="515" y="70" font-weight="700" fill="#1f5fa8">개인정보위 신고</text><text x="515" y="90" font-size="11">유출 인지 72시간 내</text>
+    <rect x="600" y="45" width="110" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="655" y="70" font-weight="700" fill="#1f5fa8">정보주체 통지</text><text x="655" y="90" font-size="11">지체 없이</text>
+    <rect x="150" y="150" width="200" height="60" rx="6" fill="#2a7d4f"/><text x="250" y="175" fill="#fff" font-weight="700">민관합동조사단(과기정통부)</text><text x="250" y="195" fill="#fff" font-size="11">원인 분석·자료 보전 요구</text>
+    <rect x="380" y="150" width="160" height="60" rx="6" fill="#2a7d4f"/><text x="460" y="175" fill="#fff" font-weight="700">개인정보위 조사</text><text x="460" y="195" fill="#fff" font-size="11">안전조치 위반·과징금</text>
+    <rect x="570" y="150" width="140" height="60" rx="6" fill="#2a7d4f"/><text x="640" y="175" fill="#fff" font-weight="700">재발 방지·수사</text><text x="640" y="195" fill="#fff" font-size="11">이행 점검, 경찰 수사</text>
+  </g>
+  <g stroke="#2a7d4f" stroke-width="2" fill="none">
+    <line x1="130" y1="75" x2="148" y2="75" marker-end="url(#g)"/><line x1="280" y1="75" x2="298" y2="75" marker-end="url(#g)"/>
+    <line x1="430" y1="75" x2="448" y2="75" marker-end="url(#g)"/><line x1="580" y1="75" x2="598" y2="75" marker-end="url(#g)"/>
+    <line x1="365" y1="105" x2="260" y2="148" marker-end="url(#g)"/><line x1="515" y1="105" x2="470" y2="148" marker-end="url(#g)"/>
+    <line x1="540" y1="180" x2="568" y2="180" marker-end="url(#g)"/>
+  </g>
+  <text x="360" y="238" text-anchor="middle" font-size="11" fill="#555">기한은 정보통신망법·개인정보보호법 및 하위 규정 기준 요약. 세부 요건은 최신 법령을 확인한다.</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker>
+  <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker></defs>
+  <text x="360" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">valley-free 경로와 경로 누출: ASPA·OTC가 잡아내는 지점</text>
+  <rect x="70" y="50" width="120" height="40" rx="6" fill="#1f5fa8"/><text x="130" y="75" text-anchor="middle" fill="#fff" font-weight="700">상위 A (AS64496)</text>
+  <rect x="530" y="50" width="120" height="40" rx="6" fill="#1f5fa8"/><text x="590" y="75" text-anchor="middle" fill="#fff" font-weight="700">상위 B (AS64497)</text>
+  <rect x="300" y="160" width="120" height="40" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="360" y="185" text-anchor="middle" font-weight="700" fill="#1f5fa8">고객 C (AS64500)</text>
+  <rect x="70" y="230" width="120" height="40" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="130" y="255" text-anchor="middle" font-weight="700" fill="#1f5fa8">출처 O (AS64510)</text>
+  <line x1="130" y1="230" x2="130" y2="94" stroke="#2a7d4f" stroke-width="2" marker-end="url(#g)"/><text x="138" y="165" font-size="11" fill="#2a7d4f">① 정상: 위로</text>
+  <line x1="190" y1="70" x2="526" y2="70" stroke="#2a7d4f" stroke-width="2" marker-end="url(#g)"/><text x="360" y="62" text-anchor="middle" font-size="11" fill="#2a7d4f">② 피어/상위 간 전달 → 고객에게만 내려감</text>
+  <line x1="160" y1="92" x2="300" y2="168" stroke="#b3261e" stroke-width="2" marker-end="url(#r)"/><text x="190" y="135" font-size="11" fill="#b3261e">③ A→C (OTC 부착)</text>
+  <line x1="420" y1="168" x2="560" y2="94" stroke="#b3261e" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#r)"/><text x="470" y="140" font-size="11" fill="#b3261e">④ 누출: C가 B로 재광고</text>
+  <rect x="440" y="215" width="270" height="70" rx="6" fill="#fff" stroke="#b3261e"/>
+  <text x="575" y="235" text-anchor="middle" font-size="11">B 입장: 경로 [C A O]가 고객 C에서 옴</text>
+  <text x="575" y="252" text-anchor="middle" font-size="11">OTC가 이미 붙어 있음 → RFC 9234로 거부</text>
+  <text x="575" y="269" text-anchor="middle" font-size="11">ASPA: 내려왔다 다시 올라간 골짜기 경로 → Invalid</text>
+</svg>

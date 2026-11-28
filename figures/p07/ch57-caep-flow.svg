@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker>
+  <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker></defs>
+  <text x="360" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">CAEP: 위험 변화가 세션 회수로 전파되는 흐름</text>
+  <rect x="20" y="110" width="130" height="70" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="85" y="138" text-anchor="middle" font-weight="700" fill="#1f5fa8">EDR / MDM</text>
+  <text x="85" y="160" text-anchor="middle" font-size="11">단말 위험 탐지</text>
+  <rect x="270" y="100" width="170" height="90" rx="8" fill="#1f5fa8"/>
+  <text x="355" y="130" text-anchor="middle" font-weight="700" fill="#fff">IdP (SSF 송신자)</text>
+  <text x="355" y="152" text-anchor="middle" font-size="11" fill="#fff">세션·토큰 무효화</text>
+  <text x="355" y="170" text-anchor="middle" font-size="11" fill="#fff">SET 서명(RFC 8417)</text>
+  <line x1="150" y1="145" x2="266" y2="145" stroke="#b3261e" stroke-width="2" marker-end="url(#r)"/>
+  <text x="208" y="135" text-anchor="middle" font-size="11" fill="#b3261e">① 비준수 판정</text>
+  <g font-size="11" text-anchor="middle">
+    <rect x="560" y="50" width="140" height="50" rx="6" fill="#fff" stroke="#2a7d4f"/><text x="630" y="72" font-weight="700" fill="#2a7d4f">ZTNA 프록시</text><text x="630" y="90">세션 즉시 종료</text>
+    <rect x="560" y="120" width="140" height="50" rx="6" fill="#fff" stroke="#2a7d4f"/><text x="630" y="142" font-weight="700" fill="#2a7d4f">메일·협업 SaaS</text><text x="630" y="160">재인증 요구</text>
+    <rect x="560" y="190" width="140" height="50" rx="6" fill="#fff" stroke="#2a7d4f"/><text x="630" y="212" font-weight="700" fill="#2a7d4f">클라우드 콘솔</text><text x="630" y="230">권한 축소</text>
+  </g>
+  <line x1="440" y1="125" x2="556" y2="78" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="440" y1="145" x2="556" y2="145" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="440" y1="165" x2="556" y2="212" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="498" y="105" text-anchor="middle" font-size="11" fill="#1f5fa8">② 푸시</text>
+  <text x="498" y="138" text-anchor="middle" font-size="11" fill="#1f5fa8">(RFC 8935)</text>
+  <text x="360" y="270" text-anchor="middle" font-size="11" fill="#333">수신자는 스트림 등록 시 받을 이벤트 유형(session-revoked, device-compliance-change 등)과 주체를 지정한다</text>
+</svg>

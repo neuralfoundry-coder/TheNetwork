@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker>
+  <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker></defs>
+  <text x="360" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">Purdue 계층형 vs. IIoT·클라우드 연계형</text>
+  <text x="180" y="48" text-anchor="middle" font-weight="700">(가) 계층형: 모든 흐름이 DMZ에서 종단</text>
+  <g font-size="11">
+  <rect x="40" y="60" width="280" height="34" rx="5" fill="#eef4fb" stroke="#1f5fa8"/><text x="180" y="82" text-anchor="middle">L4–5 기업망 · 클라우드 분석</text>
+  <rect x="40" y="110" width="280" height="34" rx="5" fill="#1f5fa8"/><text x="180" y="132" text-anchor="middle" fill="#fff">L3.5 DMZ: 복제 히스토리안 · 점프 서버</text>
+  <rect x="40" y="160" width="280" height="34" rx="5" fill="#eef4fb" stroke="#1f5fa8"/><text x="180" y="182" text-anchor="middle">L3 운영: 히스토리안 · MES</text>
+  <rect x="40" y="210" width="280" height="34" rx="5" fill="#eef4fb" stroke="#2a7d4f"/><text x="180" y="232" text-anchor="middle">L2 HMI · SCADA · EWS</text>
+  <rect x="40" y="260" width="280" height="34" rx="5" fill="#eef4fb" stroke="#2a7d4f"/><text x="180" y="282" text-anchor="middle">L0–1 PLC · RTU · 센서</text>
+  <line x1="180" y1="260" x2="180" y2="246" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="180" y1="210" x2="180" y2="196" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="180" y1="160" x2="180" y2="146" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="180" y1="110" x2="180" y2="96" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#a)"/>
+  </g>
+  <text x="540" y="48" text-anchor="middle" font-weight="700">(나) IIoT형: 엣지에서 클라우드로 직접</text>
+  <g font-size="11">
+  <rect x="400" y="60" width="280" height="34" rx="5" fill="#eef4fb" stroke="#1f5fa8"/><text x="540" y="82" text-anchor="middle">클라우드 IoT 허브 · 분석 · 원격 정비</text>
+  <rect x="400" y="150" width="130" height="50" rx="5" fill="#2a7d4f"/><text x="465" y="171" text-anchor="middle" fill="#fff">엣지 게이트웨이</text><text x="465" y="188" text-anchor="middle" fill="#fff">MQTT/TLS 발신 전용</text>
+  <rect x="550" y="150" width="130" height="50" rx="5" fill="#fff" stroke="#b3261e"/><text x="615" y="171" text-anchor="middle" fill="#b3261e">셀룰러 모뎀</text><text x="615" y="188" text-anchor="middle" fill="#b3261e">문서에 없는 경로</text>
+  <rect x="400" y="260" width="280" height="34" rx="5" fill="#eef4fb" stroke="#2a7d4f"/><text x="540" y="282" text-anchor="middle">L0–1 PLC · 무선 센서</text>
+  <line x1="465" y1="260" x2="465" y2="202" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="465" y1="150" x2="465" y2="96" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="615" y1="96" x2="615" y2="148" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#r)"/>
+  <line x1="615" y1="202" x2="615" y2="258" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#r)"/>
+  <text x="540" y="230" text-anchor="middle" fill="#b3261e">인바운드 세션 = 계층 우회</text>
+  <text x="540" y="318" text-anchor="middle" fill="#2a7d4f">통제: 발신 전용 · 인증서 · 읽기 전용 태그 · 쓰기 경로 별도 승인</text>
+  </g>
+</svg>

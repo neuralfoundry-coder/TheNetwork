@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <text x="350" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">PQC 전환 아키텍처: 인벤토리에서 단계 전환까지</text>
+  <g fill="#eef4fb" stroke="#1f5fa8">
+    <rect x="15" y="45" width="150" height="110" rx="6"/>
+    <rect x="190" y="45" width="150" height="110" rx="6"/>
+    <rect x="365" y="45" width="150" height="110" rx="6"/>
+    <rect x="540" y="45" width="145" height="110" rx="6"/>
+  </g>
+  <text x="90" y="68" text-anchor="middle" font-weight="700" fill="#1f5fa8">① 발견</text>
+  <text x="90" y="90" text-anchor="middle" font-size="11" fill="#333">TLS 스캐너(포트 443 등)</text>
+  <text x="90" y="106" text-anchor="middle" font-size="11" fill="#333">SBOM·코드 정적분석</text>
+  <text x="90" y="122" text-anchor="middle" font-size="11" fill="#333">HSM·KMS 키 목록</text>
+  <text x="90" y="138" text-anchor="middle" font-size="11" fill="#333">CT·사설 CA 발급 기록</text>
+  <text x="265" y="68" text-anchor="middle" font-weight="700" fill="#1f5fa8">② CBOM</text>
+  <text x="265" y="90" text-anchor="middle" font-size="11" fill="#333">CycloneDX 1.6</text>
+  <text x="265" y="106" text-anchor="middle" font-size="11" fill="#333">알고리즘·키 길이</text>
+  <text x="265" y="122" text-anchor="middle" font-size="11" fill="#333">라이브러리·프로토콜</text>
+  <text x="265" y="138" text-anchor="middle" font-size="11" fill="#333">소유자·데이터 수명</text>
+  <text x="440" y="68" text-anchor="middle" font-weight="700" fill="#1f5fa8">③ 위험 평가</text>
+  <text x="440" y="90" text-anchor="middle" font-size="11" fill="#333">Mosca X+Y&gt;Z</text>
+  <text x="440" y="106" text-anchor="middle" font-size="11" fill="#333">외부 노출·HNDL 여부</text>
+  <text x="440" y="122" text-anchor="middle" font-size="11" fill="#333">교체 난이도(펌웨어?)</text>
+  <text x="440" y="138" text-anchor="middle" font-size="11" fill="#333">규제(국정원·금융)</text>
+  <text x="612" y="68" text-anchor="middle" font-weight="700" fill="#1f5fa8">④ 정책 엔진</text>
+  <text x="612" y="90" text-anchor="middle" font-size="11" fill="#333">정책 이름 → 알고리즘</text>
+  <text x="612" y="106" text-anchor="middle" font-size="11" fill="#333">중앙 설정 배포</text>
+  <text x="612" y="122" text-anchor="middle" font-size="11" fill="#333">폴백 감시 지표</text>
+  <g stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m)"><line x1="165" y1="100" x2="186" y2="100"/><line x1="340" y1="100" x2="361" y2="100"/><line x1="515" y1="100" x2="536" y2="100"/></g>
+  <text x="350" y="190" text-anchor="middle" font-weight="700" fill="#1f5fa8">⑤ 단계 전환</text>
+  <g stroke="#2a7d4f" fill="#fff">
+    <rect x="15" y="205" width="160" height="70" rx="6"/>
+    <rect x="190" y="205" width="160" height="70" rx="6"/>
+  </g>
+  <g stroke="#b3261e" fill="#fff">
+    <rect x="365" y="205" width="160" height="70" rx="6"/>
+    <rect x="540" y="205" width="145" height="70" rx="6"/>
+  </g>
+  <text x="95" y="228" text-anchor="middle" fill="#2a7d4f" font-weight="700">1. 키 교환 하이브리드</text>
+  <text x="95" y="248" text-anchor="middle" font-size="11" fill="#333">외부 TLS·VPN</text>
+  <text x="95" y="264" text-anchor="middle" font-size="11" fill="#333">X25519MLKEM768</text>
+  <text x="270" y="228" text-anchor="middle" fill="#2a7d4f" font-weight="700">2. 내부 TLS·메시</text>
+  <text x="270" y="248" text-anchor="middle" font-size="11" fill="#333">라이브러리 업그레이드</text>
+  <text x="270" y="264" text-anchor="middle" font-size="11" fill="#333">미들박스 시험</text>
+  <text x="445" y="228" text-anchor="middle" fill="#b3261e" font-weight="700">3. 사설 PKI PQ 서명</text>
+  <text x="445" y="248" text-anchor="middle" font-size="11" fill="#333">ML-DSA 루트·중간 CA</text>
+  <text x="445" y="264" text-anchor="middle" font-size="11" fill="#333">펌웨어 서명 LMS/XMSS</text>
+  <text x="612" y="228" text-anchor="middle" fill="#b3261e" font-weight="700">4. 공개 PKI</text>
+  <text x="612" y="248" text-anchor="middle" font-size="11" fill="#333">루트 프로그램 정책</text>
+  <text x="612" y="264" text-anchor="middle" font-size="11" fill="#333">확정 후(2028~?)</text>
+  <g stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#m)"><line x1="175" y1="240" x2="186" y2="240"/><line x1="350" y1="240" x2="361" y2="240"/><line x1="525" y1="240" x2="536" y2="240"/></g>
+  <text x="350" y="305" text-anchor="middle" font-size="11" fill="#333">초록: 지금 바로 가능(표준·구현 성숙)  ·  빨강: 표준·생태계 성숙을 기다리며 시범 운영</text>
+</svg>

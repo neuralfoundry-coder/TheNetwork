@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <text x="360" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">DDoS 대응 에스컬레이션: 가까운 곳부터, 되돌릴 수 있는 것부터</text>
+  <rect x="10" y="45" width="130" height="60" rx="6" fill="#1f5fa8"/><text x="75" y="70" text-anchor="middle" fill="#fff" font-weight="700">탐지</text><text x="75" y="88" text-anchor="middle" fill="#fff" font-size="11">flow·지표 이상</text>
+  <rect x="160" y="45" width="130" height="60" rx="6" fill="#1f5fa8"/><text x="225" y="70" text-anchor="middle" fill="#fff" font-weight="700">분류</text><text x="225" y="88" text-anchor="middle" fill="#fff" font-size="11">bps / pps / rps</text>
+  <line x1="140" y1="75" x2="158" y2="75" stroke="#1f5fa8" marker-end="url(#a)"/>
+  <rect x="320" y="40" width="390" height="180" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="515" y="60" text-anchor="middle" font-weight="700" fill="#1f5fa8">완화 단계(위에서 아래로 확대)</text>
+  <rect x="335" y="70" width="360" height="28" rx="4" fill="#fff" stroke="#2a7d4f"/><text x="515" y="89" text-anchor="middle">① 앱·호스트: 레이트 리밋, 챌린지, 캐시, SYN cookie</text>
+  <rect x="335" y="104" width="360" height="28" rx="4" fill="#fff" stroke="#2a7d4f"/><text x="515" y="123" text-anchor="middle">② 온프렘 경계: nftables/XDP, 방어 장비 규칙</text>
+  <rect x="335" y="138" width="360" height="28" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="515" y="157" text-anchor="middle">③ 업스트림: ISP 필터, FlowSpec, 클라우드 스크러빙 전환</text>
+  <rect x="335" y="172" width="360" height="28" rx="4" fill="#fff" stroke="#b3261e"/><text x="515" y="191" text-anchor="middle" fill="#b3261e">④ 최후 수단: RTBH(대상 IP 희생)</text>
+  <line x1="290" y1="75" x2="333" y2="84" stroke="#1f5fa8" marker-end="url(#a)"/>
+  <rect x="10" y="140" width="280" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="150" y="165" text-anchor="middle" font-weight="700" fill="#1f5fa8">병행: 커뮤니케이션</text><text x="150" y="183" text-anchor="middle" font-size="11">경영진·고객 공지, KISA/금융보안원, 수사기관</text>
+  <rect x="10" y="235" width="700" height="50" rx="6" fill="#2a7d4f"/><text x="360" y="257" text-anchor="middle" fill="#fff" font-weight="700">사후: 타임라인 · 탐지/전환 시간 측정 · 규칙 정비 · 연막 침투 여부 확인</text><text x="360" y="274" text-anchor="middle" fill="#fff" font-size="11">판단 기준: 회선 포화 여부가 ①②로 충분한지 ③으로 넘어갈지를 결정한다</text>
+</svg>

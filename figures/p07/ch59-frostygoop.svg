@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <text x="360" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">OT 공격 단계와 방어 측 탐지 지점(FrostyGoop 공개 보고 기반 일반화)</text>
+  <g font-size="11">
+  <rect x="15" y="45" width="125" height="70" rx="6" fill="#b3261e"/><text x="77" y="72" text-anchor="middle" fill="#fff" font-weight="700">① 초기 접근</text><text x="77" y="92" text-anchor="middle" fill="#fff">노출 라우터 취약점</text>
+  <rect x="155" y="45" width="125" height="70" rx="6" fill="#b3261e"/><text x="217" y="72" text-anchor="middle" fill="#fff" font-weight="700">② 잠복·정찰</text><text x="217" y="92" text-anchor="middle" fill="#fff">수개월, 터널 구성</text>
+  <rect x="295" y="45" width="125" height="70" rx="6" fill="#b3261e"/><text x="357" y="72" text-anchor="middle" fill="#fff" font-weight="700">③ 평면 망 도달</text><text x="357" y="92" text-anchor="middle" fill="#fff">세분화 부재</text>
+  <rect x="435" y="45" width="125" height="70" rx="6" fill="#b3261e"/><text x="497" y="72" text-anchor="middle" fill="#fff" font-weight="700">④ Modbus 명령</text><text x="497" y="92" text-anchor="middle" fill="#fff">502/TCP 읽기·쓰기</text>
+  <rect x="575" y="45" width="130" height="70" rx="6" fill="#b3261e"/><text x="640" y="72" text-anchor="middle" fill="#fff" font-weight="700">⑤ 물리 영향</text><text x="640" y="92" text-anchor="middle" fill="#fff">난방 공급 중단</text>
+  <line x1="140" y1="80" x2="153" y2="80" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="280" y1="80" x2="293" y2="80" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="420" y1="80" x2="433" y2="80" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="560" y1="80" x2="573" y2="80" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="15" y="140" width="125" height="95" rx="6" fill="#eef4fb" stroke="#2a7d4f"/><text x="77" y="162" text-anchor="middle" fill="#2a7d4f" font-weight="700">탐지·예방</text><text x="77" y="182" text-anchor="middle">외부 노출 점검</text><text x="77" y="200" text-anchor="middle">엣지 장비 패치</text><text x="77" y="218" text-anchor="middle">관리면 비노출</text>
+  <rect x="155" y="140" width="125" height="95" rx="6" fill="#eef4fb" stroke="#2a7d4f"/><text x="217" y="162" text-anchor="middle" fill="#2a7d4f" font-weight="700">탐지</text><text x="217" y="182" text-anchor="middle">장기 터널·비콘</text><text x="217" y="200" text-anchor="middle">신규 외부 목적지</text><text x="217" y="218" text-anchor="middle">NetFlow 기준선</text>
+  <rect x="295" y="140" width="125" height="95" rx="6" fill="#eef4fb" stroke="#2a7d4f"/><text x="357" y="162" text-anchor="middle" fill="#2a7d4f" font-weight="700">차단</text><text x="357" y="182" text-anchor="middle">존·컨딧 분리</text><text x="357" y="200" text-anchor="middle">기본 거부 정책</text><text x="357" y="218" text-anchor="middle">거부 로그 경보</text>
+  <rect x="435" y="140" width="125" height="95" rx="6" fill="#eef4fb" stroke="#2a7d4f"/><text x="497" y="162" text-anchor="middle" fill="#2a7d4f" font-weight="700">탐지</text><text x="497" y="182" text-anchor="middle">신규 Modbus 쌍</text><text x="497" y="200" text-anchor="middle">FC 6/16 비인가 출발지</text><text x="497" y="218" text-anchor="middle">설정값 범위 이탈</text>
+  <rect x="575" y="140" width="130" height="95" rx="6" fill="#eef4fb" stroke="#2a7d4f"/><text x="640" y="162" text-anchor="middle" fill="#2a7d4f" font-weight="700">대응</text><text x="640" y="182" text-anchor="middle">수동 운전 전환</text><text x="640" y="200" text-anchor="middle">컨트롤러 재설정</text><text x="640" y="218" text-anchor="middle">로직·설정 복원</text>
+  </g>
+</svg>
