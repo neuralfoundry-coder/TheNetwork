@@ -44,6 +44,7 @@
 ]
 
 #counter(page).update(1)
+#context [#metadata(here().page()) <body-start>]
 
 // ── 본문: 부별 part.typ 가 자기 장들을 include ──
 #include "chapters/p01/part.typ"
