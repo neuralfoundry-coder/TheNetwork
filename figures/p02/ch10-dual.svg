@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+<rect width="640" height="300" fill="#fff"/>
+<g stroke-width="1.4">
+<line x1="110" y1="150" x2="300" y2="60" stroke="#1f5fa8"/>
+<line x1="110" y1="150" x2="300" y2="150" stroke="#2a7d4f"/>
+<line x1="110" y1="150" x2="300" y2="240" stroke="#b3261e" stroke-dasharray="5 4"/>
+<line x1="350" y1="60" x2="530" y2="150" stroke="#888"/>
+<line x1="350" y1="150" x2="530" y2="150" stroke="#888"/>
+<line x1="350" y1="240" x2="530" y2="150" stroke="#888"/>
+</g>
+<rect x="60" y="125" width="80" height="50" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="100" y="147" text-anchor="middle" font-weight="700" fill="#222">R1</text>
+<text x="100" y="163" text-anchor="middle" fill="#222">FD = 20</text>
+<rect x="290" y="38" width="70" height="44" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="325" y="58" text-anchor="middle" font-weight="700" fill="#222">R2</text>
+<text x="325" y="74" text-anchor="middle" fill="#222">RD 10</text>
+<rect x="290" y="128" width="70" height="44" rx="6" fill="#eef4fb" stroke="#2a7d4f"/>
+<text x="325" y="148" text-anchor="middle" font-weight="700" fill="#222">R3</text>
+<text x="325" y="164" text-anchor="middle" fill="#222">RD 15</text>
+<rect x="290" y="218" width="70" height="44" rx="6" fill="#eef4fb" stroke="#b3261e"/>
+<text x="325" y="238" text-anchor="middle" font-weight="700" fill="#222">R4</text>
+<text x="325" y="254" text-anchor="middle" fill="#222">RD 25</text>
+<rect x="520" y="125" width="90" height="50" rx="6" fill="#ffffff" stroke="#555"/>
+<text x="565" y="147" text-anchor="middle" font-weight="700" fill="#222">N</text>
+<text x="565" y="163" text-anchor="middle" fill="#222">10.1.2.0/24</text>
+<text x="190" y="92" text-anchor="middle" fill="#1f5fa8">비용 10 · 총 20</text>
+<text x="200" y="142" text-anchor="middle" fill="#2a7d4f">비용 20 · 총 35</text>
+<text x="190" y="218" text-anchor="middle" fill="#b3261e">비용 5 · 총 30</text>
+<text x="372" y="55" fill="#1f5fa8" font-weight="700">Successor</text>
+<text x="380" y="125" fill="#2a7d4f" font-weight="700">FS: 15 &lt; 20</text>
+<text x="380" y="285" fill="#b3261e" font-weight="700">FS 아님: 25 ≥ 20</text>
+<text x="20" y="290" fill="#555" font-size="11">Feasibility Condition: RD(이웃) &lt; FD(나)</text>
+</svg>

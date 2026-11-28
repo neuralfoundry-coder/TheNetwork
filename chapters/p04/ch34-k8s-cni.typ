@@ -184,7 +184,7 @@ DNAT  tcp  0.0.0.0/0  0.0.0.0/0  tcp to:10.244.1.5:8080
 - 헤드리스 서비스 → 각 Pod IP, StatefulSet의 `web-0.web.shop.svc.cluster.local`
 - `_http._tcp.orders.shop.svc.cluster.local` → SRV 레코드
 
-Pod의 `/etc/resolv.conf`에는 `search shop.svc.cluster.local svc.cluster.local cluster.local`과 `options ndots:5`가 들어간다. 점이 5개 미만인 이름은 검색 도메인부터 붙여 보므로, `api.example.com` 하나를 조회할 때 실제로는 NXDOMAIN 쿼리 3~4개(A·AAAA 각각)가 먼저 나간다. 외부 API를 많이 호출하는 서비스라면 FQDN 끝에 점을 붙이거나(`api.example.com.`), `dnsConfig`로 `ndots`를 낮추고, 노드마다 캐시를 두는 *NodeLocal DNSCache* 를 배포하는 것이 정석이다. conntrack 경쟁 조건으로 UDP DNS 응답이 5초씩 늦어지던 악명 높은 문제(리눅스 커널의 동일 5-tuple 동시 삽입 경합)도 NodeLocal DNSCache가 TCP 업스트림을 쓰면서 상당 부분 해소됐다.
+Pod의 `/etc/resolv.conf`에는 `search shop.svc.cluster.local svc.cluster.local cluster.local`과 `options ndots:5`가 들어간다. 점이 5개 미만인 이름은 검색 도메인부터 붙여 보므로, `api.example.com` 하나를 조회할 때 실제로는 NXDOMAIN 쿼리 3\~4개(A·AAAA 각각)가 먼저 나간다. 외부 API를 많이 호출하는 서비스라면 FQDN 끝에 점을 붙이거나(`api.example.com.`), `dnsConfig`로 `ndots`를 낮추고, 노드마다 캐시를 두는 *NodeLocal DNSCache* 를 배포하는 것이 정석이다. conntrack 경쟁 조건으로 UDP DNS 응답이 5초씩 늦어지던 악명 높은 문제(리눅스 커널의 동일 5-tuple 동시 삽입 경합)도 NodeLocal DNSCache가 TCP 업스트림을 쓰면서 상당 부분 해소됐다.
 
 ```
 .:53 {
@@ -406,7 +406,7 @@ nftables 모드라면 3번이 `sudo nft list chain ip kube-proxy services`, Cili
   [IPsec ESP(터널, AES-GCM)], [약 50–73], [1420 내외], [알고리즘·패딩에 따라 변동],
 )
 
-클라우드는 사정이 또 다르다. AWS VPC 내부는 점보 프레임(MTU 9001)을 지원하지만 인터넷 게이트웨이, VPN, 리전 간 피어링 구간은 1500(일부 1460 이하)이다. GCP VPC 기본 MTU는 1460이며 1500~8896으로 바꿀 수 있다. 따라서 "노드 NIC MTU를 확인하고, 그보다 캡슐화 오버헤드만큼 작게 Pod MTU를 잡는다"가 원칙이며, 대부분의 CNI는 설치 시 노드 MTU를 자동 감지한다. 문제는 자동 감지가 틀리는 경우, 예를 들어 노드는 9001이지만 클러스터 밖으로 나가는 경로 어딘가가 1500인 경우다. 이때는 TCP MSS 클램핑(`iptables -t mangle -A FORWARD -p tcp --tcp-flags SYN,RST SYN -j TCPMSS --clamp-mss-to-pmtu`)이나 CNI의 MTU 고정 설정으로 해결한다.
+클라우드는 사정이 또 다르다. AWS VPC 내부는 점보 프레임(MTU 9001)을 지원하지만 인터넷 게이트웨이, VPN, 리전 간 피어링 구간은 1500(일부 1460 이하)이다. GCP VPC 기본 MTU는 1460이며 1500\~8896으로 바꿀 수 있다. 따라서 "노드 NIC MTU를 확인하고, 그보다 캡슐화 오버헤드만큼 작게 Pod MTU를 잡는다"가 원칙이며, 대부분의 CNI는 설치 시 노드 MTU를 자동 감지한다. 문제는 자동 감지가 틀리는 경우, 예를 들어 노드는 9001이지만 클러스터 밖으로 나가는 경로 어딘가가 1500인 경우다. 이때는 TCP MSS 클램핑(`iptables -t mangle -A FORWARD -p tcp --tcp-flags SYN,RST SYN -j TCPMSS --clamp-mss-to-pmtu`)이나 CNI의 MTU 고정 설정으로 해결한다.
 
 ```sh
 # 경로 MTU를 직접 측정: DF 비트를 켜고 크기를 줄여 가며 ping
@@ -500,10 +500,10 @@ CNI 선택만큼 되돌리기 어려운 것이 주소 계획이다. 클러스터
 #table(
   columns: (auto, auto, 1fr),
   [대역], [예시 크기], [고려 사항],
-  [노드(언더레이)], [/20 ~ /16], [VPC·사내망 라우팅 대상. 오토스케일 최대 노드 수 × 여유],
+  [노드(언더레이)], [/20 \~ /16], [VPC·사내망 라우팅 대상. 오토스케일 최대 노드 수 × 여유],
   [Pod CIDR], [/16 (노드당 /24)], [노드당 최대 Pod 수(기본 110) × 노드 수. 사내망과 겹치지 않아야 직접 라우팅 가능],
-  [Service CIDR], [/16 ~ /20], [클러스터 밖으로 광고되지 않는 가상 대역. 사내 DNS·VPN 대역과 충돌 금지],
-  [LoadBalancer IP 풀], [/24 ~ /26], [온프레미스는 MetalLB·Cilium LB IPAM·BGP로 광고],
+  [Service CIDR], [/16 \~ /20], [클러스터 밖으로 광고되지 않는 가상 대역. 사내 DNS·VPN 대역과 충돌 금지],
+  [LoadBalancer IP 풀], [/24 \~ /26], [온프레미스는 MetalLB·Cilium LB IPAM·BGP로 광고],
   [멀티 클러스터 여유], [클러스터 수 × 위 합계], [클러스터 간 Pod 직접 통신(Cilium Cluster Mesh, Submariner)은 대역 비중복이 전제],
 )
 

@@ -240,6 +240,108 @@ default via fe80::d4b0:3ff:fe71:a2c1 dev hv proto ra metric 1024 expires 1794sec
   IPv4만 터널링하는 VPN 클라이언트를 IPv6가 가능한 망에서 쓰면, 듀얼스택 웹사이트로 가는 트래픽은 *IPv6로 터널 밖* 을 지나간다. 사용자는 VPN 안에 있다고 믿지만 실제 출발지는 공개 IPv6 주소다. 기업 VPN은 IPv6도 터널링하거나, 최소한 터널 활성 시 IPv6 기본 경로를 차단하도록 설정해야 한다.
 ]
 
+== 라우터 광고(RA) 패킷 해부
+
+SLAAC의 모든 결정은 RA 한 개에 담긴다. ICMPv6 Type 134인 RA는 링크로컬 출발지 주소(라우터의 fe80::)에서 전체 노드 멀티캐스트 ff02::1로, Hop Limit 255로 보내진다. 수신 호스트는 Hop Limit이 255가 아니면 RA를 버린다. 다른 링크에서 라우터를 거쳐 온 위조 RA를 막는 간단하지만 효과적인 장치다(RFC 4861의 "GTSM식" 검사).
+
+#table(
+  columns: (auto, auto, 1fr),
+  [필드·옵션], [크기], [의미와 운영 포인트],
+  [Cur Hop Limit], [8 bit], [호스트가 보낼 패킷의 기본 Hop Limit. 0이면 "지정 안 함"],
+  [M / O 플래그], [1 bit 씩], [Managed(주소를 DHCPv6로), Other(옵션만 DHCPv6로)],
+  [Router Lifetime], [16 bit], [초 단위. *0이면 "나는 기본 라우터가 아니다"* — 접두사만 알리는 라우터나 유지 보수 중 우아한 퇴장에 사용],
+  [Reachable / Retrans Timer], [32 bit 씩], [NUD 시간 값. 0이면 호스트 기본값 사용],
+  [PIO(Prefix Information)], [32바이트], [접두사, L(온링크)·A(자동 구성) 플래그, Valid·Preferred Lifetime],
+  [RDNSS / DNSSL (RFC 8106)], [가변], [DNS 서버 주소와 검색 도메인],
+  [RIO(Route Information, RFC 4191)], [가변], [특정 접두사에 대한 경로와 우선순위(High/Medium/Low)],
+  [PREF64 (RFC 8781)], [16바이트], [NAT64 접두사를 RA로 알려 CLAT이 DNS64 없이도 변환 접두사를 알게 함],
+  [MTU], [8바이트], [링크 MTU. 점보 프레임·터널 구간에서 중요],
+)
+
+*Preferred Lifetime* 이 지나면 주소는 "deprecated" 상태가 되어 새 연결에는 쓰이지 않지만 기존 연결은 유지된다. *Valid Lifetime* 이 지나면 주소가 제거된다. 접두사를 바꿀 때(통신사 PD 접두사 변경 등) 이전 접두사를 Preferred 0, Valid 짧게 광고하면 호스트가 자연스럽게 새 접두사로 옮겨 간다. 이 과정을 무시하고 옛 접두사를 그냥 광고 중단하면 호스트는 최대 Valid Lifetime(기본 30일) 동안 죽은 주소를 붙들고 있는다. RFC 9096은 이 문제를 다루며 CPE의 기본 수명을 짧게(Valid 5400초 수준) 권고한다.
+
+```text
+# 예시 출력 — tcpdump로 본 RA
+$ sudo tcpdump -ni ens5 -vv 'icmp6 and ip6[40] == 134'
+fe80::d4b0:3ff:fe71:a2c1 > ff02::1: [icmp6 sum ok] ICMP6, router advertisement, length 88
+  hop limit 64, Flags [other stateful], pref medium, router lifetime 1800s,
+  reachable time 0ms, retrans timer 0ms
+    prefix info option (3), length 32 (4): 2001:db8:40:9::/64, Flags [onlink, auto],
+      valid time 2592000s, pref. time 604800s
+    rdnss option (25), length 24 (3):  lifetime 1800s, addr: 2001:db8:53::53
+    pref64 option (38), length 16 (2): 64:ff9b::/96, lifetime 1800s
+    source link-address option (1), length 8 (1): d6:b0:03:71:a2:c1
+```
+
+여러 라우터가 같은 링크에서 RA를 보내면 호스트는 각각을 기본 라우터 목록에 넣고, 라우터 우선순위(pref High/Medium/Low, RFC 4191)와 도달성(NUD)으로 고른다. 이중화된 L3 스위치 쌍에서 한쪽만 pref High로 두면 대칭적인 장애 전환을 설계할 수 있다. VRRPv3(RFC 5798)는 IPv6도 지원하지만, IPv6에서는 RA 자체가 다중 게이트웨이를 다루므로 VRRP 없이 운영하는 경우도 많다.
+
+== 라우터 설정 예: RA와 DHCPv6-PD
+
+=== FRR과 Junos의 RA 설정
+
+```text
+! FRR (zebra) — 서버 VLAN에 RA, RDNSS, 기본 라우터 우선순위 High
+interface vlan120
+ ipv6 address 2001:db8:40:120::1/64
+ no ipv6 nd suppress-ra
+ ipv6 nd prefix 2001:db8:40:120::/64 2592000 604800
+ ipv6 nd ra-interval 30
+ ipv6 nd router-preference high
+ ipv6 nd rdnss 2001:db8:53::53 1800
+ ipv6 nd other-config-flag
+
+# Junos — 같은 의도
+set protocols router-advertisement interface irb.120 prefix 2001:db8:40:120::/64
+set protocols router-advertisement interface irb.120 default-lifetime 1800
+set protocols router-advertisement interface irb.120 other-stateful-configuration
+set protocols router-advertisement interface irb.120 dns-server-address 2001:db8:53::53
+```
+
+FRR에서 RA는 기본적으로 억제되어 있다(`ipv6 nd suppress-ra`). 라우터 간 연결 링크에서는 RA를 끈 상태로 두고, 호스트가 있는 VLAN에서만 켜는 것이 원칙이다. 반대로 서버가 정적 주소를 쓰는 VLAN이라도 RA는 기본 경로를 알려 주므로 꺼서는 안 된다. 서버가 정적 기본 경로를 쓰더라도 RA Router Lifetime 0으로 접두사만 알리는 구성이 깔끔하다.
+
+=== DHCPv6 Prefix Delegation
+
+통신사가 가정용 CPE에, 또는 데이터센터 라우터가 컨테이너 호스트에 접두사 덩어리를 넘겨줄 때 *DHCPv6-PD(RFC 8415)* 를 쓴다. 요청 라우터(RR)가 IA\_PD를 요청하면 위임 라우터(DR)가 /56 같은 접두사를 할당하고, DR은 그 접두사로 가는 경로를 RR의 링크로컬 주소로 설치한다. 이 *경로 설치* 단계가 빠지면 할당은 되었는데 트래픽이 돌아오지 않는 고전적 장애가 생긴다.
+
+```text
+# Kea DHCPv6 — /48 풀에서 /56을 위임 (kea-dhcp6.conf 일부)
+"subnet6": [{
+  "subnet": "2001:db8:100::/48", "interface": "ens6",
+  "pd-pools": [{ "prefix": "2001:db8:100::", "prefix-len": 48,
+                 "delegated-len": 56 }]
+}]
+
+# 예시 출력 — 클라이언트 쪽 systemd-networkd 상태
+$ networkctl status wan0 | grep -A1 -i delegat
+      DHCPv6 Delegated Prefix: 2001:db8:100:4d00::/56
+```
+
+RFC 9663은 같은 방식을 *단말마다 /64 위임* 으로 확장해, 한 단말이 여러 주소(컨테이너, 테더링, 가상 머신)를 쓰더라도 망은 /64 하나만 추적하면 되게 한다. 또 DHCPv4 옵션 108("IPv6-Only Preferred", RFC 8925)은 IPv6만으로 충분한 단말에게 IPv4 주소 할당을 생략하게 해, 듀얼스택 SSID에서도 IPv4 풀을 아끼며 IPv6-only로 이행할 수 있게 한다.
+
+== IPv6 트러블슈팅 흐름
+
+IPv6 장애는 IPv4와 같은 순서로 보되, 다음 IPv6 특유의 지점을 확인한다.
+
++ *링크로컬 주소와 DAD*: `ip -6 addr` 에 `tentative` 나 `dadfailed` 가 보이면 중복 주소 문제다.
++ *RA 수신*: `rdisc6 <인터페이스>` 로 RA가 오는지, 플래그·수명이 의도대로인지 확인. 기본 경로 `proto ra` 가 없으면 RA가 차단(RA Guard 오설정)되었거나 `accept_ra=0` 이다. 포워딩이 켜진 리눅스는 `accept_ra=2` 가 필요하다.
++ *이웃 해석*: `ip -6 neigh show` 에서 게이트웨이가 `FAILED` 이면 NS/NA가 막혔다. MLD 스누핑 스위치가 Solicited-Node 멀티캐스트 그룹을 잘못 다루는 경우가 많다.
++ *경로*: `ip -6 route get 2001:4860:4860::8888`, `traceroute6`, `mtr -6`.
++ *PMTU*: ICMPv6 Packet Too Big이 경계에서 차단되면 IPv6에서는 라우터가 단편화하지 않으므로 대형 패킷이 완전히 사라진다. `ping -6 -M do -s 1452` 로 확인.
++ *DNS*: AAAA가 있는지(`dig AAAA`), DNS64 합성인지(`64:ff9b::` 접두사), 앱이 Happy Eyeballs로 IPv4로 빠지는지.
+
+```text
+# 예시 출력 — accept_ra 문제 진단
+$ sysctl net.ipv6.conf.ens5.forwarding net.ipv6.conf.ens5.accept_ra
+net.ipv6.conf.ens5.forwarding = 1
+net.ipv6.conf.ens5.accept_ra = 1      # forwarding=1이면 RA 무시 → 2로 변경 필요
+$ ndisc6 2001:db8:40:9::1 ens5
+Soliciting 2001:db8:40:9::1 (2001:db8:40:9::1) on ens5...
+Target link-layer address: D6:B0:03:71:A2:C1
+ from fe80::d4b0:3ff:fe71:a2c1
+```
+
+"IPv6가 켜지면서 느려졌다"는 신고의 상당수는 IPv6 경로가 *완전히 죽은 것이 아니라 일부만 깨진 것* 이다. 핸드셰이크는 되지만 큰 패킷만 사라지는 PMTU 문제가 대표적이며, Happy Eyeballs는 연결 수립 단계만 경쟁시키므로 이런 문제를 가려 주지 못한다.
+
 == 사례 연구: IPv6-only 사내 무선망 전환
 
 #fig("/figures/p02/ch08-dualstack.svg", [IPv6-only 망에서 DNS64·NAT64·CLAT로 IPv4 서비스에 접근하는 흐름])

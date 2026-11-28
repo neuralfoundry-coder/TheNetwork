@@ -32,7 +32,7 @@
   show heading.where(level: 1): h => {
     pagebreak(weak: true, to: "odd")
     v(30mm)
-    text(12pt, fill: accent, weight: 600)[Chapter #counter(heading).display("1")]
+    if h.numbering != none { text(12pt, fill: accent, weight: 600)[Chapter #counter(heading).display("1")] }
     v(2mm)
     text(24pt, weight: 800, h.body)
     v(4mm); line(length: 30%, stroke: 2pt + accent); v(10mm)
@@ -71,6 +71,6 @@
 #let fig(path, caption, width: 100%) = figure(image(path, width: width), caption: caption)
 
 #let exercises(..items) = {
-  heading(level: 2, numbering: none)[연습문제]
+  heading(level: 2, numbering: none, outlined: false)[연습문제]
   enum(..items.pos())
 }

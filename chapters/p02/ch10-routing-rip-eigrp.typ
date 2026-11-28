@@ -281,6 +281,118 @@ $ ip route get 10.99.5.5 sport 40000 dport 443 ipproto tcp
 
 금융권 망 분리 환경에서는 업무망·인터넷망·관리망을 물리 장비로 분리하는 것이 원칙이지만, 같은 장비 안 VRF로 논리 분리를 허용하는 범위는 관련 규정과 감독 기준의 해석을 따른다. 설계 전에 컴플라이언스 담당과 기준을 확인해야 하는 이유다.
 
+== DUAL 따라가기: 질의와 응답의 전파
+
+앞의 `show ip eigrp topology` 출력을 확장해 Feasible Successor가 *없는* 상황을 숫자로 따라가 보자. 그림의 R1은 목적지 N(10.1.2.0/24)에 대해 R2·R3·R4 세 이웃을 가진다. 값은 설명을 위해 단순화한 메트릭이다.
+
+#fig("/figures/p02/ch10-dual.svg", [DUAL의 Feasibility Condition. RD가 현재 FD보다 작은 이웃만 Feasible Successor가 된다], width: 92%)
+
+#table(
+  columns: (auto, auto, auto, auto, 1fr),
+  [이웃], [RD (이웃→N)], [링크 비용], [총 거리], [판정 (FD = 20)],
+  [R2], [10], [10], [20], [Successor (FD 20)],
+  [R3], [15], [20], [35], [RD 15 < FD 20 → *Feasible Successor*],
+  [R4], [25], [5], [30], [RD 25 ≥ FD 20 → FS 아님 (R1을 거쳐 갈 가능성 배제 불가)],
+)
+
+*경우 1 — R2 링크 장애, FS 존재.* R1은 R3를 즉시 Successor로 승격하고 FD를 35로 갱신한다. 질의는 보내지 않는다. 이 전환은 토폴로지 테이블 조회 한 번이므로 수 ms 단위다. R4는 총 거리 30으로 R3(35)보다 짧지만 FS가 아니었으므로 이 순간에는 선택되지 않는다. 이후 갱신 과정에서 R4의 경로가 루프 없음이 확인되면 그때 반영된다.
+
+*경우 2 — R2와 R3가 동시에 사라짐, FS 없음.* R1은 N을 *Active* 로 바꾸고 R4를 포함한 모든 이웃에게 Query를 보낸다. R4는 자신의 경로가 R1을 거치지 않으면 RD 25로 Reply하고, 자기도 대안이 없으면 다시 *자기 이웃에게* Query를 퍼뜨린다. R1은 *모든* Reply를 받은 뒤에야 Passive로 돌아와 최선 경로를 고른다. 이 "모든 응답 대기"가 확산 계산(diffusing computation)의 본질이며, 망 끝의 느린 라우터 하나가 전체 수렴을 붙잡는 이유다.
+
+```text
+# 예시 출력 — Active 상태와 SIA 징후
+R1# show ip eigrp topology active
+EIGRP-IPv4 Topology Table for AS(100)/ID(10.255.0.1)
+A 10.1.2.0/24, 0 successors, FD is Inaccessible, Q
+    1 replies, active 00:01:12, query-origin: Local origin
+         via 10.0.14.4 (Infinity/Infinity), r, Gi0/0/3, serno 4411
+    Remaining replies:
+         via 10.0.15.5, r, Gi0/0/4
+R1# show logging | include SIA
+%DUAL-3-SIA: Route 10.1.2.0/24 stuck-in-active state in IP-EIGRP(0) 100.
+  Cleaning up
+```
+
+현대 EIGRP는 Active 타이머(기본 3분)의 절반이 지나면 응답 없는 이웃에게 *SIA-Query* 를 보내고, 이웃이 *SIA-Reply* 로 "아직 계산 중"이라고 답하면 관계를 유지한다. 그래도 끝내 응답이 없으면 그 이웃과의 관계만 리셋한다. 근본 대책은 여전히 질의 범위를 줄이는 것이다. 요약 경계에서는 요약에 포함된 개별 접두사를 아는 라우터가 없으므로 Query가 즉시 "모름"으로 응답되고, 스텁 라우터에는 Query 자체가 가지 않는다.
+
+== RIB와 FIB를 직접 들여다보기
+
+라우팅 프로토콜이 계산한 결과는 RIB(Routing Information Base)에 모이고, 포워딩에 실제로 쓰이는 것은 FIB다(앞의 RIB·FIB 그림 참조). 리눅스 기반 라우팅 데몬에서는 이 경계가 명령으로 분명하게 드러난다.
+
+=== FRR: 데몬과 zebra
+
+FRRouting은 프로토콜별 데몬(`ripd`, `ospfd`, `bgpd`, `isisd`, `eigrpd` 등)이 각자 경로를 계산해 *zebra* 에 넘기고, zebra가 관리 거리로 최선 경로를 골라 netlink로 커널 FIB에 설치하는 구조다.
+
+```text
+# 예시 출력
+r1# show ip route 10.1.2.0/24
+Routing entry for 10.1.2.0/24
+  Known via "ospf", distance 110, metric 20, best
+  Last update 00:12:40 ago
+  * 10.0.12.2, via eth1, weight 1
+Routing entry for 10.1.2.0/24
+  Known via "rip", distance 120, metric 2
+    10.0.13.3, via eth2 inactive
+r1# show ip route summary
+Route Source         Routes               FIB  (vrf default)
+connected            4                    4
+static               2                    2
+ospf                 38                   35
+rip                  12                   0
+Totals               56                   41
+$ ip route show 10.1.2.0/24
+10.1.2.0/24 nhid 31 via 10.0.12.2 dev eth1 proto ospf metric 20
+```
+
+`summary` 출력에서 RIP 경로 12개가 RIB에는 있지만 FIB에는 0개다. 같은 접두사를 관리 거리가 낮은 OSPF도 알고 있기 때문이다. OSPF 경로 38개 중 35개만 FIB에 있는 것은 3개가 연결 경로(거리 0)와 겹치기 때문이다. 커널 쪽 `proto ospf` 와 `nhid` 는 zebra가 넥스트홉 그룹(nexthop group) 객체로 설치했다는 표시로, 수천 개의 경로가 같은 넥스트홉을 공유할 때 넥스트홉 하나만 바꾸면 모든 경로가 한 번에 전환된다(prefix-independent convergence의 리눅스판).
+
+=== BIRD: 테이블과 프로토콜의 명시적 연결
+
+BIRD(2.x, 3.x)는 다른 발상을 쓴다. 모든 것이 *프로토콜* 이고, 프로토콜은 *테이블* 에 경로를 import/export하며, 커널 FIB도 `kernel` 프로토콜 하나일 뿐이다.
+
+```text
+# /etc/bird.conf (BIRD 2) — 정적 경로 + RIP, 커널로 내보내기
+router id 10.255.0.1;
+protocol device { }
+protocol kernel { ipv4 { export where source ~ [ RTS_STATIC, RTS_RIP ]; }; }
+protocol static { ipv4; route 10.99.0.0/16 via 10.0.12.2 bfd; }
+protocol bfd { interface "eth*" { min rx interval 100 ms; multiplier 3; }; }
+protocol rip { ipv4 { import all; export where source = RTS_STATIC; };
+  interface "eth1" { version 2; authentication cryptographic;
+    password "s3cret" { algorithm hmac sha256; }; }; }
+
+$ birdc show route 10.99.0.0/16            # 예시 출력
+Table master4:
+10.99.0.0/16         unicast [static1 10:02:11.314] * (200)
+	via 10.0.12.2 on eth1
+```
+
+export 필터를 명시하지 않으면 아무것도 커널로 가지 않는다는 점이 FRR과 다른 BIRD의 안전한 기본값이다. 대형 IX의 라우트 서버에서 BIRD가 널리 쓰이는 이유도 이 명시적 필터 모델에 있다(14장).
+
+=== 상용 장비의 정적 경로와 BFD
+
+```text
+# Junos — 정적 경로를 BFD로 감시, 실패 시 대체 경로(qualified-next-hop)
+set routing-options static route 0.0.0.0/0 next-hop 203.0.113.1
+set routing-options static route 0.0.0.0/0 bfd-liveness-detection minimum-interval 300
+set routing-options static route 0.0.0.0/0 qualified-next-hop 198.51.100.1 preference 10
+
+! IOS-XR — 정적 경로 BFD
+router static
+ address-family ipv4 unicast
+  0.0.0.0/0 203.0.113.1 bfd fast-detect minimum-interval 300 multiplier 3
+  0.0.0.0/0 198.51.100.1 10
+```
+
+== 라우팅 장애 트러블슈팅 흐름
+
++ *증상 고정*: 어떤 출발지에서 어떤 목적지로, 언제부터, 전부인지 일부인지. ECMP가 있으면 "일부"가 흔하다.
++ *FIB 확인*: 출발 라우터에서 `show ip route <목적지>` 와 하드웨어 FIB(`show ip cef <목적지>`, `show route forwarding-table destination <목적지>`)가 같은지.
++ *홉 단위 추적*: 다음 홉 라우터로 이동해 같은 명령을 반복. 루프면 두 라우터가 서로를 다음 홉으로 가리킨다.
++ *출처 확인*: 경로가 왜 그 모양인지 — 어떤 프로토콜, 어떤 관리 거리, 재분배 여부(태그 확인).
++ *이웃 상태*: `show ip eigrp neighbors`, `show ip rip database`, BFD 세션. Uptime이 짧으면 플래핑.
++ *역방향*: 목적지 측 라우터에서 출발지로 가는 경로도 확인. 비대칭 + 상태 기반 방화벽은 단방향 장애의 단골 원인이다.
+
 == 사례 연구: 지점의 기본 경로 광고 사고
 
 #fig("/figures/p02/ch10-rib-fib.svg", [여러 프로토콜의 후보 경로가 RIB를 거쳐 FIB로 내려가는 구조])

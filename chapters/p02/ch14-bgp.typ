@@ -170,7 +170,7 @@ Invalid
 
 ROV는 *원점* 만 검증한다. AS_PATH 끝에 정상 원점 ASN을 붙인 위조 경로(경로 위조)나, 정책을 어긴 유출은 막지 못한다. 이를 위해 다음이 개발되었다.
 
-- *ASPA(Autonomous System Provider Authorization)*: AS가 "내 상위 제공자는 이들이다"를 RPKI 객체로 서명한다. 수신자는 AS_PATH의 각 관계가 계약 관계와 일치하는지 검사해 유출과 경로 위조 상당수를 탐지한다. IETF SIDROPS 작업반에서 표준화가 진행 중이며 주요 RP 소프트웨어와 일부 라우터 구현이 이미 지원을 시작했다.
+- *ASPA(Autonomous System Provider Authorization)*: AS가 "내 상위 제공자는 이들이다"를 RPKI 객체로 서명한다. 수신자는 AS_PATH의 각 관계가 계약 관계와 일치하는지 검사해 유출과 경로 위조 상당수를 탐지한다. IETF SIDROPS 작업반에서 표준화가 진행 중이며(검증 절차 draft-ietf-sidrops-aspa-verification, 객체 프로파일 draft-ietf-sidrops-aspa-profile — 2026년 11월 현재 모두 RFC 발행 전) 주요 RP 소프트웨어와 일부 라우터 구현이 이미 지원을 시작했다.
 - *BGPsec(RFC 8205)*: 각 AS가 경로에 서명을 덧붙여 전체 경로를 암호학적으로 검증한다. 라우터 CPU 부담과 점진적 배포 불가 문제로 실사용은 거의 없다.
 - *BGP Role과 OTC 속성(RFC 9234)*: 세션 양측이 관계(고객·피어·제공자)를 OPEN에서 선언하고, Only-to-Customer 속성으로 유출을 자동 차단한다.
 - *MANRS*: 인터넷 소사이어티 주도의 운영자 규범. 필터링, 출발지 검증, 연락처 공개, 경로 정보 등록을 약속한다.
@@ -302,6 +302,132 @@ RIB entries 231884, using 42 MiB of memory
 
 #fig("/figures/p02/ch14-rr.svg", [라우트 리플렉터로 iBGP 풀메시를 대체한 구조])
 
+== 최선 경로 선택을 실제 출력으로 따라가기
+
+선택 규칙을 외우는 것보다, 한 접두사에 대한 여러 경로를 놓고 라우터가 *왜* 하나를 골랐는지 출력에서 읽어 내는 능력이 훨씬 중요하다. 다음은 두 트랜짓과 하나의 IX 피어에서 같은 접두사를 받은 FRR 경계 라우터다.
+
+#fig("/figures/p02/ch14-bestpath.svg", [한 접두사에 대한 세 경로와 비교 단계. LOCAL_PREF에서 먼저 갈리고, 같은 LOCAL_PREF끼리는 AS_PATH 길이로 갈린다], width: 92%)
+
+```text
+# 예시 출력
+r1# show bgp ipv4 unicast 198.51.100.0/24
+BGP routing table entry for 198.51.100.0/24, version 912233
+Paths: (3 available, best #2, table default)
+  64510 64999 64777
+    203.0.113.1 from 203.0.113.1 (10.0.0.1)
+      Origin IGP, metric 0, localpref 100, valid, external
+      Community: 64500:100
+      Last update: Tue Nov 24 09:12:01 2026
+  64530 64777
+    192.0.2.9 from 192.0.2.9 (10.0.0.30)
+      Origin IGP, localpref 200, valid, external, best (Local Pref)
+      Community: 64500:200
+      Last update: Tue Nov 24 08:01:44 2026
+  64520 64777
+    198.51.100.254 from 198.51.100.254 (10.0.0.20)
+      Origin IGP, metric 50, localpref 100, valid, external
+      Community: 64500:100
+      Last update: Mon Nov 23 22:40:03 2026
+```
+
+#table(
+  columns: (auto, auto, auto, auto, 1fr),
+  [경로], [이웃], [LOCAL_PREF], [AS_PATH 길이], [판정],
+  [\#1], [트랜짓 A (64510)], [100], [3], [LOCAL_PREF에서 탈락],
+  [\#2], [IX 피어 (64530)], [*200*], [2], [*best (Local Pref)*],
+  [\#3], [트랜짓 B (64520)], [100], [2], [LOCAL_PREF에서 탈락. \#2가 없다면 AS_PATH가 짧아 \#1을 이김],
+)
+
+FRR과 최신 IOS-XE는 `best (…)` 뒤에 *결정을 내린 단계* 를 표시한다(위의 `Local Pref`). Junos는 `show route 198.51.100.0/24 detail` 의 비활성 경로에 `Inactive reason: Local Preference` 처럼 *진 이유* 를 적는다. 어느 쪽이든 "왜 이 경로인가"를 추측하지 말고 장비에게 물어보는 습관이 중요하다.
+
+```text
+# 예시 출력 — Junos
+user@r2> show route 198.51.100.0/24 detail | match "AS path|Local|reason|\*BGP"
+        *BGP    Preference: 170/-201
+                Local AS: 64500 Peer AS: 64530
+                AS path: 64530 64777 I
+         BGP    Preference: 170/-101
+                Inactive reason: Local Preference
+                AS path: 64520 64777 I
+```
+
+Junos의 `Preference: 170/-201` 에서 두 번째 값은 LOCAL_PREF를 음수로 바꾼 보조 선호도다(값이 작을수록 좋다는 Junos 관례에 맞추기 위해 −(LOCAL_PREF+1)을 쓴다). 이런 벤더 고유 표기는 처음 보면 혼란스럽지만 원리는 같다.
+
+== RPKI 검증기 운영과 라우터 연동
+
+ROV를 하려면 ① RIR 저장소에서 ROA를 내려받아 암호 검증하는 *RP(Relying Party) 소프트웨어*, ② 검증 결과(VRP)를 라우터에 전달하는 *RTR 프로토콜(RFC 8210)*, ③ 라우터의 정책이 필요하다. 대표 RP 구현은 Routinator(NLnet Labs), rpki-client(OpenBSD), FORT(LACNIC/NIC.MX)이며, 최소 두 종류를 서로 다른 서버에서 돌리는 것이 권장된다. 한 구현의 버그나 저장소 접근 장애가 망 전체의 ROV 판단을 흔들지 않게 하기 위해서다.
+
+```sh
+# Routinator — RTR 서버(3323/tcp)와 HTTP 상태(8323/tcp)
+$ routinator server --rtr 0.0.0.0:3323 --http 0.0.0.0:8323
+$ routinator vrps -p 192.0.2.0/24 -o -  # 예시 출력: 특정 접두사의 VRP
+ASN,IP Prefix,Max Length,Trust Anchor
+AS64500,192.0.2.0/23,24,apnic
+$ curl -s localhost:8323/api/v1/validity/AS64500/192.0.2.0/24 | jq .validated_route.validity.state
+"valid"
+```
+
+```text
+! FRR — 두 RTR 캐시, Invalid는 버리고 NotFound는 LOCAL_PREF를 조금 낮춤
+rpki
+ rpki cache tcp 10.0.9.10 3323 preference 1
+ rpki cache tcp 10.0.9.11 3323 preference 2
+exit
+route-map TRANSIT-IN deny 10
+ match rpki invalid
+route-map TRANSIT-IN permit 20
+ match rpki notfound
+ set local-preference 90
+route-map TRANSIT-IN permit 30
+
+# Junos
+set routing-options validation group RP session 10.0.9.10 port 3323
+set routing-options validation group RP session 10.0.9.11 port 3323
+set policy-options policy-statement RPKI term inv from validation-database invalid
+set policy-options policy-statement RPKI term inv then reject
+
+# BIRD 2
+roa4 table r4;
+protocol rpki rp1 { roa4 { table r4; }; remote 10.0.9.10 port 3323; retry keep 90; }
+filter transit_in { if roa_check(r4, net, bgp_path.last) = ROA_INVALID then reject; accept; }
+```
+
+설정 후에는 라우터가 받은 VRP 수와 경로별 판정을 확인한다. 전 세계 VRP는 IPv4·IPv6 합쳐 수십만 개 규모다.
+
+```text
+# 예시 출력
+r1# show rpki cache-connection
+Connected to group 1
+rpki tcp cache 10.0.9.10 3323 pref 1 (connected)
+rpki tcp cache 10.0.9.11 3323 pref 2 (connected)
+r1# show rpki prefix 192.0.2.0/24
+Prefix                                   Prefix Length  Origin-AS
+192.0.2.0                                   23 -  24        64500
+```
+
+#note("RP가 모두 죽으면?")[
+  RTR 세션이 끊겨 VRP가 만료되면 라우터는 모든 경로를 NotFound로 본다. Invalid만 버리는 정책이라면 이때 *모든 경로가 허용* 되는 쪽으로 실패(fail-open)하므로 망이 끊기지는 않는다. 반대로 "Valid만 허용" 같은 정책은 RP 장애가 곧 전면 장애다. ROV 정책은 반드시 *Invalid 거부* 로만 구성한다.
+]
+
+=== ASPA 검증의 원리
+
+ASPA 검증(SIDROPS 작업반의 draft-ietf-sidrops-aspa-verification, 2026년 11월 현재 RFC 발행 전)은 AS_PATH의 인접한 두 AS 사이마다 "이 관계가 고객→제공자 방향으로 등록되어 있는가"를 묻는다. 고객에게서 받은 경로라면 경로는 원점에서 출발해 *계속 위로만(고객→제공자)* 올라와야 한다. 피어나 제공자에게서 받은 경로라면 *위로 올라갔다가 한 번 정점(peak)을 넘은 뒤 아래로만* 내려와야 한다(골짜기 없는 경로, valley-free). 이 형태를 벗어나면서 그 관계가 ASPA로 명시적으로 부정되면 Invalid, 판단할 ASPA가 없으면 Unknown이다. 2018년 이후 대형 유출의 대부분은 고객 AS가 한 제공자에게서 받은 경로를 다른 제공자에게 넘긴 "골짜기" 형태였으므로, 주요 AS가 ASPA를 등록하면 이런 유출을 원점과 무관하게 걸러 낼 수 있다. Routinator·rpki-client 등 RP 소프트웨어와 일부 라우터 구현(BIRD 등)은 초안 기준의 ASPA를 이미 지원한다.
+
+== BGP 트러블슈팅 흐름
+
+#table(
+  columns: (auto, 1fr, 1fr),
+  [증상], [확인 명령], [흔한 원인],
+  [세션이 Idle/Active], [`show bgp neighbor X`, TCP 179 도달성, `ping` 출발지 지정], [ACL·방화벽, 출발지 주소(update-source), eBGP 멀티홉 TTL, GTSM(RFC 5082) 불일치, AS 번호 오설정],
+  [OpenSent → Idle 반복], [NOTIFICATION 코드(`show bgp neighbor` 의 Last reset)], [Capability 불일치, Hold Time, 인증(TCP-AO/MD5) 키],
+  [Established인데 경로 0], [`show bgp neighbor X received-routes`(soft-reconfig 필요) / `adj-rib-in`], [인바운드 정책이 전부 거부, eBGP 정책 없음 기본 거부(RFC 8212)],
+  [경로는 받았는데 FIB에 없음], [`show bgp <prefix>` 의 valid 여부, 다음 홉 해석], [다음 홉 도달 불가(iBGP next-hop-self 누락), RPKI Invalid],
+  [광고가 상대에 안 보임], [`show bgp neighbor X advertised-routes`], [아웃바운드 필터, network 문과 RIB 불일치(정확한 접두사 필요), 상대의 IRR·RPKI 필터],
+  [트래픽이 엉뚱한 출구로], [`show bgp <prefix>` best 사유, `traceroute`], [LOCAL_PREF·커뮤니티 정책, 더 구체적 접두사 존재],
+)
+
+RFC 8212는 *eBGP 세션에 정책이 없으면 아무 경로도 주고받지 않는다* 를 기본으로 정했다. FRR은 이를 따라 정책 없는 eBGP 이웃을 `(Policy)` 로 표시하고 경로를 교환하지 않으며, 랩에서 "세션은 올라왔는데 경로가 0"인 가장 흔한 이유다(`no bgp ebgp-requires-policy` 로 끌 수 있지만 운영망에서는 권장되지 않는다). 외부 관점 확인에는 RIPE RIS(RIPEstat), RouteViews, bgp.tools, 그리고 각 통신사의 looking glass가 유용하다. 내 접두사가 *다른 AS에서 어떻게 보이는지* 는 내 라우터 출력만으로는 절대 알 수 없다.
+
 == 사례 연구: ROA 누락으로 인한 접근 장애
 
 한 기관이 새 /24 대역을 인터넷에 광고하기 시작했는데, 일부 해외 사용자와 특정 클라우드에서만 접속이 되지 않았다. 공개 BGP 수집기(RIPE RIS)에서 경로를 조회하자 일부 관측점에는 경로가 아예 없었다. 원인은 상위 /22에 대한 기존 ROA(`maxLength 22`)였다. 새로 광고한 /24는 *더 긴 접두사* 라 ROA와 일치하지 않아 RPKI Invalid가 되었고, ROV를 적용한 네트워크들이 버린 것이다.
@@ -332,7 +458,7 @@ BGP의 보안 문제는 기술만으로 풀리지 않는다. 인터넷에는 중
 
 규범 측면에서 *MANRS(Mutually Agreed Norms for Routing Security)* 는 인터넷 소사이어티가 2014년 시작한 이니셔티브로, 통신사·IXP·CDN·클라우드·장비 제조사별로 실천 항목을 정의한다. 네트워크 운영자에게는 ① 필터링(고객 경로 검증) ② 출발지 주소 검증(BCP 38) ③ 운영 연락처 공개(PeeringDB 등) ④ 라우팅 정보의 전역 검증 가능성(IRR·RPKI 등록)을 요구한다. 참여는 자발적이지만, 대형 사업자의 참여가 늘면서 "MANRS를 지키는 망과만 피어링한다"는 시장 압력이 생겼다.
 
-정부와 규제 기관의 역할도 커지고 있다. 미국 FCC는 2024년 대형 광대역 사업자에게 BGP 보안 위험 관리 계획을 보고하도록 하는 규칙을 제안했고, 미국 백악관 국가사이버국(ONCD)은 2024년 인터넷 라우팅 보안 로드맵을 발표하며 연방 기관 망의 ROA 발행과 ROV 적용을 권고했다. 유럽에서도 네덜란드 등 일부 국가는 공공 조달 기준에 RPKI를 포함했다. 한국에서도 KISA KRNIC이 회원사를 대상으로 RPKI ROA 발행 서비스를 제공하고 이용을 안내하고 있다. 국가 기반 시설·금융 기관처럼 서비스 가용성이 중요한 조직은 자체 주소의 ROA 발행을 기본 위생 항목으로 관리해야 한다.
+정부와 규제 기관의 역할도 커지고 있다. 미국 FCC는 2024년 6월 광대역 사업자가 RPKI 중심의 BGP 보안 위험 관리 계획을 작성하고, 대형 사업자 9곳은 이를 정기 제출하게 하는 규칙 제정안(NPRM, PS Docket 24-146)을 의결했다. 다만 2026년 11월 현재 최종 규칙으로 채택되었다는 공식 기록은 확인되지 않는다. 미국 백악관 국가사이버국(ONCD)은 2024년 9월 「인터넷 라우팅 보안 강화 로드맵」을 발표해 RPKI를 즉시 도입 가능한 성숙한 수단으로 규정하고, 연방 기관 망의 ROA 발행·ROV 적용과 조달 요건 반영을 권고했다. 유럽에서도 네덜란드 등 일부 국가는 공공 조달 기준에 RPKI를 포함했다. 한국에서도 KISA KRNIC이 회원사를 대상으로 RPKI ROA 발행 서비스를 제공하고 이용을 안내하고 있다. 국가 기반 시설·금융 기관처럼 서비스 가용성이 중요한 조직은 자체 주소의 ROA 발행을 기본 위생 항목으로 관리해야 한다.
 
 경제적 측면에서는 하이재킹과 유출의 *비용* 이 가시화되면서 동기가 생겼다. 대형 클라우드와 CDN이 Invalid 경로를 거부하기 시작하자, ROA를 잘못 관리한 망은 이들 서비스로부터 도달 불가능해지는 "처벌"을 받는다. 반대로 ROA를 정확히 발행한 망은 하이재킹 시 피해를 줄일 수 있다. ROV는 혼자 적용해서는 효과가 제한적이지만(내 망만 Invalid를 버려도 다른 망은 여전히 잘못된 경로를 따른다), 적용하는 망이 많아질수록 모두가 혜택을 본다. 전형적인 공공재 문제이고, 그래서 규범과 조달 기준 같은 외부 압력이 중요하다.
 

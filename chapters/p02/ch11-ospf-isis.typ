@@ -295,6 +295,138 @@ P4.00-00          0x0000a1f3   0x7b21        1102          0/0/1     <- ATT/P/OL
 
 #fig("/figures/p02/ch11-spf.svg", [SPF 예제 그래프. 초록 링크가 A를 루트로 한 최단 경로 트리], width: 86%)
 
+== 인접 형성을 패킷 단위로 보기
+
+=== Hello에서 반드시 맞아야 하는 것
+
+OSPF 이웃 문제의 대부분은 Hello 필드 불일치로 설명된다. OSPFv2 Hello(IP 프로토콜 89, 224.0.0.5)를 받은 라우터는 다음을 검사하고, 하나라도 다르면 *조용히* 버린다. 로그를 켜지 않으면 아무 흔적도 남지 않는다.
+
+#table(
+  columns: (auto, auto, 1fr),
+  [필드], [일치 필요], [비고],
+  [Area ID], [예], [헤더의 에어리어. 한쪽만 area 0으로 잡는 실수가 흔함],
+  [인증 유형·키], [예], [유형 불일치·키 불일치 모두 무응답. RFC 5709(HMAC-SHA), RFC 7474(암호 시퀀스 확장)],
+  [Network Mask], [브로드캐스트·NBMA에서 예], [point-to-point 링크에서는 검사 생략],
+  [HelloInterval / RouterDeadInterval], [예], [기본 10/40초(브로드캐스트), 30/120초(NBMA)],
+  [Options의 E 비트], [예], [stub 에어리어 설정 불일치 탐지. N 비트는 NSSA],
+  [Router ID], [*달라야* 함], [중복 RID는 LSA 덮어쓰기 경쟁(fight)을 일으킴],
+  [MTU], [Hello가 아니라 DBD에서 검사], [ExStart/Exchange 고착의 원인],
+)
+
+=== DBD 교환과 Master/Slave
+
+2-Way에 도달한 두 라우터(DR/BDR 관계가 필요한 경우 포함)는 ExStart에서 *Master/Slave* 를 정한다. 각자 I(Init)·M(More)·MS(Master) 비트를 모두 켠 빈 DBD를 보내고, Router ID가 큰 쪽이 Master가 되어 DBD 시퀀스 번호를 주도한다. 이후 Exchange 단계에서 Master가 보낸 DBD마다 Slave가 같은 시퀀스로 응답하는 *정지-대기(stop-and-wait)* 방식으로 LSA 헤더 목록을 주고받는다.
+
+```text
+# 예시 출력 — 두 FRR 라우터 사이의 인접 형성 (tcpdump -v 요약)
+10.0.12.1 > 224.0.0.5: OSPFv2, Hello, length 44  Router-ID 10.255.0.1 Area 0.0.0.0
+10.0.12.2 > 224.0.0.5: OSPFv2, Hello, length 48  Neighbor List: 10.255.0.1
+10.0.12.1 > 10.0.12.2: OSPFv2, Database Description, MTU 1500, Options [External],
+                       DD Flags [Init, More, Master], DD Sequence 0x6711a2f3
+10.0.12.2 > 10.0.12.1: OSPFv2, Database Description, MTU 1500,
+                       DD Flags [Init, More, Master], DD Sequence 0x2b1c0090
+10.0.12.1 > 10.0.12.2: OSPFv2, Database Description, DD Flags [More],
+                       DD Sequence 0x2b1c0090    # R1(RID 작음)이 Slave로 수락
+  ... LSA 헤더 수십 개 ...
+10.0.12.1 > 10.0.12.2: OSPFv2, LS-Request, length 36  Router LSA 10.255.0.9
+10.0.12.2 > 10.0.12.1: OSPFv2, LS-Update, length 112
+10.0.12.1 > 224.0.0.5: OSPFv2, LS-Ack, length 44
+```
+
+DBD에는 인터페이스 MTU가 실려 있다. 상대의 MTU가 자기보다 크면 DBD를 거부하므로 한쪽은 ExStart에, 다른 쪽은 Exchange에 머무는 비대칭 증상이 나타난다. `ip ospf mtu-ignore` 로 우회할 수 있지만, 실제로 큰 LSU가 단편화되거나 버려지는 위험은 그대로이므로 *MTU를 맞추는 것이 정답* 이다.
+
+=== LSA의 수명 관리
+
+모든 LSA는 생성 라우터가 30분(LSRefreshTime)마다 시퀀스 번호를 올려 다시 플러딩한다. 각 라우터는 LSA의 Age를 1초씩 올리고, 60분(MaxAge)에 도달한 LSA는 제거를 위해 MaxAge로 다시 플러딩된다. 같은 LSA의 두 사본 중 어느 것이 최신인지는 *시퀀스 번호 → 체크섬 → Age* 순서로 판단한다. 라우터를 재부팅하면 자신이 예전에 만든 LSA가 더 높은 시퀀스로 망에 남아 있을 수 있는데, 그러면 그보다 1 높은 번호로 재생성해 덮어쓴다.
+
+```text
+# 예시 출력
+r1# show ip ospf database router 10.255.0.2
+  LS age: 1532
+  Options: 0x2  : *|-|-|-|-|-|E|-
+  LS Flags: 0x6
+  Flags: 0x0
+  LS Type: router-LSA
+  Link State ID: 10.255.0.2
+  Advertising Router: 10.255.0.2
+  LS Seq Number: 80000017
+  Checksum: 0x3c4b
+  Length: 60
+   Number of Links: 3
+    Link connected to: a Transit Network
+     (Link ID) Designated Router address: 10.0.12.2
+     (Link Data) Router Interface address: 10.0.12.2
+      Number of TOS metrics: 0
+       TOS 0 Metric: 10
+```
+
+Seq 0x80000017(=23번째 판), Age 1532초라면 이 라우터는 약 25분 전에 마지막으로 LSA를 갱신했다. 망 전체에서 특정 라우터의 시퀀스 번호만 비정상적으로 빠르게 증가하면 그 라우터의 링크가 플래핑하고 있다는 뜻이다. 모니터링 시스템에서 `show ip ospf database` 의 시퀀스 증가율을 추적하는 것은 값싸고 효과적인 안정성 지표다.
+
+== IS-IS PDU와 TLV 해부
+
+IS-IS는 고정 필드가 거의 없고 *TLV(Type-Length-Value)* 를 이어 붙이는 구조라서 확장이 쉽다. IPv6, 트래픽 엔지니어링, 세그먼트 라우팅이 모두 새 TLV나 Sub-TLV로 추가되었다.
+
+#table(
+  columns: (auto, auto, 1fr),
+  [TLV], [이름], [용도],
+  [1], [Area Addresses], [에어리어 주소. L1 인접에는 하나 이상 일치 필요],
+  [129], [Protocols Supported], [NLPID: IPv4(0xCC), IPv6(0x8E)],
+  [137], [Dynamic Hostname (RFC 5301)], [`show isis database` 에 시스템 ID 대신 이름 표시],
+  [22], [Extended IS Reachability (RFC 5305)], [이웃과 24비트 와이드 메트릭, TE Sub-TLV],
+  [135], [Extended IP Reachability], [IPv4 접두사와 32비트 메트릭, Up/Down 비트(누설 루프 방지)],
+  [236 / 237], [IPv6 Reachability / MT IPv6 (RFC 5308, 5120)], [IPv6 접두사. 237은 멀티토폴로지],
+  [242], [Router Capability (RFC 7981)], [SR 기능, Flex-Algo 정의(Sub-TLV)],
+)
+
+LSP ID는 `시스템ID.가상노드ID-조각번호` 형식이다. `0000.0000.0002.00-00` 은 라우터 2의 첫 조각, `0000.0000.0002.01-00` 은 라우터 2가 DIS로서 만든 가상 노드(pseudonode) LSP다. LSP가 최대 크기(기본 1492바이트 안팎)를 넘으면 `-01`, `-02` 조각으로 나뉜다. 조각 하나만 유실·지연되어도 일부 접두사만 사라지는 기묘한 증상이 생기므로, 대형 라우터는 LSP 크기 설정과 조각 수를 함께 점검한다.
+
+LSDB 동기화는 OSPF의 DBD/LSR 대신 *CSNP*(전체 목록, 브로드캐스트에서는 DIS가 10초마다 송신)와 *PSNP*(부분 목록, 요청·확인용)로 한다. 브로드캐스트 링크에서 IS-IS LSP는 확인 응답 없이 멀티캐스트되고, 누락은 DIS의 주기적 CSNP로 메워진다. point-to-point 링크에서는 PSNP가 ACK 역할을 한다. 이런 차이 때문에 데이터센터와 백본은 IS-IS 링크를 모두 `point-to-point` 로 설정해 DIS 선출과 가상 노드를 없애는 것이 표준 관행이다.
+
+=== 벤더별 IS-IS 설정 비교
+
+```text
+# Junos
+set interfaces lo0 unit 0 family iso address 49.0001.0100.0255.0001.00
+set protocols isis level 1 disable
+set protocols isis level 2 wide-metrics-only
+set protocols isis interface et-0/0/0.0 point-to-point
+set protocols isis interface et-0/0/0.0 level 2 metric 100
+set protocols isis interface lo0.0 passive
+
+! IOS-XR
+router isis CORE
+ is-type level-2-only
+ net 49.0001.0100.0255.0002.00
+ address-family ipv4 unicast
+  metric-style wide
+ interface HundredGigE0/0/0/0
+  point-to-point
+  address-family ipv4 unicast
+   metric 100
+ interface Loopback0
+  passive
+
+! FRR
+router isis CORE
+ net 49.0001.0100.0255.0003.00
+ is-type level-2-only
+ metric-style wide
+interface eth1
+ ip router isis CORE
+ isis network point-to-point
+ isis metric 100
+```
+
+NET의 시스템 ID를 정하는 관례는 여러 가지다. 루프백 10.255.0.1을 세 자리씩 채워(010.255.000.001) 네 자리씩 끊으면 `0102.5500.0001` 이 되고, 위 예처럼 주소의 뒷부분만 읽기 쉽게 넣는 방식(`0100.0255.0001`)도 쓰인다. 규칙이 무엇이든 *망 전체에서 하나로 통일* 하는 것이 중요하다. 시스템 ID 중복은 OSPF의 RID 중복과 같은 LSP 덮어쓰기 경쟁을 일으킨다.
+
+== 링크 상태 IGP 트러블슈팅 흐름
+
++ *인접이 없다*: 인터페이스가 프로토콜에 포함되었는지(`show ip ospf interface`, `show isis interface`), passive로 설정되지 않았는지, Hello 필드(에어리어·타이머·인증·네트워크 유형)가 일치하는지 디버그 로그로 확인.
++ *인접이 Full/Up이 아니다*: OSPF ExStart·Exchange 고착은 MTU, Loading 고착은 LSR에 응답하지 않는 상대(LSA 손상, 제어 평면 정책). IS-IS Initializing은 단방향 링크나 3-way 핸드셰이크(RFC 5303) 불일치.
++ *인접은 정상인데 경로가 없다*: LSDB에 해당 LSA·TLV가 있는지. 없으면 생성 라우터의 재분배·passive 설정, 있으면 SPF 결과(`show ip ospf route`, `show isis route`)와 RIB 설치 여부(관리 거리 경쟁).
++ *경로가 예상과 다르다*: 비용의 합을 직접 계산(앞의 SPF 손 계산), 참조 대역폭(`auto-cost reference-bandwidth`)이 라우터마다 다른지 확인. 일부 라우터만 기본값 100 Mbps이면 10G와 100G 링크가 같은 비용 1이 된다.
++ *간헐적 플래핑*: LSA 시퀀스 증가율, SPF 실행 횟수와 사유(`show ip ospf statistics`, `show isis spf-log`), BFD 세션 로그.
+
 == 사례 연구: 유지 보수 중 트래픽 블랙홀
 
 통신사 백본에서 코어 라우터 소프트웨어 업그레이드 후 재부팅하자, IGP 인접 관계가 맺어지는 즉시 해당 라우터를 경유하는 경로가 계산되었다. 그러나 BGP 세션은 아직 수렴 중이라 이 라우터는 고객 접두사를 모르는 상태였고, 수십 초간 트래픽이 블랙홀로 빠졌다. 해결책은 IS-IS의 `set-overload-bit on-startup wait-for-bgp`(OSPF는 `max-metric router-lsa on-startup wait-for-bgp`)로 BGP 수렴 전까지 이 라우터를 통과 경로에서 제외하는 것이었다. 같은 원리로 계획 작업 전에는 OL 비트나 max-metric을 먼저 설정해 트래픽을 빼고(drain), 작업 후 텔레메트리로 트래픽이 정상 복귀하는지 확인하는 절차를 표준 작업서에 넣었다.

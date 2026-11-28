@@ -85,7 +85,7 @@ DNS 메시지는 헤더(ID, QR, Opcode, AA, TC, RD, RA, RCODE)와 Question·Answ
 
 DNS 응답에는 원래 인증이 없다. 2008년 Dan Kaminsky가 공개한 *캐시 포이즈닝* 기법은 트랜잭션 ID(16비트)만 맞히면 리졸버 캐시에 위조 레코드를 심을 수 있음을 보였다. 즉각 대책은 출발지 포트 랜덤화(엔트로피 약 32비트로 증가)였고, 근본 대책은 *DNSSEC(RFC 4033–4035)* 이다.
 
-DNSSEC은 각 영역이 레코드 집합에 서명(RRSIG)하고, 공개키(DNSKEY)의 해시(DS)를 *부모 영역* 에 등록해 루트까지 신뢰 체인을 만든다. 루트의 키(KSK)는 IANA가 엄격한 의식(key ceremony)으로 관리하며, 검증 리졸버는 루트 트러스트 앵커만 알면 된다. 존재하지 않음의 증명은 NSEC(정렬된 다음 이름)이나 영역 열거를 어렵게 한 NSEC3(해시)로 한다.
+DNSSEC은 각 영역이 레코드 집합에 서명(RRSIG)하고, 공개키(DNSKEY)의 해시(DS)를 *부모 영역* 에 등록해 루트까지 신뢰 체인을 만든다. 루트의 키(KSK)는 IANA가 엄격한 의식(key ceremony)으로 관리하며(2026년 10월 11일 KSK-2017에서 KSK-2024로 교체, 뒤의 "DNSSEC 신뢰 체인" 절 참조), 검증 리졸버는 루트 트러스트 앵커만 알면 된다. 존재하지 않음의 증명은 NSEC(정렬된 다음 이름)이나 영역 열거를 어렵게 한 NSEC3(해시)로 한다.
 
 ```sh
 $ dig +dnssec +multi example.com A | grep -E 'flags|RRSIG'
@@ -294,6 +294,132 @@ leapsectz right/UTC
 윤초 처리도 운영 이슈였다. 2012년 6월 윤초 때 리눅스 커널 버그로 다수의 Java·MySQL 서버가 CPU 100%가 되었다. 대형 클라우드는 윤초를 하루에 걸쳐 조금씩 나누는 *leap smear* 를 쓴다. 다만 스미어링 서버와 일반 서버를 섞어 쓰면 최대 0.5초 차이가 생기므로 한 가지 방식으로 통일해야 한다. 국제도량형총회는 2022년 2035년까지 윤초를 폐지하기로 결의했다.
 
 #fig("/figures/p02/ch15-ntp.svg", [NTP 4-타임스탬프 교환과 오프셋·지연 계산], width: 88%)
+
+== dig 출력을 줄 단위로 읽기
+
+`dig` 의 기본 출력은 DNS 메시지의 구조(헤더, 질문, 답, 권한, 추가 섹션)를 거의 그대로 보여 준다. 한 번 줄 단위로 읽어 두면 어떤 리졸버 문제든 출발점이 분명해진다.
+
+```text
+# 예시 출력
+$ dig @10.53.0.1 www.example.co.kr A
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 41873
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 6f1c2e0a9b7d3c41010000006758a3f1c0de1a7b55e2a0c1 (good)
+;; QUESTION SECTION:
+;www.example.co.kr.             IN      A
+
+;; ANSWER SECTION:
+www.example.co.kr.      287     IN      CNAME   web.cdn.example.net.
+web.cdn.example.net.    17      IN      A       203.0.113.80
+
+;; Query time: 3 msec
+;; SERVER: 10.53.0.1#53(10.53.0.1) (UDP)
+;; MSG SIZE  rcvd: 128
+```
+
+#table(
+  columns: (auto, 1fr),
+  [항목], [읽는 법],
+  [`status`], [NOERROR(성공, 답이 비어 있으면 NODATA), NXDOMAIN(이름 없음), SERVFAIL(리졸버가 답을 만들지 못함), REFUSED(정책상 거부)],
+  [`qr rd ra`], [응답이며, 재귀를 요청했고(rd), 서버가 재귀를 제공함(ra). ra가 없으면 권한 서버에 직접 물은 것],
+  [`aa`], [권한 있는 답(Authoritative Answer). 캐시 리졸버의 답에는 없음],
+  [`ad`], [리졸버가 DNSSEC 검증에 성공함. *리졸버를 신뢰할 때만* 의미 있음],
+  [`tc`], [응답이 잘림 → 클라이언트는 TCP로 재질의해야 함],
+  [`udp: 1232`], [EDNS 버퍼 크기. 2020년 DNS Flag Day 이후 단편화를 피하는 1232가 사실상 기본],
+  [`COOKIE`], [DNS Cookie(RFC 7873). 출발지 위조 기반 반사 공격·오프패스 공격 완화],
+  [TTL 287 / 17], [캐시에서 남은 시간. 같은 질의를 반복하면 줄어든다. CDN 레코드의 짧은 TTL이 보임],
+)
+
+CNAME 체인을 따라갈 때 *각 단계의 TTL이 다르다* 는 점이 실무에서 중요하다. 위 예에서 CNAME은 287초 남았지만 최종 A는 17초 남았다. CDN이 트래픽을 다른 엣지로 옮길 때 사용자가 따라오는 속도는 가장 짧은 TTL이 아니라 *리졸버가 체인을 어떻게 캐시하는가* 에 좌우된다. SERVFAIL의 원인은 RFC 8914의 *확장 DNS 오류(EDE)* 가 알려 준다. `; EDE: 7 (Signature Expired)` 나 `; EDE: 22 (No Reachable Authority)` 같은 줄이 보이면 추측할 필요가 없다.
+
+== DNSSEC 신뢰 체인을 손으로 따라가기
+
+검증 리졸버가 `www.example.kr` 의 A 레코드를 검증하는 과정은 *루트 트러스트 앵커에서 시작해 한 단계씩 DS → DNSKEY → RRSIG* 를 확인하는 사슬이다.
+
+#fig("/figures/p02/ch15-dnssec-chain.svg", [DNSSEC 신뢰 체인. 각 영역의 KSK는 부모 영역의 DS로, ZSK는 같은 영역의 KSK 서명으로 보증된다], width: 94%)
+
+```text
+# 예시 출력 — 단계별로 직접 확인 (출력은 줄임)
+$ dig . DNSKEY +multi | grep -E 'DNSKEY|key id'
+.   172800 IN DNSKEY 257 3 8 ( AwEAA... ) ; KSK; alg = RSASHA256 ; key id = 38696
+.   172800 IN DNSKEY 256 3 8 ( ... ) ; ZSK; alg = RSASHA256 ; key id = (주기적으로 교체)
+$ dig kr. DS +short
+19443 8 2 3D1F4A6C...                     # .kr KSK의 해시가 루트 영역에 있음
+$ dig kr. DNSKEY +multi | grep 'key id'
+   ; KSK; alg = RSASHA256 ; key id = 19443
+$ drill -S www.example.kr A               # 체인 전체를 한 번에 추적
+;; Chasing: www.example.kr. A
+DNSSEC Trust tree:
+www.example.kr. (A)
+|---example.kr. (DNSKEY keytag: 40211 alg: 13 flags: 256)
+    |---example.kr. (DNSKEY keytag: 5521 alg: 13 flags: 257)
+    |---example.kr. (DS keytag: 5521 digest type: 2)
+        |---kr. (DNSKEY keytag: 19443 alg: 8 flags: 257)
+            |---. (DNSKEY keytag: 38696 alg: 8 flags: 257)
+;; Chase successful
+```
+
+플래그 257은 SEP 비트가 켜진 KSK, 256은 ZSK다. 알고리즘 8은 RSA/SHA-256, 13은 ECDSA P-256/SHA-256이다. 새로 서명하는 영역은 응답 크기가 작은 알고리즘 13이 권장된다(RFC 8624). 위 출력의 키 태그 19443·5521·40211과 해시 값은 설명용 예시이지만, 루트 KSK의 키 태그 *38696* 은 실제 값이다.
+
+=== 2026년 10월 루트 KSK 롤오버
+
+루트 영역의 KSK는 2018년 10월 KSK-2010에서 KSK-2017(키 태그 20326)로 처음 교체되었고, 2026년 10월 11일 *KSK-2024(키 태그 38696)* 로 두 번째 교체가 이루어졌다. ICANN은 같은 달 롤오버가 계획대로 완료되었다고 발표했고, APNIC 등의 측정에서도 검증 실패는 의미 있는 수준으로 늘지 않았다. 새 키는 2024년에 생성되어 2025년부터 루트 DNSKEY 집합에 미리 게시되었으므로, RFC 5011 자동 갱신을 지원하는 리졸버는 그동안 새 키를 트러스트 앵커로 받아들였다. 이전 키 KSK-2017은 2027년 초 폐기(revoke) 비트가 켜진 상태로 게시된 뒤 루트 영역에서 제거될 예정이다.
+
+운영자가 확인할 것은 두 가지다. 첫째, 검증 리졸버의 트러스트 앵커에 38696이 있는가. 둘째, 컨테이너 이미지·어플라이언스처럼 *오래된 정적 앵커 파일* 을 들고 다니는 시스템이 없는가.
+
+```sh
+$ unbound-anchor -v -a /var/lib/unbound/root.key    # 예시 출력
+/var/lib/unbound/root.key has content
+success: the anchor is ok
+$ grep -o 'id = [0-9]*' /var/lib/unbound/root.key
+id = 38696
+id = 20326
+$ rndc managed-keys status | grep -E 'keyid|trusted'      # BIND
+keyid 38696, algorithm RSASHA256: trusted since: 11-Jan-2025
+```
+
+== DHCP와 NTP를 패킷·출력으로 진단하기
+
+=== DORA 한 사이클의 실제 내용
+
+```text
+# 예시 출력 — 릴레이를 거친 DHCPv4 (tcpdump -vvn port 67 or 68 요약)
+0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 3c:7d:0a:11:22:33, xid 0x6c1f
+    DHCP-Message (53), length 1: Discover
+    Parameter-Request (55): Subnet-Mask, Default-Gateway, Domain-Name-Server, NTP
+10.20.30.1.67 > 10.0.5.10.67: BOOTP/DHCP, Request, xid 0x6c1f, Gateway-IP 10.20.30.1
+    Agent-Information (82): Circuit-ID "Gi1/0/14", Remote-ID "acc-sw-3F"
+10.0.5.10.67 > 10.20.30.1.67: BOOTP/DHCP, Reply, xid 0x6c1f, Your-IP 10.20.30.57
+    DHCP-Message (53): Offer, Server-ID (54): 10.0.5.10, Lease-Time (51): 28800
+... Request(50: 10.20.30.57, 54: 10.0.5.10) → ACK
+```
+
+릴레이(10.20.30.1)는 브로드캐스트를 유니캐스트로 바꾸면서 *giaddr* 를 채우고 Option 82를 붙인다. 서버는 giaddr로 어느 서브넷 풀에서 줄지 결정하고, Option 82의 회선 ID로 포트 단위 정책을 적용할 수 있다. 응답의 Option 82는 릴레이가 떼어 내고 단말에 전달한다. Request 단계에서 Option 54(Server Identifier)를 넣는 이유는, 여러 서버가 Offer를 보냈을 때 *선택하지 않은 서버* 가 자기 예약을 풀게 하기 위해서다.
+
+임대 갱신 타이머는 T1(임대의 50%, 원래 서버에 유니캐스트 Request)과 T2(87.5%, 아무 서버에나 브로드캐스트)다. 8시간 임대라면 4시간마다 갱신을 시도하므로, DHCP 서버가 3시간 멈춰도 사용자는 알아채지 못한다. 반대로 임대 시간을 너무 짧게(5분 등) 잡으면 서버 장애가 곧바로 전사 장애로 번진다.
+
+=== chrony 출력 깊이 읽기
+
+```text
+# 예시 출력
+$ chronyc sourcestats
+Name/IP Address            NP  NR  Span  Frequency  Freq Skew  Offset  Std Dev
+time.kriss.re.kr           22  12   23m     -0.002      0.031    -11us    18us
+time.google.com            20   9   21m     +0.015      0.090    +43us    52us
+$ chronyc -N authdata
+Name/IP address             Mode KeyID Type KLen Last Atmp  NAK Cook CLen
+time.cloudflare.com          NTS     1   15  256  21h    0    0    8  100
+$ chronyc ntpdata time.kriss.re.kr | grep -E 'Stratum|Root|Offset|Peer delay'
+Stratum         : 1
+Root delay      : 0.000000 seconds
+Offset          : -0.000011403 seconds
+Peer delay      : 0.004102 seconds
+```
+
+`sources` 의 `Reach 377` 은 최근 8회 폴링이 모두 성공했다는 8진수 비트맵이다(377 = 11111111). 값이 `377 → 376 → 375` 처럼 흔들리면 간헐적 손실이다. `sourcestats` 의 Std Dev는 그 소스의 *안정성* 을 보여 주므로, 오프셋이 작아도 표준편차가 큰 소스는 신뢰도가 낮다. `authdata` 의 `Mode NTS`, `NAK 0`, `Cook 8` 은 NTS-KE로 받은 쿠키 8개를 보유하고 인증 실패가 없다는 뜻이다. NTS가 실패하면 chrony는 그 소스를 선택하지 않으므로, NTS 소스만 두면 TLS 인증서 검증 문제(예: 시계가 크게 틀린 상태에서 인증서 유효기간 검사 실패)로 *닭과 달걀* 상황이 생길 수 있다. 내부망에서는 인증된 소스 여러 개와 `makestep` 설정을 함께 설계한다.
 
 == 사례 연구: 인증서는 멀쩡한데 TLS 오류
 

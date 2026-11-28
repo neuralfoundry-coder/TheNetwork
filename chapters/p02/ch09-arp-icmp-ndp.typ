@@ -263,6 +263,115 @@ $ sudo ip -n a monitor neigh
   [클라우드의 ARP 비지원], [클라우드 VPC는 가상 라우터가 모든 ARP에 응답(프록시 ARP와 유사). GARP 기반 VIP 이동 불가 → API로 경로 변경],
 )
 
+== ARP 패킷을 바이트로 읽기
+
+ARP 메시지는 이더넷 프레임의 EtherType 0x0806 뒤에 오는 28바이트(IPv4·이더넷 기준)에 불과하다. 캡처 도구가 보여 주는 한 줄 요약 뒤의 실제 바이트를 한 번 읽어 두면, 벤더 장비의 디버그 출력이나 이상한 패킷을 만났을 때 당황하지 않는다.
+
+```text
+# 예시 출력 — tcpdump -xx로 본 ARP Request (이더넷 헤더 14바이트 포함)
+ffff ffff ffff ae12 3c4d 0001 0806      # 목적지 MAC(브로드캐스트), 출발지 MAC, EtherType
+0001 0800 06 04 0001                    # HTYPE=1(이더넷) PTYPE=0x0800 HLEN=6 PLEN=4 OPER=1(요청)
+ae12 3c4d 0001 0a01 010a                # SHA=송신자 MAC, SPA=10.1.1.10
+0000 0000 0000 0a01 0114                # THA=0(모름),   TPA=10.1.1.20
+0000 0000 0000 0000 0000 0000 0000 0000 0000  # 최소 프레임 60바이트를 맞추는 패딩
+```
+
+#table(
+  columns: (auto, auto, 1fr),
+  [필드], [값], [해설],
+  [OPER], [1 / 2], [요청 / 응답. RARP(3/4)와 InARP(8/9, 프레임 릴레이)는 역사적 유물],
+  [SPA = TPA], [같은 주소], [*Gratuitous ARP*. 주소 변경 알림 또는 중복 검사],
+  [SPA = 0.0.0.0], [—], [*ARP Probe*(RFC 5227). 주소를 쓰기 전 중복 확인. 응답이 오면 충돌],
+  [THA], [요청에서 0], [일부 구현은 ff:ff:...로 채운다. 둘 다 표준 위반은 아님],
+)
+
+패딩이 붙는다는 점도 기억하자. 28바이트 ARP에 14바이트 이더넷 헤더를 더하면 42바이트이므로, 이더넷 최소 프레임(FCS 제외 60바이트)을 맞추려고 18바이트 0이 붙는다. 일부 오래된 장비가 이 패딩에 직전 프레임의 메모리 내용을 흘리는 *Etherleak* 류 취약점(CVE-2003-0001)이 있었다.
+
+=== 리눅스 ARP 동작을 바꾸는 sysctl
+
+L4 로드밸런서의 Direct Server Return(DSR)이나 같은 서브넷에 인터페이스가 여러 개인 서버에서는 리눅스의 기본 ARP 동작이 문제를 일으킨다. 리눅스는 기본적으로 *호스트 모델(weak host)* 이라서, 어떤 인터페이스로 들어온 ARP 요청이든 자신이 가진 아무 주소에 대해 응답한다.
+
+#table(
+  columns: (auto, 1fr),
+  [설정], [효과],
+  [`arp_ignore=1`], [요청이 들어온 인터페이스에 설정된 주소에 대해서만 응답. DSR 서버의 루프백 VIP가 ARP에 응답하지 않게 함],
+  [`arp_announce=2`], [ARP 요청을 보낼 때 출구 인터페이스의 주소를 SPA로 사용. 잘못된 주소 광고 방지],
+  [`arp_filter=1`], [라우팅 테이블상 그 인터페이스로 응답이 나가는 경우에만 응답],
+  [`proxy_arp=1`], [다른 인터페이스 너머의 주소에 대신 응답. 이행기 임시 수단으로만],
+  [`gc_stale_time`, `base_reachable_time_ms`], [neighbor 항목의 STALE 전환·재확인 주기],
+)
+
+```sh
+# DSR 백엔드 서버의 전형적 설정
+$ sudo ip addr add 203.0.113.50/32 dev lo           # VIP를 루프백에
+$ sudo sysctl -w net.ipv4.conf.all.arp_ignore=1
+$ sudo sysctl -w net.ipv4.conf.all.arp_announce=2
+```
+
+== ICMP 오류 메시지의 인용 규칙과 확장
+
+ICMP 오류 메시지는 "어떤 패킷 때문에 오류가 났는지"를 알리기 위해 *원래 패킷의 일부를 인용* 한다. 인용 범위는 시대에 따라 늘었다.
+
+#table(
+  columns: (auto, 1fr),
+  [문서], [인용 범위와 의미],
+  [RFC 792 (1981)], [원 IP 헤더 + 데이터 처음 8바이트. 8바이트면 TCP/UDP 포트까지 들어가 송신 소켓을 찾을 수 있음],
+  [RFC 1812 (라우터 요구사항)], [576바이트를 넘지 않는 범위에서 가능한 한 많이],
+  [RFC 4443 (ICMPv6)], [최소 IPv6 MTU 1280바이트를 넘지 않는 범위에서 가능한 한 많이],
+  [RFC 4884], [인용 길이 필드와 *확장 구조(multi-part)* 정의 — 뒤에 추가 객체를 붙일 수 있게 함],
+  [RFC 4950], [확장 객체로 MPLS 레이블 스택 인용 → traceroute에 `MPLS Label` 표시],
+  [RFC 5837], [확장 객체로 오류를 낸 *인터페이스 이름·주소·MTU* 전달],
+)
+
+인용이 중요한 이유는 *운영체제가 ICMP 오류를 해당 소켓에 전달* 하기 때문이다. 커널은 인용된 헤더의 5-tuple로 소켓을 찾아 TCP라면 PMTU를 갱신하고, UDP라면 `ECONNREFUSED` 를 애플리케이션에 돌려준다. 반대로 NAT 장비는 인용된 내부 헤더의 주소·포트까지 역변환해야 한다. 이것이 빠진 구형 NAT 뒤에서는 PMTUD가 동작하지 않는다.
+
+```text
+# 예시 출력 — MPLS 코어를 지나는 traceroute (RFC 4950 확장)
+$ traceroute -e -n 198.51.100.200
+ 3  203.0.113.9   4.112 ms
+ 4  203.0.113.21  9.847 ms <MPLS:L=24015,E=0,S=1,T=1>
+ 5  203.0.113.33  9.902 ms <MPLS:L=24102,E=0,S=1,T=1>
+ 6  198.51.100.200  10.211 ms
+```
+
+=== traceroute의 변형과 해석의 함정
+
+#table(
+  columns: (auto, 1fr, 1fr),
+  [방식], [탐침], [특징],
+  [전통 UDP (리눅스 기본)], [UDP 33434+ 포트, TTL 증가], [목적지는 Port Unreachable로 종료 신호. 방화벽에 잘 막힘],
+  [ICMP (`-I`, Windows `tracert`)], [Echo Request], [Echo를 허용하는 망에서 잘 통과],
+  [TCP (`-T -p 443`, `tcptraceroute`)], [SYN], [웹 서비스 경로 확인에 가장 현실적],
+  [Paris traceroute], [5-tuple 고정, 체크섬 필드로 식별], [ECMP 때문에 홉마다 다른 경로를 섞어 보여 주는 문제 해소],
+  [mtr], [반복 탐침 + 통계], [홉별 손실률·지터. 단, 중간 홉 손실은 CoPP일 수 있음],
+)
+
+*중간 홉의 `* * *` 나 손실률이 곧 장애는 아니다.* 라우터는 TTL 만료 패킷 처리를 제어 평면(CPU)에서 하므로 CoPP(Control Plane Policing)로 초당 처리량을 제한한다. 중간 홉에서 30% 손실이 보여도 최종 목적지 손실이 0%이면 그 홉은 단지 ICMP 생성을 아끼고 있을 뿐이다. *손실이 그 홉부터 끝까지 계속 이어질 때만* 실제 손실이다.
+
+```text
+# IOS-XR — ICMP 생성 속도 제한과 확인 (명령 형식은 플랫폼·버전에 따라 다름)
+RP/0/RP0/CPU0:pe1(config)# icmp ipv4 rate-limit unreachable 1000
+RP/0/RP0/CPU0:pe1# show lpts pifib hardware police location 0/0/CPU0 | include ICMP
+
+# Junos — 루프백 필터로 ICMP를 허용하되 폴리서 적용
+set firewall policer ICMP-1M if-exceeding bandwidth-limit 1m burst-size-limit 15k
+set firewall policer ICMP-1M then discard
+set firewall family inet filter PROTECT-RE term icmp from protocol icmp
+set firewall family inet filter PROTECT-RE term icmp then policer ICMP-1M
+set firewall family inet filter PROTECT-RE term icmp then accept
+```
+
+비대칭 경로도 흔한 함정이다. traceroute는 *가는 길* 만 보여 준다. 4번 홉의 지연이 갑자기 늘었다면, 그 라우터가 보낸 ICMP 응답이 *다른 경로로 돌아오며* 늦어진 것일 수 있다. 양방향 traceroute(가능하면 상대 측의 looking glass나 RIPE Atlas 탐침)로 교차 확인하는 습관이 필요하다.
+
+== L2 해석 장애 트러블슈팅 순서
+
++ `ip neigh show dev <인터페이스>` — 대상의 상태가 `REACHABLE/STALE` 인지 `INCOMPLETE/FAILED` 인지.
++ `arping -I <인터페이스> <대상>` — L3 정책과 무관하게 L2 도달성만 확인. 응답 MAC이 두 개면 주소 충돌.
++ 같은 VLAN의 다른 호스트에서 `tcpdump -eni <if> arp or icmp6` — 요청이 퍼지는지, 응답이 오는지.
++ 스위치에서 MAC 테이블(`show mac address-table address <mac>`)과 DAI·포트 보안 차단 카운터 확인.
++ 게이트웨이의 ARP 테이블과 하드웨어 adjacency(`show adjacency`, `show arp`)가 일치하는지. 소프트웨어에는 있는데 하드웨어에 프로그래밍되지 않은 경우(테이블 초과)가 있다.
++ IPv6라면 MLD 스누핑과 Solicited-Node 그룹 가입(`ip -6 maddr show`)까지 확인.
+
 == 사례 연구: 접근 스위치 보안 기능 도입
 
 #fig("/figures/p02/ch09-dai.svg", [DHCP Snooping 바인딩 테이블을 이용한 Dynamic ARP Inspection])

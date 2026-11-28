@@ -288,6 +288,125 @@ NetBox 같은 오픈소스 IPAM은 API를 제공하므로 "다음 빈 /26을 할
   [/30을 습관적으로 사용], [점대점은 /31로 주소 절약(RFC 3021). 장비 지원 확인],
 )
 
+== 패킷 한 개의 일생: 홉별 헤더 변화
+
+이론을 실제 바이트로 확인해 보자. 사내 단말 10.40.9.23이 공인 웹 서버 203.0.113.80의 443번 포트로 TCP SYN을 보내고, 그 패킷이 사내 라우터 한 대와 NAT 방화벽 한 대를 지나 인터넷으로 나가는 경로를 따라간다. 각 지점에서 *무엇이 바뀌고 무엇이 그대로인지* 를 아는 것이 패킷 캡처 해석의 출발점이다.
+
+#table(
+  columns: (auto, 1fr, 1fr, 1fr),
+  [필드], [① 단말 송신], [② 사내 라우터 통과 후], [③ NAT 방화벽 통과 후],
+  [출발지 IP], [10.40.9.23], [10.40.9.23], [198.51.100.7 (변환)],
+  [목적지 IP], [203.0.113.80], [203.0.113.80], [203.0.113.80],
+  [TTL], [64 (리눅스 기본)], [63], [62],
+  [Header Checksum], [0x4a1c (예시)], [0x4b1c — TTL 감소만큼 +0x0100], [주소 변경까지 반영해 다시 계산],
+  [Identification], [0x8d2e], [그대로], [보통 그대로 (일부 장비는 재작성)],
+  [DSCP], [0 (기본)], [정책에 따라 재표시 가능], [경계에서 0으로 초기화하는 경우 많음],
+  [TCP 출발지 포트], [51514], [그대로], [40022 등으로 변환(PAT)],
+  [TCP 체크섬], [의사 헤더 포함 계산], [그대로], [주소·포트가 바뀌었으므로 재계산],
+  [L2 MAC], [단말 → 라우터], [라우터 → 방화벽], [방화벽 → ISP 라우터],
+)
+
+몇 가지를 짚어 보자. 첫째, 헤더 체크섬은 16비트 워드 단위의 1의 보수 합이다. TTL(8비트)과 Protocol(8비트)이 하나의 16비트 워드를 이루기 때문에 TTL이 1 줄면 그 워드 값이 0x0100 줄고, 1의 보수 합의 성질상 체크섬은 0x0100 늘어난다. 라우터는 헤더 전체를 다시 더하지 않고 RFC 1624의 증분 공식 HC′ = \~(\~HC + \~m + m′) 으로 갱신한다. 하드웨어 포워딩 칩이 이 계산을 파이프라인 한 단계에서 끝낼 수 있는 이유다.
+
+둘째, *L2 주소는 홉마다 바뀌지만 L3 주소는 NAT를 만나기 전까지 바뀌지 않는다.* 캡처에서 MAC이 바뀌었다고 "누가 패킷을 위조했다"고 판단하면 안 된다. 반대로 TTL이 예상과 다르면 경로 중간에 숨은 장비(투명 프록시, 로드밸런서)가 있다는 강한 단서다. 서버 쪽 캡처에서 SYN의 TTL이 52이고 SYN-ACK이 같은 경로로 돌아온다면, 출발 TTL이 64인 리눅스 단말 기준으로 12홉을 지나왔다는 뜻이다.
+
+셋째, NAT 장비는 IP 헤더뿐 아니라 *TCP/UDP 체크섬* 까지 고친다. TCP 체크섬은 출발지·목적지 IP를 포함한 의사 헤더(pseudo-header) 위에서 계산되므로 주소만 바꾸고 L4 체크섬을 그대로 두면 수신 측이 세그먼트를 버린다. 오프로드 기능(체크섬 오프로드, GRO)이 켜진 NIC에서 캡처하면 송신 패킷의 체크섬이 "incorrect"로 보이는데, 이는 커널이 계산을 NIC에 미뤘기 때문이지 실제 오류가 아니다.
+
+```text
+# 예시 출력 — 방화벽 내부·외부 인터페이스 동시 캡처
+$ tcpdump -ni inside -c1 'tcp[tcpflags] & tcp-syn != 0' -v
+10:21:07.112 IP (tos 0x0, ttl 63, id 36142, offset 0, flags [DF], proto TCP (6), length 60)
+    10.40.9.23.51514 > 203.0.113.80.443: Flags [S], seq 291834455, win 64240,
+    options [mss 1460,sackOK,TS val 39117 ecr 0,nop,wscale 7], length 0
+$ tcpdump -ni outside -c1 'tcp[tcpflags] & tcp-syn != 0' -v
+10:21:07.113 IP (tos 0x0, ttl 62, id 36142, offset 0, flags [DF], proto TCP (6), length 60)
+    198.51.100.7.40022 > 203.0.113.80.443: Flags [S], seq 291834455, win 64240,
+    options [mss 1380,sackOK,TS val 39117 ecr 0,nop,wscale 7], length 0
+```
+
+위 출력에서 MSS가 1460에서 1380으로 바뀐 점에 주목하라. 방화벽이 IPsec 터널이나 PPPoE 구간을 고려해 *MSS 클램핑* 을 하고 있다는 뜻이다. 이처럼 두 지점의 캡처를 나란히 놓고 필드 단위로 비교하는 것이 NAT·방화벽 문제를 푸는 가장 빠른 방법이다.
+
+== 리눅스와 네트워크 장비의 NAT·정책 라우팅 설정
+
+=== nftables와 conntrack
+
+현대 리눅스의 NAT는 nftables(커널 3.13 이후, 주요 배포판 기본)와 연결 추적(conntrack)으로 구현된다. iptables 명령도 대부분 배포판에서 내부적으로 nftables 백엔드(`iptables-nft`)를 쓴다.
+
+```sh
+# /etc/nftables.conf 일부 — 내부 10.0.0.0/8을 wan0 주소로 PAT, 8443을 내부 웹으로 DNAT
+table ip nat {
+  chain prerouting  { type nat hook prerouting  priority dstnat; policy accept;
+    iifname "wan0" tcp dport 8443 dnat to 10.0.20.10:443 }
+  chain postrouting { type nat hook postrouting priority srcnat; policy accept;
+    oifname "wan0" ip saddr 10.0.0.0/8 masquerade }
+}
+$ sudo conntrack -L -p tcp --dport 443 | head -2      # 예시 출력
+tcp 6 431999 ESTABLISHED src=10.40.9.23 dst=203.0.113.80 sport=51514 dport=443
+    src=203.0.113.80 dst=198.51.100.7 sport=443 dport=40022 [ASSURED] mark=0 use=1
+$ sudo conntrack -S | head -1
+cpu=0 found=0 invalid=118 insert=0 insert_failed=0 drop=0 early_drop=0 ...
+```
+
+conntrack 항목은 *원래 방향* 과 *응답 방향* 두 개의 튜플로 이루어진다. 응답 튜플의 목적지가 198.51.100.7:40022로 기록되어 있기 때문에 돌아오는 패킷을 역변환할 수 있다. `insert_failed` 와 `drop` 카운터가 증가하면 테이블이 가득 찼거나(`nf_conntrack_max`) 같은 튜플이 경쟁적으로 생성되는 상황이다. 대량 UDP(DNS 리졸버 등)를 처리하는 서버에서는 `nf_conntrack_udp_timeout` 을 줄이거나 해당 트래픽을 `notrack` 으로 연결 추적에서 제외하는 것이 일반적이다.
+
+=== 정책 라우팅: 출발지에 따라 다른 출구
+
+멀티홈 서버나 VPN 게이트웨이에서는 "목적지" 만으로 경로를 고르면 비대칭이 생긴다. 리눅스는 여러 라우팅 테이블과 규칙(`ip rule`)으로 이를 해결한다.
+
+```sh
+$ sudo ip route add default via 192.0.2.1 dev isp2 table 200
+$ sudo ip rule add from 192.0.2.10/32 lookup 200 priority 1000
+$ ip rule
+0:      from all lookup local
+1000:   from 192.0.2.10 lookup 200
+32766:  from all lookup main
+32767:  from all lookup default
+$ ip route get 8.8.8.8 from 192.0.2.10      # 예시 출력
+8.8.8.8 from 192.0.2.10 via 192.0.2.1 dev isp2 table 200 uid 0
+```
+
+`ip route get` 은 커널의 실제 결정을 보여 주므로 정책 라우팅 디버깅의 1순위 도구다. 역경로 필터(`rp_filter=1`, 엄격 모드)가 켜져 있으면 비대칭 경로로 들어온 패킷이 조용히 버려지므로, 멀티홈 환경에서는 느슨한 모드(2)를 쓰거나 규칙을 대칭으로 맞춘다.
+
+=== 상용 장비 예
+
+Junos(SRX) 방화벽에서 같은 출발지 NAT는 존(zone) 기반 규칙 집합으로 표현한다. IOS-XE에서는 ACL과 `ip nat inside source` 를 쓴다.
+
+```text
+# Junos SRX — 인터페이스 주소로 PAT
+set security nat source rule-set IN2OUT from zone trust
+set security nat source rule-set IN2OUT to zone untrust
+set security nat source rule-set IN2OUT rule R1 match source-address 10.0.0.0/8
+set security nat source rule-set IN2OUT rule R1 then source-nat interface
+
+! IOS-XE — 동일한 정책
+ip access-list standard NAT-IN
+ permit 10.0.0.0 0.255.255.255
+interface Gi0/0/1
+ ip nat outside
+interface Gi0/0/0
+ ip nat inside
+ip nat inside source list NAT-IN interface Gi0/0/1 overload
+```
+
+장비마다 문법은 다르지만 개념은 같다. *어떤 트래픽을(match), 어느 방향에서(inside/outside 또는 zone), 무엇으로(interface/pool) 바꾸는가.* 장애 분석 시에는 `show security flow session`(Junos), `show ip nat translations`(IOS-XE)로 변환 테이블을 확인한다.
+
+== IPv4 도달 불가 트러블슈팅 순서
+
+"서버에 안 붙어요"라는 신고는 하루에도 여러 번 들어온다. 계층 아래부터 체계적으로 좁히는 것이 결국 가장 빠르다.
+
++ *주소와 마스크*: `ip -br addr` 로 주소·접두사 길이 확인. 169.254.x.x이면 DHCP 문제(15장).
++ *기본 게이트웨이와 경로*: `ip route get <목적지>` 로 커널이 고르는 출구 확인. 예상과 다른 인터페이스(VPN 터널 등)로 나가는지 본다.
++ *L2 해석*: `ip neigh show <게이트웨이>` 가 `FAILED` 나 `INCOMPLETE` 이면 9장의 ARP 문제.
++ *경로상 도달성*: `ping -c3`, `mtr -n -T -P 443 <목적지>` (ICMP가 막힌 경로는 TCP 기반 mtr이 유리).
++ *MTU*: `ping -M do -s 1472` 부터 크기를 줄여 가며 PMTU 블랙홀 여부 확인.
++ *L4 도달성*: `nc -vz <목적지> 443` 또는 `curl -v`. RST가 바로 오면 서버 포트가 닫혀 있고, 무응답이면 방화벽 차단 가능성이 높다.
++ *NAT·방화벽*: 경계 장비의 세션 테이블과 차단 로그. 양쪽 캡처로 변환 전후를 비교.
++ *돌아오는 경로*: 서버 측에서 `ip route get <단말 주소>` 와 역방향 traceroute. 문제의 상당수는 *가는 길이 아니라 오는 길* 에 있다.
+
+#note("ICMP를 전부 막으면 생기는 일")[
+  보안 정책으로 ICMP를 일괄 차단하는 조직이 아직 있다. 그러면 Fragmentation Needed(Type 3 Code 4)가 전달되지 않아 PMTUD가 실패하고, 트러블슈팅 도구도 무력해진다. RFC 4890(ICMPv6)과 운영 관행은 *Echo는 속도 제한, Destination Unreachable·Time Exceeded·Packet Too Big은 허용* 을 권고한다.
+]
+
 == 사례 연구: "대용량 파일만 안 받아져요"
 
 #fig("/figures/p02/ch07-pmtu.svg", [PMTU 블랙홀의 구조], width: 92%)

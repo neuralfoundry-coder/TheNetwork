@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker></defs>
+<rect width="640" height="300" fill="#fff"/>
+<g font-weight="700" fill="#1f5fa8"><text x="20" y="30">루트 ( . )</text><text x="230" y="30">kr.</text><text x="440" y="30">example.kr.</text></g>
+<g fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.2">
+<rect x="20" y="45" width="180" height="40" rx="6"/><rect x="20" y="110" width="180" height="40" rx="6"/><rect x="20" y="175" width="180" height="40" rx="6"/>
+<rect x="230" y="45" width="180" height="40" rx="6"/><rect x="230" y="110" width="180" height="40" rx="6"/><rect x="230" y="175" width="180" height="40" rx="6"/>
+<rect x="440" y="45" width="180" height="40" rx="6"/><rect x="440" y="110" width="180" height="40" rx="6"/><rect x="440" y="175" width="180" height="40" rx="6"/>
+</g>
+<g text-anchor="middle" fill="#222">
+<text x="110" y="70">KSK 38696 (트러스트 앵커)</text><text x="110" y="135">ZSK</text><text x="110" y="200">DS kr. (ZSK가 서명)</text>
+<text x="320" y="70">KSK</text><text x="320" y="135">ZSK</text><text x="320" y="200">DS example.kr.</text>
+<text x="530" y="70">KSK</text><text x="530" y="135">ZSK</text><text x="530" y="200">A + RRSIG (ZSK)</text>
+</g>
+<g stroke="#2a7d4f" stroke-width="1.3" fill="none">
+<line x1="110" y1="85" x2="110" y2="108" marker-end="url(#r)"/><line x1="110" y1="150" x2="110" y2="173" marker-end="url(#r)"/>
+<line x1="320" y1="85" x2="320" y2="108" marker-end="url(#r)"/><line x1="320" y1="150" x2="320" y2="173" marker-end="url(#r)"/>
+<line x1="530" y1="85" x2="530" y2="108" marker-end="url(#r)"/><line x1="530" y1="150" x2="530" y2="173" marker-end="url(#r)"/>
+</g>
+<g stroke="#1f5fa8" stroke-width="1.3" fill="none" stroke-dasharray="5 4">
+<path d="M200,195 C215,195 215,65 228,65" marker-end="url(#a)"/>
+<path d="M410,195 C425,195 425,65 438,65" marker-end="url(#a)"/>
+</g>
+<g font-size="11" fill="#333">
+<text x="20" y="245" fill="#2a7d4f">실선: 같은 영역 안에서 상위 키가 하위 키·레코드를 서명(RRSIG)</text>
+<text x="20" y="265" fill="#1f5fa8">점선: 부모 영역의 DS가 자식 KSK의 해시와 일치하는지 확인</text>
+<text x="20" y="285" fill="#b3261e">어느 한 고리라도 깨지면(서명 만료, DS 불일치) 검증 리졸버는 SERVFAIL</text>
+</g>
+</svg>

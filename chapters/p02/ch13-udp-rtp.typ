@@ -225,9 +225,118 @@ IPTV와 증권 시세처럼 하나의 원천이 수천 수신자에게 같은 �
 
 국내 IPTV 서비스는 통신사 망 내부에서 멀티캐스트로 실시간 채널을 분배하는 구조가 일반적이며, 채널 전환 지연을 줄이기 위해 전환 순간에는 유니캐스트 버스트로 시작하고 멀티캐스트로 갈아타는 기법(RFC 6285 유형)이 쓰인다. 거래소 시세 배포 역시 UDP 멀티캐스트를 쓰며, 손실 복구를 위해 A/B 두 개의 동일 피드를 서로 다른 경로로 보내고 수신측이 먼저 온 패킷을 택하는 *아비트리지* 방식을 쓴다. 이 방식은 순서 번호 기반이라는 점에서 RTP의 사고방식과 같다.
 
-인터넷 규모에서는 멀티캐스트가 실패했고, 대신 *HTTP 기반 적응형 스트리밍(HLS, DASH)* 과 CDN이 주류가 되었다. 실시간 지연이 중요하면 LL-HLS나 WebRTC 기반 방송(WHIP/WHEP, RFC 9725 등)이 쓰이며, 2020년대 중반에는 QUIC 위 미디어 전송인 *MoQ(Media over QUIC)* 표준화가 IETF에서 진행 중이다(3부).
+인터넷 규모에서는 멀티캐스트가 실패했고, 대신 *HTTP 기반 적응형 스트리밍(HLS, DASH)* 과 CDN이 주류가 되었다. 실시간 지연이 중요하면 LL-HLS나 WebRTC 기반 방송(송출은 WHIP, RFC 9725 — 시청용 WHEP은 2026년 11월 현재 인터넷 초안)이 쓰이며, 2020년대 중반에는 QUIC 위 미디어 전송인 *MoQ(Media over QUIC)* 표준화가 IETF에서 진행 중이다(3부).
 
 #fig("/figures/p02/ch13-ice.svg", [ICE의 연결 시도 순서: 직접 연결을 우선하고 실패 시 TURN 중계])
+
+== RTP 패킷 한 개를 바이트로 읽기
+
+WebRTC 통화에서 캡처한 Opus 오디오 RTP 패킷의 앞부분을 보자. 20 ms 프레임, 48 kHz 클록, 동적 PT 111이다(SDP의 `a=rtpmap:111 opus/48000/2`).
+
+```text
+# 예시 출력 — RTP 헤더 12바이트 + 헤더 확장
+90 6f 1a 2b  00 0e 4d 80  3c 9f 21 aa  be de 00 01  10 ff 00 00 ...
+```
+
+#table(
+  columns: (auto, auto, 1fr),
+  [바이트], [값], [해석],
+  [0x90], [1001 0000], [V=2, P=0, *X=1(헤더 확장 있음)*, CC=0(CSRC 없음)],
+  [0x6f], [0110 1111], [M=0, PT=0x6f=111 → Opus],
+  [0x1a2b], [6,699], [Sequence Number. 패킷마다 1 증가, 65,535 다음 0으로 랩],
+  [0x000e4d80], [937,344], [Timestamp. 20 ms × 48,000 Hz = *패킷마다 960씩 증가*],
+  [0x3c9f21aa], [—], [SSRC. 송신 스트림 식별자(무작위)],
+  [0xbede 0001], [—], [RFC 8285 1바이트 헤더 확장, 길이 1워드],
+  [0x10 0xff], [ID=1, L=0, 값 0xff], [예: audio-level 확장(RFC 6464). 음성 활동·레벨 표시],
+)
+
+타임스탬프 증가량은 *샘플링 클록 기준* 이므로 코덱마다 다르다. G.711(8 kHz, 20 ms)은 160씩, 비디오(90 kHz 클록)는 프레임 간격 33.3 ms에서 약 3,000씩 늘어난다. 비디오의 한 프레임은 여러 RTP 패킷으로 나뉘고, 이 패킷들은 *같은 타임스탬프* 를 가지며 마지막 패킷만 Marker 비트가 1이다. 그래서 비디오 스트림 분석에서 "타임스탬프가 같은 패킷 묶음 = 한 프레임"이다.
+
+SRTP로 암호화되어도 RTP 헤더 12바이트는 *평문* 으로 남고(무결성만 보호), 페이로드만 암호화된다. 그래서 망 장비는 암호화된 통화에서도 순서 번호로 손실을, 타임스탬프로 지터를 측정할 수 있다. 반대로 헤더 확장의 audio-level은 말하는 구간을 노출하는 프라이버시 문제가 있어 RFC 6904(헤더 확장 암호화)나 cryptex(RFC 9335)로 보호할 수 있다.
+
+== RTCP 보고에서 품질 지표 계산하기
+
+RTCP 수신 보고(RR) 블록 하나에는 송신 SSRC별로 다음 값이 들어간다. 각 값이 *어떻게 계산되는지* 알면 장비가 보여 주는 MOS·손실률 수치를 검증할 수 있다.
+
+#table(
+  columns: (auto, auto, 1fr),
+  [필드], [크기], [계산],
+  [fraction lost], [8 bit], [직전 보고 이후 (기대 − 수신) / 기대 × 256. 0x0c = 12/256 ≈ 4.7%],
+  [cumulative lost], [24 bit], [세션 시작 이후 누적 손실(중복 수신이 있으면 음수 가능)],
+  [extended highest seq], [32 bit], [상위 16비트는 랩어라운드 횟수, 하위 16비트는 최대 순서 번호],
+  [interarrival jitter], [32 bit], [RFC 3550 §6.4.1 평활 추정치, *타임스탬프 단위*],
+  [LSR], [32 bit], [마지막으로 받은 SR의 NTP 타임스탬프 중간 32비트],
+  [DLSR], [32 bit], [그 SR을 받은 뒤 이 RR을 보낼 때까지의 지연(1/65,536초 단위)],
+)
+
+지터는 연속한 두 패킷 i−1, i에 대해 도착 간격과 타임스탬프 간격의 차이 D를 구하고, J ← J + (|D| − J)/16 으로 평활한다. 값이 타임스탬프 단위이므로 Opus에서 jitter 480은 480 / 48,000 = *10 ms* 다. 이 단위 변환을 빼먹고 "지터 480 ms"라고 보고하는 실수가 흔하다.
+
+왕복 시간은 송신자가 RR을 받은 시각 A에서 계산한다. RTT = A − LSR − DLSR. 예를 들어 송신자가 SR을 보낸 시각(LSR)이 0x5a3c.8000(초.분수), RR 도착 시각이 0x5a3c.a666, DLSR이 0x0000.1000이라면, (0xa666 − 0x8000 − 0x1000)/65,536 = 0x1666/65,536 ≈ 87.5 ms다. 송신자는 자기 시계만으로 계산하므로 양 끝 시계가 동기화될 필요가 없다는 점이 이 설계의 영리함이다.
+
+```text
+# 예시 출력 — tshark로 RTCP RR 해석
+$ tshark -r call.pcap -Y rtcp.pt==201 -V | grep -E 'fraction|cumulative|jitter|delay since'
+    Fraction lost: 12 / 256
+    Cumulative number of packets lost: 381
+    Interarrival jitter: 480
+    Delay since last SR timestamp: 4096 (62 milliseconds)
+```
+
+== SDP 협상 실전: 무엇을 보고 무엇을 의심하나
+
+SIP나 WebRTC 문제의 상당수는 SDP 한 쌍(offer/answer)을 나란히 놓고 비교하면 풀린다. 다음은 WebRTC 오디오 offer의 핵심 줄이다.
+
+```text
+v=0
+o=- 4611731400430051336 2 IN IP4 127.0.0.1
+s=-
+t=0 0
+a=group:BUNDLE 0 1
+m=audio 9 UDP/TLS/RTP/SAVPF 111 63 9 0 8
+c=IN IP4 0.0.0.0
+a=mid:0
+a=ice-ufrag:Vh3p
+a=ice-pwd:7c1pMxB4qT0n1Lh8n6s9Qe2a
+a=fingerprint:sha-256 4A:1F:...:9C
+a=setup:actpass
+a=rtcp-mux
+a=rtpmap:111 opus/48000/2
+a=fmtp:111 minptime=10;useinbandfec=1
+a=extmap:1 urn:ietf:params:rtp-hdrext:ssrc-audio-level
+a=candidate:1 1 udp 2122260223 192.168.0.12 54400 typ host
+a=candidate:2 1 udp 1686052607 203.0.113.44 54400 typ srflx raddr 192.168.0.12 rport 54400
+```
+
+#table(
+  columns: (auto, 1fr),
+  [줄], [점검 포인트],
+  [`m=audio 9 ... 0.0.0.0`], [ICE를 쓰므로 m 줄의 포트·주소는 의미 없는 자리표시자. 실제 주소는 candidate 줄],
+  [PT 목록과 `rtpmap`], [answer가 고른 PT가 offer 목록 안에 있는지. 코덱 불일치는 "통화는 연결되는데 소리가 없음"의 원인],
+  [`a=setup`], [DTLS 역할(actpass/active/passive). 양쪽 모두 active면 DTLS 핸드셰이크 실패],
+  [`a=fingerprint`], [DTLS 인증서 해시. 시그널링이 변조되면 중간자 공격이 가능하므로 시그널링은 반드시 TLS로],
+  [`candidate ... typ`], [host / srflx(STUN) / relay(TURN). relay 후보가 없고 양쪽이 대칭 NAT면 연결 불가],
+  [`useinbandfec=1`], [Opus 인밴드 FEC 사용. 손실 많은 무선망에서 체감 품질 개선],
+)
+
+SIP 환경에서는 SBC(Session Border Controller)가 SDP의 `c=` 줄과 포트를 자기 주소로 다시 쓰는 *미디어 앵커링* 을 한다. "한쪽만 들리는(one-way audio)" 장애의 1순위 원인은 사설 주소가 `c=` 에 그대로 남아 상대가 미디어를 엉뚱한 곳으로 보내는 것이다. 다음 순위는 방화벽의 SIP ALG가 SDP를 *잘못* 고치는 경우로, SBC가 있는 망에서는 ALG를 끄는 것이 일반적인 권고다.
+
+== 실시간 미디어 트러블슈팅 흐름
+
++ *시그널링 성공 여부*: SIP라면 INVITE → 180/183 → 200 OK → ACK가 완결되었는지. WebRTC라면 offer/answer 교환과 ICE 상태(`checking` → `connected`).
++ *ICE 후보 쌍*: 브라우저의 `chrome://webrtc-internals` 또는 `getStats()` 의 `candidate-pair` 에서 선택된 쌍의 유형. relay로만 붙는다면 UDP가 막혀 TURN/TCP·TLS(443)로 우회 중일 수 있고, 지연이 늘어난다.
++ *방향별 패킷 수*: `inbound-rtp.packetsReceived` 와 상대의 `outbound-rtp.packetsSent` 비교. 한쪽이 0이면 one-way audio.
++ *손실과 지터*: `packetsLost`, `jitter`(초 단위로 환산된 값), `jitterBufferDelay / jitterBufferEmittedCount` 로 평균 버퍼 지연.
++ *망 구간 분리*: 단말 Wi-Fi(재전송·혼잡), 액세스망, 기업 경계(QoS 재표시, 방화벽 세션 타임아웃 30초 미만 여부), 클라우드 미디어 서버.
++ *서버 측*: `nstat UdpRcvbufErrors`, 미디어 서버의 CPU(트랜스코딩), 네트워크 큐 드롭(`tc -s qdisc`).
+
+```text
+# 예시 출력 — getStats() 요약(JSON 일부)
+{ "type": "inbound-rtp", "kind": "audio", "packetsReceived": 14872,
+  "packetsLost": 412, "jitter": 0.031, "jitterBufferDelay": 1187.4,
+  "jitterBufferEmittedCount": 14400, "concealedSamples": 52800 }
+```
+
+위 값에서 손실률은 412 / (14,872 + 412) ≈ 2.7%, 평균 지터 버퍼 지연은 1,187.4 / 14,400 ≈ 82 ms다. `concealedSamples` 52,800은 48 kHz 기준 1.1초 분량을 손실 은닉(PLC)으로 메웠다는 뜻이다. 2–3% 손실은 Opus FEC와 PLC로 대부분 가려지지만, 손실이 버스트로 몰리면 같은 평균에서도 체감 품질이 크게 떨어진다. 평균 손실률보다 *연속 손실 길이* 를 함께 보아야 하는 이유다.
 
 == 사례 연구: 재택근무 영상회의 품질 저하
 

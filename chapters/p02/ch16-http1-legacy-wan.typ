@@ -297,6 +297,119 @@ E1 0/0/0 is up.
 
 #fig("/figures/p02/ch16-smuggle.svg", [요청 스머글링의 개념: 프록시와 백엔드의 메시지 경계 해석 차이])
 
+== RFC 9112가 정한 파싱 규칙
+
+요청 스머글링(앞의 보안 상자)은 결국 *파서마다 다른 관용* 에서 생긴다. RFC 9112는 RFC 7230보다 훨씬 단호하게 "애매하면 거부하라"는 쪽으로 규칙을 정리했다. 프록시·게이트웨이를 만들거나 고르는 사람이 점검해야 할 항목은 다음과 같다.
+
+#table(
+  columns: (auto, 1fr),
+  [입력], [RFC 9112의 요구],
+  [`Transfer-Encoding` 과 `Content-Length` 동시 존재], [TE가 우선. 서버는 요청을 거부하거나 CL을 무시하고, *중개자는 전달 전에 CL을 제거* 해야 하며 그 연결은 처리 후 닫아야 함],
+  [서로 다른 값의 `Content-Length` 여러 개], [메시지 프레이밍 오류 → 400 Bad Request(프록시라면 502)],
+  [헤더 이름과 콜론 사이의 공백 (`Host : a`)], [서버는 400으로 거부, 프록시는 전달 전에 제거],
+  [줄 접기(obs-fold, 줄 시작의 공백으로 이어지는 헤더)], [거부(400)하거나 공백 하나로 바꿔서 처리. 새로 생성 금지],
+  [맨 LF(CR 없는 줄바꿈)], [수신자는 허용할 *수도* 있으나 중개자 간 해석 차이의 원천. 일관된 처리 필요],
+  [`chunked` 가 마지막 인코딩이 아님], [요청이라면 400. 길이를 알 수 없기 때문],
+  [청크 확장(`;name=value`)], [이해하지 못하면 무시. 단 길이 제한 필요 — 무제한 확장은 자원 고갈 공격 경로],
+)
+
+```text
+# 예시 — 위험한 요청: 앞단은 CL, 뒷단은 TE를 따르는 경우 스머글링
+POST /search HTTP/1.1
+Host: shop.example
+Content-Length: 44
+Transfer-Encoding: chunked
+
+0
+
+GET /admin HTTP/1.1
+Host: shop.example
+
+```
+
+이 요청을 앞단 프록시가 `Content-Length: 44` 로 해석하면 아래 GET까지 하나의 본문으로 보고 그대로 넘긴다. 뒷단 서버가 chunked로 해석하면 `0` 청크에서 첫 요청이 끝나고, 남은 `GET /admin` 이 *다음 요청* 으로 큐에 남아 다른 사용자의 연결에 섞인다. RFC 9112를 따르는 앞단이라면 TE를 우선해 CL을 지우고 연결을 닫았을 것이다. HAProxy·nginx·Envoy 등의 최신 버전은 이런 메시지를 기본적으로 거부하지만, 오래된 WAF·캐시 어플라이언스가 중간에 끼면 이 보장이 깨진다. *가장 엄격한 파서가 가장 앞에 오도록* 배치하고, 가능하면 백엔드 구간도 HTTP/2로 바꾸는 것이 근본 대책이다.
+
+== 타임아웃 계층과 502·504 진단
+
+리버스 프록시가 내는 오류 코드는 *어느 구간의 무엇이 실패했는지* 를 꽤 정확히 알려 준다.
+
+#table(
+  columns: (auto, 1fr, 1fr),
+  [코드], [프록시가 본 상황], [흔한 원인],
+  [502 Bad Gateway], [백엔드가 연결을 거부·리셋했거나 잘못된 응답을 보냄], [백엔드가 keepalive 연결을 먼저 닫음(타임아웃 역전), 프로세스 재시작, 헤더 크기 초과],
+  [503 Service Unavailable], [보낼 백엔드가 없음], [헬스 체크 전부 실패, 연결 수 한도(maxconn) 도달],
+  [504 Gateway Timeout], [백엔드가 시간 안에 응답하지 않음], [느린 쿼리, 백엔드 큐 적체, 프록시 read 타임아웃이 비즈니스 처리 시간보다 짧음],
+  [499 (nginx 고유)], [클라이언트가 먼저 끊음], [클라이언트·앞단 LB 타임아웃이 백엔드 처리보다 짧음],
+)
+
+가장 흔한 간헐적 502는 *유휴 타임아웃의 역전* 이다. 프록시는 백엔드 연결을 풀에 60초 보관하는데 백엔드(예: Node.js 기본 keepAliveTimeout 5초)가 5초 만에 닫으면, 그 사이에 프록시가 재사용하려던 연결에 요청을 쓰는 순간 RST가 돌아온다. 원칙은 *바깥쪽(클라이언트 가까운 쪽)일수록 유휴 타임아웃을 짧게, 안쪽일수록 길게* 다.
+
+```text
+# HAProxy — 타임아웃 계층과 상세 로그
+defaults
+  mode http
+  timeout connect        3s
+  timeout client         30s
+  timeout server         30s
+  timeout http-keep-alive 10s      # 클라이언트 쪽 유휴
+  option http-server-close         # 또는 기본(keep-alive) + 백엔드 유휴 < 백엔드 서버 설정
+  option httplog
+backend api
+  http-reuse safe
+  server a1 10.60.1.11:8080 check inter 2s fall 3 rise 2
+
+# 예시 출력 — 로그 한 줄의 타이머 필드  TR/Tw/Tc/Tr/Ta 와 종료 상태
+10.1.2.3:51514 [24/Nov/2026:10:21:07.112] fe_https~ api/a1 0/0/1/-1/30002 504 194 - - sH-- ...
+```
+
+HAProxy 로그의 `0/0/1/-1/30002` 는 요청 수신 0 ms, 큐 대기 0 ms, 백엔드 연결 1 ms, *백엔드 응답 −1(받지 못함)*, 전체 30,002 ms다. 종료 상태 `sH` 는 서버 측(s) 타임아웃이 헤더 수신 단계(H)에서 났다는 뜻이다. 이 네 글자 코드만으로 "연결은 됐는데 백엔드가 30초 동안 응답 헤더를 보내지 않았다"는 진단이 끝난다. nginx는 `$upstream_connect_time`, `$upstream_header_time`, `$upstream_response_time` 을 로그 형식에 추가하면 같은 정보를 얻는다.
+
+== 레거시 WAN을 숫자로 이해하기
+
+=== 회선 속도와 오버헤드 계산
+
+레거시 회선은 *계약 속도와 실제 IP 처리량이 다르다*. 전환 사업에서 "같은 속도의 이더넷 회선으로 바꾸면 된다"는 판단이 틀리는 지점이 여기다.
+
+#table(
+  columns: (auto, 1fr, auto),
+  [회선], [구조], [IP에 쓸 수 있는 대역],
+  [T1 (북미)], [24 × 64 kbps 타임슬롯 + 8 kbps 프레이밍 = 1.544 Mbps], [1.536 Mbps],
+  [E1 (국제·국내)], [32 × 64 kbps = 2.048 Mbps, 슬롯 0은 프레이밍, 16은 보통 신호용], [1.984 Mbps(31슬롯) 또는 1.920 Mbps(30슬롯)],
+  [STM-1], [155.52 Mbps 중 섹션·경로 오버헤드 제외 VC-4 페이로드], [약 149.76 Mbps],
+  [ATM over STM-1], [VC-4 페이로드를 53바이트 셀(헤더 5)로 분할], [약 135.6 Mbps (셀 세금 약 9.4%)],
+)
+
+ATM의 *셀 세금(cell tax)* 은 평균값보다 나쁠 때가 많다. AAL5는 IP 패킷 끝에 8바이트 트레일러를 붙이고 48바이트 배수로 패딩한다. 40바이트 TCP ACK은 트레일러를 붙이면 48바이트로 셀 1개에 들어가지만, 64바이트 패킷은 72바이트가 되어 *셀 2개(106바이트)* 가 필요하다. 패킷 크기에 따라 실효 효율이 60%대까지 떨어지는 이유이며, ADSL 시절 VoIP 패킷의 대역폭 계산이 복잡했던 이유이기도 하다.
+
+=== 전용회선 장애의 언어: 알람과 루프백
+
+TDM 회선의 장애 대응은 IP와 다른 용어를 쓴다. 통신사와 통화할 때 이 용어를 알면 원인 구간을 훨씬 빨리 좁힐 수 있다.
+
+#table(
+  columns: (auto, 1fr),
+  [알람·시험], [의미],
+  [LOS (Loss of Signal)], [수신 신호 자체가 없음 — 광·동선 단선, 커넥터],
+  [LOF (Loss of Frame)], [신호는 있으나 프레임 동기 실패 — 프레이밍 설정 불일치(E1 CRC4 vs non-CRC4 등)],
+  [AIS (Alarm Indication Signal, 전부 1)], [*상류* 장비가 장애를 감지하고 하류에 알림 — 내 구간이 아니라 그 앞이 문제],
+  [RDI / RAI (Remote Defect/Alarm Indication)], [상대 측이 *내 신호* 를 못 받고 있다고 알림 — 내 송신 방향 점검],
+  [슬립·CRC 오류 증가], [클록 소스 불일치. 양쪽 모두 internal clock이거나 둘 다 line clock],
+  [루프백(local / line / remote)], [구간별로 신호를 되돌려 BERT(비트 오류율 시험)로 어느 구간이 깨졌는지 분리],
+)
+
+```text
+! IOS 계열 — E1 컨트롤러 상태 (예시 출력)
+R1# show controllers e1 0/1/0
+E1 0/1/0 is up.
+  Applique type is Channelized E1 - balanced
+  No alarms detected.
+  Framing is CRC4, Line Code is HDB3, Clock Source is Line.
+  Data in current interval (412 seconds elapsed):
+     0 Line Code Violations, 0 Path Code Violations
+     3 Slip Secs, 0 Fr Loss Secs, 0 Line Err Secs, 0 Degraded Mins
+```
+
+`Slip Secs` 가 계속 늘면 클록 문제다. 통신사망이 클록을 주는 구성이라면 CPE는 `clock source line` 이어야 하며, 백투백 랩처럼 양쪽 모두 CPE일 때만 한쪽을 `internal` 로 둔다. 레거시 회선을 이더넷으로 바꾼 뒤에도 이 경험은 유효하다. 이더넷 회선에도 CFM(IEEE 802.1ag)과 Y.1731로 루프백·지연 측정을 하며, 개념은 TDM 시절의 루프백·BERT와 같다.
+
 == 사례 연구: 프록시 교체 후의 간헐적 502
 
 한 서비스가 로드밸런서 제품을 교체한 뒤 전체 요청의 0.1% 정도에서 502 오류가 발생했다. 백엔드 로그에는 해당 요청이 아예 없었다. 로드밸런서 로그를 보니 502가 난 요청은 모두 *재사용된 백엔드 연결* 의 첫 요청이었다. 새 로드밸런서의 백엔드 유휴 타임아웃은 60초, 백엔드 애플리케이션 서버(Node.js 계열)의 keepalive 타임아웃은 5초였다. 백엔드가 5초 유휴 후 연결을 닫는 FIN이 도착하기 직전에 로드밸런서가 그 연결로 요청을 보내 RST를 받은 것이다(12장의 경쟁 상태).
