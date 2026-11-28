@@ -30,7 +30,7 @@
   #v(1fr)
   #text(14pt, weight: 800)[The Network — 네트워크 바이블]
   #v(3mm)
-  저자: neuralfoundry-coder \
+  저자: neuralfoundry-coder #text(8.5pt, fill: gray.darken(20%))[(YATAV CPO)] \
   소스·예제 코드·정오표: #link("https://github.com/neuralfoundry-coder/TheNetwork")[https://github.com/neuralfoundry-coder/TheNetwork] \
   조판: Typst · 본문 서체: Pretendard (SIL Open Font License) \
   표지·도식: 저자 제작 벡터 그래픽
