@@ -34,6 +34,8 @@
   소스·예제 코드·정오표: #link("https://github.com/neuralfoundry-coder/TheNetwork")[https://github.com/neuralfoundry-coder/TheNetwork] \
   조판: Typst · 본문 서체: Pretendard (SIL Open Font License) \
   표지·도식: 저자 제작 벡터 그래픽
+  #v(6mm)
+  #text(9pt)[© 2026 neuralfoundry-coder. 본문·도식은 CC BY-NC-SA 4.0, 예제 코드는 PolyForm Noncommercial 1.0.0 라이선스를 따릅니다. 개인 학습·연구·교육 등 비상업적 이용은 출처를 밝히면 자유이며, 상업적 이용은 금지됩니다. 상업적 이용 허락은 저자에게 문의하십시오.]
   #v(20mm)
 ]
 
