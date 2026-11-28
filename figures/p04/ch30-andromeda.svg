@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker></defs>
+<rect x="20" y="20" width="160" height="50" rx="6" fill="#1f5fa8"/><text x="100" y="50" fill="#fff" text-anchor="middle" font-weight="700">VM</text>
+<rect x="20" y="110" width="250" height="70" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="145" y="135" text-anchor="middle" font-weight="700">호스트 Fast Path (OS 바이패스)</text><text x="145" y="155" text-anchor="middle" font-size="11">플로 캐시 적중 → 캡슐화·전송</text>
+<rect x="330" y="110" width="140" height="70" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="400" y="140" text-anchor="middle" font-weight="700">Coprocessor</text><text x="400" y="158" text-anchor="middle" font-size="11">암호화 등 무거운 일</text>
+<rect x="330" y="220" width="290" height="60" rx="6" fill="#2a7d4f"/><text x="475" y="245" fill="#fff" text-anchor="middle" font-weight="700">Hoverboard 게이트웨이</text><text x="475" y="265" fill="#fff" text-anchor="middle" font-size="11">규칙이 아직 없는 롱테일 플로 처리</text>
+<rect x="20" y="220" width="250" height="60" rx="6" fill="#b3261e"/><text x="145" y="245" fill="#fff" text-anchor="middle" font-weight="700">대상 VM 호스트 (직접 경로)</text><text x="145" y="265" fill="#fff" text-anchor="middle" font-size="11">컨트롤러가 내려준 offload 플로</text>
+<rect x="470" y="20" width="150" height="50" rx="6" fill="#1f5fa8"/><text x="545" y="42" fill="#fff" text-anchor="middle" font-weight="700">컨트롤 플레인</text><text x="545" y="60" fill="#fff" text-anchor="middle" font-size="11">VM·플로 상태 배포</text>
+<g stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#a)"><line x1="100" y1="70" x2="100" y2="108"/><line x1="270" y1="145" x2="328" y2="145"/><line x1="100" y1="180" x2="100" y2="218"/><line x1="545" y1="70" x2="420" y2="108"/></g>
+<g stroke="#2a7d4f" stroke-width="1.6" marker-end="url(#g)"><path d="M230,180 L400,218" fill="none"/><path d="M560,218 L580,72" fill="none" stroke-dasharray="4 3"/></g>
+<text x="600" y="150" font-size="11" text-anchor="end">사용량 보고</text>
+</svg>

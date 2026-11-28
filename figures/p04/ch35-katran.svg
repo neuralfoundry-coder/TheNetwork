@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <rect x="10" y="100" width="100" height="44" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="60" y="127" text-anchor="middle">클라이언트</text>
+  <rect x="150" y="100" width="100" height="44" rx="6" fill="#fff" stroke="#888"/><text x="200" y="120" text-anchor="middle">ToR 라우터</text><text x="200" y="136" text-anchor="middle" font-size="11">ECMP (BGP VIP)</text>
+  <rect x="290" y="30" width="140" height="190" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="360" y="50" text-anchor="middle" font-weight="700" fill="#1f5fa8">Katran L4LB 노드들</text>
+  <rect x="305" y="65" width="110" height="30" rx="4" fill="#1f5fa8"/><text x="360" y="85" text-anchor="middle" fill="#fff">XDP: VIP 조회</text>
+  <rect x="305" y="105" width="110" height="30" rx="4" fill="#1f5fa8"/><text x="360" y="125" text-anchor="middle" fill="#fff">Maglev 해시</text>
+  <rect x="305" y="145" width="110" height="30" rx="4" fill="#1f5fa8"/><text x="360" y="165" text-anchor="middle" fill="#fff">IPIP 캡슐화·TX</text>
+  <rect x="470" y="40" width="160" height="40" rx="6" fill="#2a7d4f"/><text x="550" y="65" text-anchor="middle" fill="#fff">백엔드 1 (L7 프록시)</text>
+  <rect x="470" y="100" width="160" height="40" rx="6" fill="#2a7d4f"/><text x="550" y="125" text-anchor="middle" fill="#fff">백엔드 2</text>
+  <rect x="470" y="160" width="160" height="40" rx="6" fill="#2a7d4f"/><text x="550" y="185" text-anchor="middle" fill="#fff">백엔드 N</text>
+  <g stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#a)"><line x1="110" y1="122" x2="148" y2="122"/><line x1="250" y1="122" x2="288" y2="122"/><line x1="430" y1="160" x2="468" y2="120"/></g>
+  <path d="M470,200 C380,250 120,250 60,146" fill="none" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="300" y="250" text-anchor="middle" fill="#b3261e">응답은 DSR: 로드밸런서를 거치지 않고 클라이언트로 직접</text>
+</svg>

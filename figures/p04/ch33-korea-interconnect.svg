@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker></defs>
+  <text x="320" y="24" text-anchor="middle" font-weight="700" fill="#1f5fa8" font-size="13">2016 상호접속고시: 계위 1 사업자 간 '발신자 종량 정산'</text>
+  <g fill="#1f5fa8"><rect x="60" y="60" width="140" height="44" rx="6"/><rect x="250" y="60" width="140" height="44" rx="6"/><rect x="440" y="60" width="140" height="44" rx="6"/></g>
+  <g fill="#fff" text-anchor="middle"><text x="130" y="87">KT (AS4766)</text><text x="320" y="87">SKB (AS9318)</text><text x="510" y="87">LG U+ (AS3786)</text></g>
+  <g stroke="#b3261e" stroke-width="1.6" marker-end="url(#k)"><line x1="200" y1="76" x2="248" y2="76"/><line x1="390" y1="76" x2="438" y2="76"/></g>
+  <text x="225" y="125" text-anchor="middle" fill="#b3261e" font-size="11">더 많이 보낸 쪽이 지불</text>
+  <rect x="230" y="170" width="180" height="40" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="320" y="195" text-anchor="middle" fill="#1f5fa8">KT 망 안의 CDN 캐시</text>
+  <line x1="190" y1="104" x2="250" y2="170" stroke="#333"/>
+  <path d="M410,190 C470,190 500,140 500,106" fill="none" stroke="#b3261e" stroke-width="1.6" marker-end="url(#k)"/>
+  <text x="530" y="150" fill="#b3261e" font-size="11">캐시 트래픽이 타사로</text>
+  <text x="530" y="165" fill="#b3261e" font-size="11">'발신' → KT가 정산 부담</text>
+  <rect x="40" y="245" width="560" height="70" rx="8" fill="#fff" stroke="#2a7d4f"/>
+  <text x="56" y="268" fill="#2a7d4f" font-weight="700">결과(관찰된 부작용)</text>
+  <text x="56" y="288" fill="#333" font-size="11">· 캐시 유치 망사업자가 정산 비용을 떠안아 해외 CP 캐시를 국내에 두기 어려워짐</text>
+  <text x="56" y="305" fill="#333" font-size="11">· 2016–17 Facebook 경로 변경 사건, 국내 트랜짓·IX 단가 상승 논쟁으로 이어짐</text>
+</svg>

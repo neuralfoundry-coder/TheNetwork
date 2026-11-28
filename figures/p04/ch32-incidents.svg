@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" font-family="Pretendard, sans-serif" font-size="12">
+<line x1="40" y1="110" x2="630" y2="110" stroke="#1f5fa8" stroke-width="3"/>
+<g fill="#b3261e"><circle cx="80" cy="110" r="7"/><circle cx="200" cy="110" r="7"/><circle cx="320" cy="110" r="7"/><circle cx="420" cy="110" r="7"/><circle cx="520" cy="110" r="7"/><circle cx="610" cy="110" r="7"/></g>
+<g text-anchor="middle" font-size="11">
+<text x="80" y="90" font-weight="700">2023.2</text><text x="80" y="140">대만 마쭈</text><text x="80" y="156">TMSC-2·3 절단</text><text x="80" y="172">약 50일 고립</text>
+<text x="200" y="90" font-weight="700">2024.2</text><text x="200" y="140">홍해 Rubymar 닻</text><text x="200" y="156">AAE-1·Seacom·EIG</text>
+<text x="320" y="90" font-weight="700">2024.11</text><text x="320" y="140">발트해 BCS·C-Lion1</text><text x="320" y="156">닻 끌림 의혹</text>
+<text x="420" y="90" font-weight="700">2024.12</text><text x="420" y="140">Estlink 2 + 통신선</text><text x="420" y="156">Eagle S 억류</text>
+<text x="520" y="90" font-weight="700">2025.1~2</text><text x="520" y="140">대만 주변 손상</text><text x="520" y="156">선장 기소·판결</text>
+<text x="610" y="90" font-weight="700">2025.9</text><text x="610" y="140">홍해 제다 인근</text><text x="610" y="156">SMW4·IMEWE</text></g>
+<text x="330" y="30" text-anchor="middle" font-weight="700" fill="#1f5fa8" font-size="13">공개 보도된 주요 해저케이블 손상 사건</text>
+<text x="330" y="210" text-anchor="middle" fill="#2a7d4f">공통점: 고의성 입증은 어렵고, 복구는 수리선·허가 확보 속도가 좌우</text>
+</svg>

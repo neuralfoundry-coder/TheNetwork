@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Pretendard, sans-serif" font-size="12">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+<rect x="220" y="10" width="200" height="50" rx="6" fill="#1f5fa8"/><text x="320" y="32" fill="#fff" text-anchor="middle" font-weight="700">중앙 TE 컨트롤러</text><text x="320" y="49" fill="#fff" text-anchor="middle" font-size="11">수요 행렬 + 토폴로지 → 경로·비율</text>
+<rect x="20" y="10" width="160" height="50" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="100" y="32" text-anchor="middle">서비스 브로커</text><text x="100" y="49" text-anchor="middle" font-size="11">수요 보고·할당 (SWAN)</text>
+<rect x="460" y="10" width="160" height="50" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="540" y="32" text-anchor="middle">Open/R</text><text x="540" y="49" text-anchor="middle" font-size="11">링크 상태 수집 (EBB)</text>
+<line x1="180" y1="35" x2="218" y2="35" stroke="#1f5fa8" stroke-width="2" marker-end="url(#a)"/><line x1="460" y1="35" x2="422" y2="35" stroke="#1f5fa8" stroke-width="2" marker-end="url(#a)"/>
+<g fill="#2a7d4f"><circle cx="90" cy="200" r="28"/><circle cx="250" cy="130" r="28"/><circle cx="250" cy="260" r="28"/><circle cx="420" cy="130" r="28"/><circle cx="420" cy="260" r="28"/><circle cx="570" cy="200" r="28"/></g>
+<g fill="#fff" text-anchor="middle" font-size="11"><text x="90" y="204">DC-A</text><text x="250" y="134">R1</text><text x="250" y="264">R2</text><text x="420" y="134">R3</text><text x="420" y="264">R4</text><text x="570" y="204">DC-B</text></g>
+<g stroke="#999" stroke-width="2"><line x1="115" y1="188" x2="225" y2="140"/><line x1="115" y1="212" x2="225" y2="250"/><line x1="278" y1="130" x2="392" y2="130"/><line x1="278" y1="260" x2="392" y2="260"/><line x1="250" y1="158" x2="250" y2="232"/><line x1="420" y1="158" x2="420" y2="232"/><line x1="448" y1="140" x2="545" y2="188"/><line x1="448" y1="250" x2="545" y2="212"/></g>
+<path d="M118,182 L250,110 L420,110 L548,180" fill="none" stroke="#1f5fa8" stroke-width="2.5" stroke-dasharray="6 3" marker-end="url(#a)"/><text x="335" y="102" text-anchor="middle" fill="#1f5fa8" font-size="11">LSP 1: 60% (대화형 우선)</text>
+<path d="M118,220 L250,285 L420,285 L548,222" fill="none" stroke="#b3261e" stroke-width="2.5" stroke-dasharray="6 3" marker-end="url(#a)"/><text x="335" y="298" text-anchor="middle" fill="#b3261e" font-size="11">LSP 2: 40% (탄력·백그라운드)</text>
+<line x1="320" y1="60" x2="320" y2="95" stroke="#1f5fa8" stroke-dasharray="3 3" marker-end="url(#a)"/>
+</svg>

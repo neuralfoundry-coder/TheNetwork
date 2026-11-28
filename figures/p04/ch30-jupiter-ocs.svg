@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="Pretendard, sans-serif" font-size="12">
+<text x="160" y="22" text-anchor="middle" font-weight="700" font-size="13">(a) 2015: Clos + 스파인</text>
+<text x="480" y="22" text-anchor="middle" font-weight="700" font-size="13">(b) 2022: OCS 직접 연결</text>
+<g fill="#1f5fa8"><rect x="40" y="40" width="60" height="30" rx="4"/><rect x="130" y="40" width="60" height="30" rx="4"/><rect x="220" y="40" width="60" height="30" rx="4"/></g>
+<g fill="#fff" text-anchor="middle"><text x="70" y="60">Spine</text><text x="160" y="60">Spine</text><text x="250" y="60">Spine</text></g>
+<g fill="#eef4fb" stroke="#1f5fa8"><rect x="30" y="200" width="70" height="40" rx="4"/><rect x="125" y="200" width="70" height="40" rx="4"/><rect x="220" y="200" width="70" height="40" rx="4"/>
+<rect x="350" y="200" width="70" height="40" rx="4"/><rect x="445" y="200" width="70" height="40" rx="4"/><rect x="540" y="200" width="70" height="40" rx="4"/></g>
+<g text-anchor="middle"><text x="65" y="224">Agg 블록</text><text x="160" y="224">Agg 블록</text><text x="255" y="224">Agg 블록</text><text x="385" y="224">Agg 블록</text><text x="480" y="224">Agg 블록</text><text x="575" y="224">Agg 블록</text></g>
+<g stroke="#1f5fa8" stroke-width="1.2"><line x1="65" y1="200" x2="70" y2="70"/><line x1="65" y1="200" x2="160" y2="70"/><line x1="65" y1="200" x2="250" y2="70"/><line x1="160" y1="200" x2="70" y2="70"/><line x1="160" y1="200" x2="160" y2="70"/><line x1="160" y1="200" x2="250" y2="70"/><line x1="255" y1="200" x2="70" y2="70"/><line x1="255" y1="200" x2="160" y2="70"/><line x1="255" y1="200" x2="250" y2="70"/></g>
+<rect x="390" y="60" width="180" height="60" rx="6" fill="#2a7d4f"/><text x="480" y="85" fill="#fff" text-anchor="middle" font-weight="700">OCS 계층 (Palomar)</text><text x="480" y="104" fill="#fff" text-anchor="middle" font-size="11">MEMS 거울, 패킷 처리 없음</text>
+<g stroke="#2a7d4f" stroke-width="1.4"><line x1="385" y1="200" x2="430" y2="120"/><line x1="480" y1="200" x2="480" y2="120"/><line x1="575" y1="200" x2="530" y2="120"/></g>
+<g stroke="#b3261e" stroke-width="2.2" fill="none" stroke-dasharray="5 3"><path d="M385,240 Q432,280 480,240"/><path d="M480,240 Q527,280 575,240"/><path d="M385,240 Q480,310 575,240"/></g>
+<text x="480" y="325" text-anchor="middle" fill="#b3261e" font-size="11">논리 토폴로지: 블록 간 직접 메시, 트래픽에 맞춰 재구성</text>
+<text x="160" y="270" text-anchor="middle" font-size="11">모든 블록 간 트래픽이 스파인을 경유</text>
+<text x="160" y="288" text-anchor="middle" font-size="11">스파인은 최신 세대로 동시 교체해야 함</text>
+</svg>

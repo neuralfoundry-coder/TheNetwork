@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="Pretendard, sans-serif" font-size="12">
+<rect x="0" y="0" width="680" height="300" fill="#fff"/>
+<rect x="0" y="150" width="680" height="150" fill="#eef4fb"/>
+<text x="340" y="290" text-anchor="middle" fill="#1f5fa8">바다 (wet plant)</text>
+<g fill="#1f5fa8"><rect x="10" y="40" width="130" height="90" rx="6"/><rect x="540" y="40" width="130" height="90" rx="6"/></g>
+<g fill="#fff" text-anchor="middle"><text x="75" y="62" font-weight="700">육양국 A (dry plant)</text><text x="75" y="84">SLTE · 트랜스폰더</text><text x="75" y="102">PFE (+수 kV)</text><text x="75" y="120">NMS · ROADM</text>
+<text x="605" y="62" font-weight="700">육양국 B (dry plant)</text><text x="605" y="84">SLTE · 트랜스폰더</text><text x="605" y="102">PFE (−수 kV)</text><text x="605" y="120">NMS · ROADM</text></g>
+<text x="20" y="25" fill="#333">POP·데이터센터 ↔ 백홀</text><text x="560" y="25" fill="#333">백홀 ↔ POP·데이터센터</text>
+<path d="M140 110 L170 110 L200 200 L480 200 L510 110 L540 110" fill="none" stroke="#333" stroke-width="3"/>
+<rect x="160" y="140" width="40" height="14" fill="#2a7d4f"/><text x="150" y="172" fill="#2a7d4f" font-size="11">비치 맨홀</text>
+<g fill="#b3261e"><circle cx="250" cy="200" r="7"/><circle cx="320" cy="200" r="7"/><circle cx="390" cy="200" r="7"/><circle cx="450" cy="200" r="7"/></g>
+<text x="350" y="225" text-anchor="middle" fill="#b3261e">중계기(EDFA) 50~100 km 간격, 정전류 급전</text>
+<rect x="300" y="235" width="60" height="16" fill="#2a7d4f"/><text x="370" y="248" fill="#2a7d4f" font-size="11">BU(분기 장치)·ROADM-BU</text>
+<path d="M330 235 L330 207" stroke="#2a7d4f" stroke-width="2"/>
+<text x="340" y="190" text-anchor="middle" fill="#333">해저 케이블: 광섬유 쌍(FP) 수~24 + 구리 급전 도체</text>
+</svg>

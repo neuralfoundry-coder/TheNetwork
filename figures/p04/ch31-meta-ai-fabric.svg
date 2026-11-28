@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Pretendard, sans-serif" font-size="12">
+<text x="320" y="22" text-anchor="middle" font-weight="700" fill="#1f5fa8">Meta AI Zone: 2단 Clos (RTSW–CTSW) + ATSW로 존 간 연결</text>
+<g fill="#b3261e"><rect x="120" y="40" width="120" height="34" rx="5"/><rect x="400" y="40" width="120" height="34" rx="5"/></g>
+<g fill="#fff" text-anchor="middle"><text x="180" y="62">ATSW (존 간)</text><text x="460" y="62">ATSW (존 간)</text></g>
+<g fill="#1f5fa8"><rect x="40" y="120" width="110" height="34" rx="5"/><rect x="190" y="120" width="110" height="34" rx="5"/><rect x="340" y="120" width="110" height="34" rx="5"/><rect x="490" y="120" width="110" height="34" rx="5"/></g>
+<g fill="#fff" text-anchor="middle"><text x="95" y="142">CTSW</text><text x="245" y="142">CTSW</text><text x="395" y="142">CTSW</text><text x="545" y="142">CTSW</text></g>
+<g stroke="#999"><line x1="180" y1="74" x2="95" y2="120"/><line x1="180" y1="74" x2="245" y2="120"/><line x1="180" y1="74" x2="395" y2="120"/><line x1="180" y1="74" x2="545" y2="120"/><line x1="460" y1="74" x2="95" y2="120"/><line x1="460" y1="74" x2="245" y2="120"/><line x1="460" y1="74" x2="395" y2="120"/><line x1="460" y1="74" x2="545" y2="120"/></g>
+<g fill="#2a7d4f"><rect x="40" y="210" width="110" height="34" rx="5"/><rect x="190" y="210" width="110" height="34" rx="5"/><rect x="340" y="210" width="110" height="34" rx="5"/><rect x="490" y="210" width="110" height="34" rx="5"/></g>
+<g fill="#fff" text-anchor="middle"><text x="95" y="232">RTSW (랙)</text><text x="245" y="232">RTSW</text><text x="395" y="232">RTSW</text><text x="545" y="232">RTSW</text></g>
+<g stroke="#1f5fa8" stroke-width="1.4"><line x1="95" y1="154" x2="95" y2="210"/><line x1="95" y1="154" x2="245" y2="210"/><line x1="95" y1="154" x2="395" y2="210"/><line x1="95" y1="154" x2="545" y2="210"/><line x1="245" y1="154" x2="95" y2="210"/><line x1="245" y1="154" x2="545" y2="210"/><line x1="395" y1="154" x2="95" y2="210"/><line x1="395" y1="154" x2="545" y2="210"/><line x1="545" y1="154" x2="95" y2="210"/><line x1="545" y1="154" x2="545" y2="210"/><line x1="245" y1="154" x2="245" y2="210"/><line x1="395" y1="154" x2="395" y2="210"/><line x1="245" y1="154" x2="395" y2="210"/><line x1="395" y1="154" x2="245" y2="210"/></g>
+<g fill="#eef4fb" stroke="#1f5fa8"><rect x="40" y="270" width="110" height="40" rx="4"/><rect x="190" y="270" width="110" height="40" rx="4"/><rect x="340" y="270" width="110" height="40" rx="4"/><rect x="490" y="270" width="110" height="40" rx="4"/></g>
+<g text-anchor="middle" font-size="11"><text x="95" y="294">GPU 서버 ×N</text><text x="245" y="294">GPU 서버 ×N</text><text x="395" y="294">GPU 서버 ×N</text><text x="545" y="294">GPU 서버 ×N</text></g>
+<g stroke="#2a7d4f" stroke-width="2"><line x1="95" y1="244" x2="95" y2="270"/><line x1="245" y1="244" x2="245" y2="270"/><line x1="395" y1="244" x2="395" y2="270"/><line x1="545" y1="244" x2="545" y2="270"/></g>
+<text x="320" y="340" text-anchor="middle" font-size="11" fill="#333">GPU당 400G RoCEv2 백엔드망 · 프론트엔드망과 물리 분리 · PFC + 수신자 주도 흐름제어 · QP 기반 E-ECMP</text>
+</svg>

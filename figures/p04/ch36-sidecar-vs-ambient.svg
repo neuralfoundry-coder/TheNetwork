@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <text x="170" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">사이드카 모드</text>
+  <text x="510" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#2a7d4f">앰비언트 모드</text>
+  <line x1="340" y1="10" x2="340" y2="350" stroke="#999" stroke-dasharray="4 4"/>
+  <rect x="20" y="40" width="300" height="130" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="30" y="58" fill="#1f5fa8">노드 A</text>
+  <rect x="35" y="70" width="120" height="85" rx="5" fill="#fff" stroke="#1f5fa8"/><text x="95" y="88" text-anchor="middle">Pod: frontend</text>
+  <rect x="45" y="98" width="45" height="40" fill="#1f5fa8" rx="3"/><text x="67" y="122" fill="#fff" text-anchor="middle" font-size="11">app</text>
+  <rect x="98" y="98" width="50" height="40" fill="#b3261e" rx="3"/><text x="123" y="122" fill="#fff" text-anchor="middle" font-size="11">Envoy</text>
+  <rect x="185" y="70" width="120" height="85" rx="5" fill="#fff" stroke="#1f5fa8"/><text x="245" y="88" text-anchor="middle">Pod: cart</text>
+  <rect x="195" y="98" width="45" height="40" fill="#1f5fa8" rx="3"/><text x="217" y="122" fill="#fff" text-anchor="middle" font-size="11">app</text>
+  <rect x="248" y="98" width="50" height="40" fill="#b3261e" rx="3"/><text x="273" y="122" fill="#fff" text-anchor="middle" font-size="11">Envoy</text>
+  <path d="M123,138 C150,175 240,175 273,140" fill="none" stroke="#1f5fa8" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="170" y="200" text-anchor="middle">파드마다 L4+L7 프록시 1개 (mTLS·라우팅·재시도)</text>
+  <text x="170" y="220" text-anchor="middle" font-size="11" fill="#555">비용: 파드 수 × (CPU+메모리), 업그레이드 = 파드 재시작</text>
+  <rect x="355" y="40" width="310" height="150" rx="6" fill="#eef4fb" stroke="#2a7d4f"/><text x="365" y="58" fill="#2a7d4f">노드 A</text>
+  <rect x="370" y="68" width="80" height="40" rx="4" fill="#fff" stroke="#2a7d4f"/><text x="410" y="93" text-anchor="middle">frontend</text>
+  <rect x="470" y="68" width="80" height="40" rx="4" fill="#fff" stroke="#2a7d4f"/><text x="510" y="93" text-anchor="middle">cart</text>
+  <rect x="370" y="135" width="280" height="40" rx="4" fill="#2a7d4f"/><text x="510" y="160" text-anchor="middle" fill="#fff">ztunnel (DaemonSet, Rust, L4 mTLS·HBONE)</text>
+  <line x1="410" y1="108" x2="410" y2="133" stroke="#2a7d4f" stroke-width="1.8" marker-end="url(#a)"/>
+  <rect x="440" y="230" width="150" height="44" rx="5" fill="#b3261e"/><text x="515" y="250" text-anchor="middle" fill="#fff">waypoint (Envoy)</text><text x="515" y="266" text-anchor="middle" fill="#fff" font-size="11">네임스페이스/서비스 단위 L7</text>
+  <path d="M600,175 C640,200 620,235 592,248" fill="none" stroke="#b3261e" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="510" y="300" text-anchor="middle">L4는 노드 공유, L7은 필요한 곳에만 선택적으로</text>
+  <text x="510" y="320" text-anchor="middle" font-size="11" fill="#555">HBONE = HTTP/2 CONNECT over mTLS, 포트 15008</text>
+</svg>
