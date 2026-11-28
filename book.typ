@@ -1,5 +1,6 @@
 #import "style/theme.typ": *
 #show: book.with(title: "The Network — 네트워크 바이블")
+#set document(author: "neuralfoundry-coder")
 
 // 표지 (원본 생성 벡터 아트: figures/cover/cover-art.svg, 외부 이미지·폰트 라이선스 문제 없음)
 #page(header: none, footer: none, margin: 0pt)[
@@ -16,8 +17,24 @@
     #text(11pt, fill: white)[고전에서 미래까지 · 글로벌 망 설계 · 국내 금융·기관 망 \ 네트워크 보안 · AI 보안 · Rust 실전]
   ]
   #place(bottom + left, dx: 18mm, dy: -18mm)[
+    #text(14pt, weight: 700, fill: white)[neuralfoundry-coder 지음]
+    #v(3mm)
     #text(9pt, fill: rgb("#a9c6ea"), tracking: 2pt)[CLASSIC · MODERN · FUTURE · SECURITY · AI · RUST]
+    #v(2mm)
+    #text(9pt, fill: rgb("#7fd4ff"))[github.com/neuralfoundry-coder/TheNetwork]
   ]
+]
+
+// 판권
+#page(header: none, footer: none)[
+  #v(1fr)
+  #text(14pt, weight: 800)[The Network — 네트워크 바이블]
+  #v(3mm)
+  저자: neuralfoundry-coder \
+  소스·예제 코드·정오표: #link("https://github.com/neuralfoundry-coder/TheNetwork")[https://github.com/neuralfoundry-coder/TheNetwork] \
+  조판: Typst · 본문 서체: Pretendard (SIL Open Font License) \
+  표지·도식: 저자 제작 벡터 그래픽
+  #v(20mm)
 ]
 
 #page(header: none, footer: none)[
