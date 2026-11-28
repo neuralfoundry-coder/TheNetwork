@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Pretendard, sans-serif" font-size="12">
+<rect width="760" height="300" fill="#fff"/>
+<text x="380" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">MPLS → SD-WAN 사이트 전환 단계 (참조 모델)</text>
+<g>
+<rect x="20" y="50" width="165" height="150" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="102" y="72" text-anchor="middle" font-weight="700" fill="#1f5fa8">① 현행</text>
+<text x="102" y="100" text-anchor="middle">CE 라우터</text><text x="102" y="118" text-anchor="middle">MPLS 단일/이중</text><text x="102" y="136" text-anchor="middle">기준선 2주+</text><text x="102" y="154" text-anchor="middle">(월말 피크 포함)</text>
+<rect x="205" y="50" width="165" height="150" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="287" y="72" text-anchor="middle" font-weight="700" fill="#1f5fa8">② 병행</text>
+<text x="287" y="100" text-anchor="middle">Edge 설치·ZTP</text><text x="287" y="118" text-anchor="middle">오버레이 우선</text><text x="287" y="136" text-anchor="middle">MPLS = 백업</text><text x="287" y="154" text-anchor="middle">페일오버 시험</text>
+<rect x="390" y="50" width="165" height="150" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="472" y="72" text-anchor="middle" font-weight="700" fill="#1f5fa8">③ 최적화</text>
+<text x="472" y="100" text-anchor="middle">브레이크아웃·SSE</text><text x="472" y="118" text-anchor="middle">SLA 클래스 적용</text><text x="472" y="136" text-anchor="middle">MPLS 대역 축소</text><text x="472" y="154" text-anchor="middle">T+14~90일 측정</text>
+<rect x="575" y="50" width="165" height="150" rx="6" fill="#eef4fb" stroke="#2a7d4f"/>
+<text x="657" y="72" text-anchor="middle" font-weight="700" fill="#2a7d4f">④ 정리</text>
+<text x="657" y="100" text-anchor="middle">MPLS 해지(근거 첨부)</text><text x="657" y="118" text-anchor="middle">구 장비 폐기</text><text x="657" y="136" text-anchor="middle">인벤토리 갱신</text><text x="657" y="154" text-anchor="middle">교훈 기록</text>
+</g>
+<g stroke="#1f5fa8" stroke-width="2" fill="#1f5fa8">
+<line x1="185" y1="125" x2="200" y2="125"/><polygon points="200,120 205,125 200,130"/>
+<line x1="370" y1="125" x2="385" y2="125"/><polygon points="385,120 390,125 385,130"/>
+<line x1="555" y1="125" x2="570" y2="125"/><polygon points="570,120 575,125 570,130"/>
+</g>
+<rect x="205" y="220" width="350" height="34" rx="4" fill="#fff" stroke="#b3261e" stroke-dasharray="5 3"/>
+<text x="380" y="242" text-anchor="middle" fill="#b3261e">롤백 기준 위반 시: 경로 우선순위를 MPLS로 원복 (②·③ 구간)</text>
+<text x="380" y="282" text-anchor="middle" font-size="11" fill="#444">각 단계 진입은 측정 지표(SLA·티켓·사용량)로 판단한다</text>
+</svg>

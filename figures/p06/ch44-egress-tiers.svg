@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="Pretendard, sans-serif" font-size="12">
+<rect width="760" height="420" fill="#fff"/>
+<text x="380" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">데이터 등급별 외부 연결 경로 (참조 모델)</text>
+<rect x="20" y="44" width="200" height="356" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="120" y="66" text-anchor="middle" font-weight="700" fill="#1f5fa8">내부 업무망</text>
+<rect x="36" y="84" width="168" height="54" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="120" y="106" text-anchor="middle">업무 단말 (일반 업무)</text><text x="120" y="124" text-anchor="middle" font-size="11">공개·내부 정보</text>
+<rect x="36" y="168" width="168" height="54" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="120" y="190" text-anchor="middle">분석·AI 업무 서버</text><text x="120" y="208" text-anchor="middle" font-size="11">가명정보</text>
+<rect x="36" y="252" width="168" height="54" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="120" y="274" text-anchor="middle">계정계·원장 연계</text><text x="120" y="292" text-anchor="middle" font-size="11">개인신용정보 원본</text>
+<rect x="36" y="330" width="168" height="54" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="120" y="352" text-anchor="middle">개발망 (분리 VRF)</text><text x="120" y="370" text-anchor="middle" font-size="11">테스트·가명 데이터</text>
+<rect x="290" y="44" width="180" height="356" rx="6" fill="#fff" stroke="#2a7d4f" stroke-dasharray="5 3"/>
+<text x="380" y="66" text-anchor="middle" font-weight="700" fill="#2a7d4f">중앙 egress 계층</text>
+<rect x="306" y="84" width="148" height="54" rx="4" fill="#fff" stroke="#2a7d4f"/><text x="380" y="106" text-anchor="middle">SaaS 게이트웨이</text><text x="380" y="124" text-anchor="middle" font-size="11">CASB · FQDN 허용목록</text>
+<rect x="306" y="168" width="148" height="54" rx="4" fill="#fff" stroke="#2a7d4f"/><text x="380" y="190" text-anchor="middle">AI 게이트웨이</text><text x="380" y="208" text-anchor="middle" font-size="11">DLP · 가명검사 · 로그</text>
+<rect x="306" y="252" width="148" height="54" rx="4" fill="#fdecea" stroke="#b3261e"/><text x="380" y="274" text-anchor="middle" fill="#b3261e">외부 경로 없음</text><text x="380" y="292" text-anchor="middle" font-size="11">망연계(승인)만 허용</text>
+<rect x="306" y="330" width="148" height="54" rx="4" fill="#fff" stroke="#2a7d4f"/><text x="380" y="352" text-anchor="middle">개발 프록시</text><text x="380" y="370" text-anchor="middle" font-size="11">저장소·도구 허용목록</text>
+<rect x="540" y="44" width="200" height="356" rx="6" fill="#fdecea" stroke="#b3261e"/>
+<text x="640" y="66" text-anchor="middle" font-weight="700" fill="#b3261e">외부(인터넷·CSP)</text>
+<rect x="556" y="84" width="168" height="54" rx="4" fill="#fff" stroke="#b3261e"/><text x="640" y="116" text-anchor="middle">승인 SaaS (보안관리·CRM)</text>
+<rect x="556" y="168" width="168" height="54" rx="4" fill="#fff" stroke="#b3261e"/><text x="640" y="200" text-anchor="middle">승인 생성형AI API</text>
+<rect x="556" y="330" width="168" height="54" rx="4" fill="#fff" stroke="#b3261e"/><text x="640" y="362" text-anchor="middle">오픈소스 저장소</text>
+<g stroke="#1f5fa8" stroke-width="1.6" fill="none">
+<line x1="204" y1="111" x2="306" y2="111"/><line x1="454" y1="111" x2="556" y2="111"/>
+<line x1="204" y1="195" x2="306" y2="195"/><line x1="454" y1="195" x2="556" y2="195"/>
+<line x1="204" y1="357" x2="306" y2="357"/><line x1="454" y1="357" x2="556" y2="357"/>
+</g>
+<line x1="204" y1="279" x2="306" y2="279" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="255" y="270" text-anchor="middle" font-size="11" fill="#b3261e">✕</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="Pretendard, sans-serif" font-size="12">
+<rect width="760" height="440" fill="#fff"/>
+<text x="380" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">PEP 배치 참조 모델: 영역별 집행 지점과 신호 흐름</text>
+<rect x="250" y="38" width="260" height="70" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="380" y="58" text-anchor="middle" font-weight="700" fill="#1f5fa8">제어 평면 (이중화)</text>
+<text x="380" y="78" text-anchor="middle">IdP · 정책 엔진(PE) · 정책 관리자(PA)</text>
+<text x="380" y="96" text-anchor="middle" font-size="11">입력 신호: EDR·MDM·위협 인텔리전스·SIEM</text>
+<g stroke="#1f5fa8" stroke-dasharray="4 3" fill="none">
+<path d="M300 108 L105 170"/><path d="M350 108 L290 170"/><path d="M410 108 L475 170"/><path d="M460 108 L655 170"/>
+</g>
+<g font-size="11">
+<rect x="20" y="170" width="170" height="200" rx="6" fill="#fdecea" stroke="#b3261e"/>
+<text x="105" y="190" text-anchor="middle" font-weight="700" fill="#b3261e">외부·원격 사용자</text>
+<rect x="35" y="205" width="140" height="34" rx="4" fill="#fff" stroke="#b3261e"/><text x="105" y="226" text-anchor="middle">에이전트(단말 상태)</text>
+<rect x="35" y="250" width="140" height="34" rx="4" fill="#fff" stroke="#b3261e"/><text x="105" y="271" text-anchor="middle">PEP① SDP/ZTNA GW</text>
+<text x="105" y="310" text-anchor="middle">앱 단위 세션</text><text x="105" y="326" text-anchor="middle">인바운드 포트 비노출</text>
+<rect x="205" y="170" width="170" height="200" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="290" y="190" text-anchor="middle" font-weight="700" fill="#1f5fa8">사내 사용자 영역</text>
+<rect x="220" y="205" width="140" height="34" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="290" y="226" text-anchor="middle">PEP② NAC·802.1X</text>
+<rect x="220" y="250" width="140" height="34" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="290" y="271" text-anchor="middle">PEP③ 내부 접근 프록시</text>
+<text x="290" y="310" text-anchor="middle">접속 시 단말·사용자 검증</text><text x="290" y="326" text-anchor="middle">동적 VLAN/SGT 부여</text>
+<rect x="390" y="170" width="170" height="200" rx="6" fill="#e8f3ec" stroke="#2a7d4f"/>
+<text x="475" y="190" text-anchor="middle" font-weight="700" fill="#2a7d4f">데이터센터 서버 영역</text>
+<rect x="405" y="205" width="140" height="34" rx="4" fill="#fff" stroke="#2a7d4f"/><text x="475" y="226" text-anchor="middle">PEP④ 마이크로세그(호스트)</text>
+<rect x="405" y="250" width="140" height="34" rx="4" fill="#fff" stroke="#2a7d4f"/><text x="475" y="271" text-anchor="middle">PEP⑤ 서버·DB 접근제어</text>
+<text x="475" y="310" text-anchor="middle">워크로드 간 최소 허용</text><text x="475" y="326" text-anchor="middle">세션 녹화·명령 통제</text>
+<rect x="575" y="170" width="165" height="200" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="657" y="190" text-anchor="middle" font-weight="700" fill="#1f5fa8">클라우드·SaaS</text>
+<rect x="590" y="205" width="135" height="34" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="657" y="226" text-anchor="middle">PEP⑥ SSE/CASB</text>
+<rect x="590" y="250" width="135" height="34" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="657" y="271" text-anchor="middle">PEP⑦ API GW(mTLS)</text>
+<text x="657" y="310" text-anchor="middle">테넌트 제한·DLP</text><text x="657" y="326" text-anchor="middle">조건부 접근</text>
+</g>
+<rect x="20" y="390" width="720" height="34" rx="4" fill="#fff" stroke="#2a7d4f"/>
+<text x="380" y="412" text-anchor="middle" fill="#2a7d4f">모든 PEP의 허용·거부 결정 로그 → 중앙 로그/SIEM → 정책 엔진 피드백 (일반화 참조 모델, 특정 기관 구성 아님)</text>
+</svg>

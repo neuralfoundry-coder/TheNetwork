@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="Pretendard, sans-serif" font-size="12">
+<rect width="760" height="420" fill="#fff"/>
+<text x="380" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">주센터–재해복구센터 백본과 운영관리망 (참조 모델)</text>
+<rect x="20" y="40" width="300" height="250" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="170" y="60" text-anchor="middle" font-weight="700" fill="#1f5fa8">주 전산센터</text>
+<rect x="40" y="75" width="120" height="36" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="100" y="98" text-anchor="middle">계정계 AP/DB</text>
+<rect x="180" y="75" width="120" height="36" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="240" y="98" text-anchor="middle">대외계 FEP</text>
+<rect x="40" y="125" width="120" height="36" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="100" y="148" text-anchor="middle">정보계 DW</text>
+<rect x="180" y="125" width="120" height="36" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="240" y="148" text-anchor="middle">채널(MCI·API GW)</text>
+<rect x="40" y="185" width="260" height="36" rx="4" fill="#fff" stroke="#2a7d4f"/><text x="170" y="208" text-anchor="middle" fill="#2a7d4f">운영관리 존 (PAM·장비 관리·로그 수집)</text>
+<rect x="40" y="235" width="260" height="36" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="170" y="258" text-anchor="middle">센터 코어 / 방화벽 클러스터</text>
+<rect x="440" y="40" width="300" height="250" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-dasharray="5 3"/>
+<text x="590" y="60" text-anchor="middle" font-weight="700" fill="#1f5fa8">재해복구센터 (원거리)</text>
+<rect x="460" y="75" width="120" height="36" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="520" y="98" text-anchor="middle">계정계 대기 DB</text>
+<rect x="600" y="75" width="120" height="36" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="660" y="98" text-anchor="middle">대외계 대기 FEP</text>
+<rect x="460" y="125" width="260" height="36" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="590" y="148" text-anchor="middle">채널 대기(GSLB 전환 대상)</text>
+<rect x="460" y="185" width="260" height="36" rx="4" fill="#fff" stroke="#2a7d4f"/><text x="590" y="208" text-anchor="middle" fill="#2a7d4f">DR 운영관리 존 (독립 PAM·계정)</text>
+<rect x="460" y="235" width="260" height="36" rx="4" fill="#fff" stroke="#1f5fa8"/><text x="590" y="258" text-anchor="middle">센터 코어 / 방화벽 클러스터</text>
+<line x1="320" y1="95" x2="440" y2="95" stroke="#1f5fa8" stroke-width="3"/><text x="380" y="88" text-anchor="middle" font-size="11">스토리지·DB 복제망</text>
+<line x1="320" y1="253" x2="440" y2="253" stroke="#1f5fa8" stroke-width="3"/><text x="380" y="246" text-anchor="middle" font-size="11">업무 백본(DWDM 2경로)</text>
+<line x1="320" y1="203" x2="440" y2="203" stroke="#2a7d4f" stroke-width="2" stroke-dasharray="4 3"/><text x="380" y="196" text-anchor="middle" font-size="11" fill="#2a7d4f">관리망(별도 VRF)</text>
+<rect x="20" y="310" width="720" height="90" rx="6" fill="#fff" stroke="#b3261e"/>
+<text x="380" y="330" text-anchor="middle" font-weight="700" fill="#b3261e">대외 회선·영업점·관리자 접속</text>
+<text x="40" y="355">· 금결원·VAN 전용회선: 주센터·DR센터 각각 이종 통신사 회선으로 직접 수용</text>
+<text x="40" y="375">· 영업점 WAN: 두 센터 모두로 터널을 유지하고 라우팅 우선순위로 전환</text>
+<text x="40" y="395">· 관리자 단말: 전용 관리 PC → PAM 게이트웨이 → 대상 장비(직접 SSH 경로 없음)</text>
+</svg>
