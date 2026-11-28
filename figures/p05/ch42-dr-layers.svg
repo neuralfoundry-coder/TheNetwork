@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 360" font-family="Pretendard" font-size="12">
+<rect width="620" height="360" fill="#fff"/>
+<g stroke="#1f5fa8" stroke-width="1.5">
+<rect x="20" y="20" width="360" height="320" rx="10" fill="#eef4fb"/>
+<rect x="45" y="70" width="310" height="255" rx="8" fill="#fff"/>
+<rect x="70" y="120" width="260" height="190" rx="6" fill="#eef4fb"/>
+<rect x="95" y="170" width="210" height="125" rx="5" fill="#fff"/>
+<rect x="120" y="220" width="160" height="60" rx="4" fill="#eef4fb"/></g>
+<g font-weight="700" fill="#1f5fa8"><text x="35" y="45">리전 (원거리 DR)</text><text x="60" y="95">건물 / 가용 영역</text><text x="85" y="145">전산실(존)</text><text x="110" y="195">랙·전원 경로(UPS)</text><text x="135" y="245">장비</text></g>
+<text x="135" y="266" font-size="11">이중 PSU·RAID</text>
+<g font-size="11">
+<rect x="400" y="40" width="205" height="130" rx="6" fill="#fff" stroke="#b3261e" stroke-width="1.5"/>
+<text x="412" y="62" font-weight="700" fill="#b3261e">2022 판교 (카카오)</text>
+<text x="412" y="84">· 발화: UPS 배터리 랙</text><text x="412" y="102">· 데이터: 다중 센터 존재</text><text x="412" y="120">· 실패: 운영 도구 단일 센터</text><text x="412" y="138">· 건물 단위 전환 훈련 부재</text><text x="412" y="156" fill="#b3261e">→ 건물 층위에서 붕괴</text>
+<rect x="400" y="190" width="205" height="140" rx="6" fill="#fff" stroke="#b3261e" stroke-width="1.5"/>
+<text x="412" y="212" font-weight="700" fill="#b3261e">2025 대전 (국정자원)</text>
+<text x="412" y="234">· 발화: 노후 배터리 이전 작업</text><text x="412" y="252">· 709개 시스템 중단</text><text x="412" y="270">· G드라이브 외부 백업 없음</text><text x="412" y="288">· 백업센터 미완성</text><text x="412" y="306" fill="#b3261e">→ 전산실·리전 층위에서 붕괴</text></g>
+<g stroke="#b3261e" stroke-width="2" fill="none" stroke-dasharray="5 3"><path d="M400 100 L355 90"/><path d="M400 260 L330 140"/><path d="M400 280 L380 40"/></g>
+<text x="200" y="335" text-anchor="middle" font-size="11" fill="#2a7d4f">바깥 층위일수록 비용↑ · 훈련으로만 검증 가능</text>
+</svg>

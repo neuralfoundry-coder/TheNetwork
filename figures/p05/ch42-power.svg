@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Pretendard" font-size="12">
+<rect width="640" height="300" fill="#fff"/>
+<g fill="#eef4fb" stroke="#1f5fa8" stroke-width="2">
+<rect x="20" y="40" width="100" height="50" rx="6"/><rect x="150" y="40" width="100" height="50" rx="6"/><rect x="280" y="40" width="110" height="50" rx="6"/><rect x="420" y="40" width="100" height="50" rx="6"/><rect x="540" y="40" width="85" height="50" rx="6"/></g>
+<rect x="280" y="130" width="110" height="44" rx="6" fill="#fff" stroke="#b3261e" stroke-width="2.5"/>
+<g text-anchor="middle"><text x="70" y="62">한전 수전</text><text x="70" y="78" font-size="11">이중 변전소</text>
+<text x="200" y="62">특고압 수배전</text><text x="200" y="78" font-size="11">변압기</text>
+<text x="335" y="62">UPS</text><text x="335" y="78" font-size="11">무정전 전원</text>
+<text x="470" y="62">PDU·버스웨이</text><text x="470" y="78" font-size="11">랙 분배</text>
+<text x="582" y="62" font-weight="700">IT 장비</text><text x="582" y="78" font-size="11">서버·스위치</text>
+<text x="335" y="150" fill="#b3261e" font-weight="700">리튬이온 배터리</text><text x="335" y="166" fill="#b3261e" font-size="11">화재 고위험 구역</text></g>
+<g stroke="#1f5fa8" stroke-width="3"><line x1="120" y1="65" x2="150" y2="65"/><line x1="250" y1="65" x2="280" y2="65"/><line x1="390" y1="65" x2="420" y2="65"/><line x1="520" y1="65" x2="540" y2="65"/></g>
+<line x1="335" y1="90" x2="335" y2="130" stroke="#b3261e" stroke-width="2"/>
+<rect x="20" y="130" width="110" height="44" rx="6" fill="#fff" stroke="#2a7d4f" stroke-width="2"/>
+<text x="75" y="150" text-anchor="middle" fill="#2a7d4f">비상 발전기</text><text x="75" y="166" text-anchor="middle" font-size="11" fill="#2a7d4f">연료 수십 시간</text>
+<line x1="130" y1="150" x2="200" y2="90" stroke="#2a7d4f" stroke-width="2" stroke-dasharray="5 3"/>
+<rect x="440" y="130" width="185" height="44" rx="6" fill="#fff" stroke="#b3261e" stroke-dasharray="4 2"/>
+<text x="532" y="150" text-anchor="middle" fill="#b3261e">냉각(칠러·CRAH·CDU)</text><text x="532" y="166" text-anchor="middle" font-size="11" fill="#b3261e">조명·손실</text>
+<line x1="230" y1="90" x2="460" y2="130" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="4 2"/>
+<rect x="20" y="210" width="605" height="70" rx="6" fill="#eef4fb"/>
+<text x="40" y="236" font-weight="700" fill="#1f5fa8">PUE = 시설 전체 전력 ÷ IT 장비 전력</text>
+<text x="40" y="258" font-size="11">예: 전체 12MW, IT 10MW → PUE 1.2  ·  노후 센터 1.6–2.0  ·  외기 냉각 신축 센터 1.1–1.3</text>
+<text x="40" y="274" font-size="11">GPU 랙 1개 ≈ 120kW(액체 냉각) — 일반 공랭 랙 10–20개 분량</text>
+</svg>

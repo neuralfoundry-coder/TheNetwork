@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" font-family="Pretendard" font-size="12">
+<rect width="640" height="240" fill="#fff"/>
+<text x="320" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">두 가지 엣지 설계 철학</text>
+<rect x="20" y="40" width="290" height="180" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+<rect x="330" y="40" width="290" height="180" rx="8" fill="#fff" stroke="#2a7d4f"/>
+<text x="165" y="64" text-anchor="middle" font-weight="700" fill="#1f5fa8">Akamai: 깊이 침투(deep)</text>
+<text x="475" y="64" text-anchor="middle" font-weight="700" fill="#2a7d4f">Cloudflare: 동질 애니캐스트</text>
+<g fill="#1f5fa8"><circle cx="60" cy="110" r="5"/><circle cx="90" cy="140" r="5"/><circle cx="120" cy="100" r="5"/><circle cx="150" cy="150" r="5"/><circle cx="180" cy="115" r="5"/><circle cx="210" cy="145" r="5"/><circle cx="240" cy="105" r="5"/><circle cx="270" cy="140" r="5"/><circle cx="75" cy="170" r="5"/><circle cx="200" cy="175" r="5"/></g>
+<text x="165" y="200" text-anchor="middle" font-size="11">4,000+ 지점, ISP 망 안에 서버 배치</text>
+<text x="165" y="214" text-anchor="middle" font-size="11">DNS 기반 매핑으로 서버 선택</text>
+<g fill="#2a7d4f"><rect x="370" y="100" width="40" height="40" rx="4"/><rect x="455" y="100" width="40" height="40" rx="4"/><rect x="540" y="100" width="40" height="40" rx="4"/></g>
+<text x="475" y="170" text-anchor="middle" font-size="11">330+ 도시, 모든 서버가 모든 서비스 수행</text>
+<text x="475" y="186" text-anchor="middle" font-size="11">BGP 애니캐스트로 PoP 선택</text>
+<text x="475" y="214" text-anchor="middle" font-size="11" fill="#b3261e">전역 설정 배포가 단일 장애점이 될 수 있음</text>
+</svg>

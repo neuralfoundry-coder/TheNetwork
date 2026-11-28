@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="Pretendard" font-size="12">
+<rect width="720" height="400" fill="#fff"/>
+<text x="360" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1f5fa8">장비의 내부 계층: 머천트 실리콘 vs 자체 ASIC, 그리고 NOS 분리</text>
+<g stroke="#1f5fa8" stroke-width="1">
+<rect x="30" y="50" width="300" height="300" fill="#eef4fb" rx="6"/>
+<rect x="390" y="50" width="300" height="300" fill="#eef4fb" rx="6"/></g>
+<text x="180" y="72" text-anchor="middle" font-weight="700">수직 통합형 (전통 벤더)</text>
+<text x="540" y="72" text-anchor="middle" font-weight="700">분리형(Disaggregated)·화이트박스</text>
+<g fill="#fff" stroke="#1f5fa8">
+<rect x="60" y="90" width="240" height="50" rx="4"/><rect x="60" y="160" width="240" height="50" rx="4"/><rect x="60" y="230" width="240" height="50" rx="4"/>
+<rect x="420" y="90" width="240" height="50" rx="4"/><rect x="420" y="160" width="240" height="50" rx="4"/><rect x="420" y="230" width="240" height="50" rx="4"/></g>
+<g text-anchor="middle">
+<text x="180" y="112">관리·자동화</text><text x="180" y="130" font-size="11" fill="#555">CloudVision · Mist/Apstra · Catalyst Center</text>
+<text x="180" y="182">벤더 NOS</text><text x="180" y="200" font-size="11" fill="#555">IOS XR · Junos · EOS · SR OS · VRP</text>
+<text x="180" y="252">ASIC</text><text x="180" y="270" font-size="11" fill="#555">Silicon One · Trio/Express · FP5 · Solar</text>
+<text x="540" y="112">오픈 자동화</text><text x="540" y="130" font-size="11" fill="#555">Ansible · gNMI/OpenConfig · 자체 컨트롤러</text>
+<text x="540" y="182">오픈 NOS</text><text x="540" y="200" font-size="11" fill="#555">SONiC · FBOSS · DENT</text>
+<text x="540" y="252">머천트 실리콘 + ODM 하드웨어</text><text x="540" y="270" font-size="11" fill="#555">Broadcom Tomahawk/Jericho · NVIDIA Spectrum</text></g>
+<g stroke="#2a7d4f" stroke-width="2" marker-end="url(#a)"><line x1="180" y1="140" x2="180" y2="158"/><line x1="180" y1="210" x2="180" y2="228"/><line x1="540" y1="140" x2="540" y2="158"/><line x1="540" y1="210" x2="540" y2="228"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2a7d4f"/></marker></defs>
+<text x="180" y="310" text-anchor="middle" fill="#1f5fa8">한 벤더가 전 계층 책임 · 기능/지원 일원화</text>
+<text x="180" y="330" text-anchor="middle" fill="#b3261e">벤더 종속·가격 협상력 약화</text>
+<text x="540" y="310" text-anchor="middle" fill="#1f5fa8">계층별 경쟁 · 하이퍼스케일러 표준</text>
+<text x="540" y="330" text-anchor="middle" fill="#b3261e">통합·검증·장애 책임이 운영자에게</text>
+<text x="360" y="380" text-anchor="middle" font-size="11" fill="#555">Arista EOS는 머천트 실리콘 위의 벤더 NOS — 두 모델의 중간 지점</text>
+</svg>

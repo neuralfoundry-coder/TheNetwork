@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" font-family="Pretendard" font-size="12">
+<rect width="620" height="300" fill="#fff"/>
+<line x1="60" y1="250" x2="600" y2="250" stroke="#333"/><line x1="60" y1="30" x2="60" y2="250" stroke="#333"/>
+<text x="20" y="40" font-size="11">Gbps</text><text x="520" y="275" font-size="11">한 달(5분 표본)</text>
+<polyline fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5" points="60,250 60,200 90,180 110,130 130,190 160,200 190,175 210,125 230,195 260,200 290,170 310,120 330,190 360,200 380,60 395,55 405,190 430,200 460,170 480,118 500,190 530,200 560,172 580,122 600,190 600,250"/>
+<line x1="60" y1="118" x2="600" y2="118" stroke="#b3261e" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="440" y="110" fill="#b3261e" font-weight="700">95퍼센타일 = 과금 대역</text>
+<text x="300" y="48" fill="#2a7d4f">짧은 버스트: 상위 5%에 포함 → 면제</text>
+<line x1="385" y1="55" x2="360" y2="50" stroke="#2a7d4f"/>
+<text x="70" y="290" font-size="11" fill="#1f5fa8">매일 반복되는 저녁 피크(톱니)가 과금 수준을 결정</text>
+</svg>

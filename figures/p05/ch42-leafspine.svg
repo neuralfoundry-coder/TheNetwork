@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" font-family="Pretendard" font-size="12">
+<rect width="680" height="340" fill="#fff"/>
+<text x="150" y="24" text-anchor="middle" font-weight="700">3계층 트리</text><text x="490" y="24" text-anchor="middle" font-weight="700">Leaf–Spine (Clos)</text>
+<line x1="320" y1="10" x2="320" y2="330" stroke="#ccc"/>
+<g fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5">
+<rect x="110" y="45" width="80" height="28" rx="4"/>
+<rect x="50" y="125" width="80" height="28" rx="4"/><rect x="170" y="125" width="80" height="28" rx="4"/>
+<rect x="20" y="215" width="60" height="26" rx="3"/><rect x="95" y="215" width="60" height="26" rx="3"/><rect x="165" y="215" width="60" height="26" rx="3"/><rect x="240" y="215" width="60" height="26" rx="3"/></g>
+<g stroke="#1f5fa8"><line x1="150" y1="73" x2="90" y2="125"/><line x1="150" y1="73" x2="210" y2="125"/><line x1="90" y1="153" x2="50" y2="215"/><line x1="90" y1="153" x2="125" y2="215"/><line x1="210" y1="153" x2="195" y2="215"/><line x1="210" y1="153" x2="270" y2="215"/></g>
+<g text-anchor="middle" font-size="11"><text x="150" y="63">코어</text><text x="90" y="143">집선</text><text x="210" y="143">집선</text><text x="50" y="232">액세스</text><text x="125" y="232">액세스</text><text x="195" y="232">액세스</text><text x="270" y="232">액세스</text></g>
+<text x="150" y="275" text-anchor="middle" font-size="11" fill="#b3261e">상단 병목 · 동서 트래픽에 불리</text>
+<g fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5">
+<rect x="370" y="80" width="70" height="28" rx="4"/><rect x="455" y="80" width="70" height="28" rx="4"/><rect x="540" y="80" width="70" height="28" rx="4"/>
+<rect x="345" y="200" width="60" height="26" rx="3"/><rect x="415" y="200" width="60" height="26" rx="3"/><rect x="485" y="200" width="60" height="26" rx="3"/><rect x="555" y="200" width="60" height="26" rx="3"/></g>
+<rect x="625" y="200" width="50" height="26" rx="3" fill="#fff" stroke="#b3261e" stroke-width="1.5"/>
+<g stroke="#1f5fa8" stroke-width="1">
+<line x1="405" y1="108" x2="375" y2="200"/><line x1="405" y1="108" x2="445" y2="200"/><line x1="405" y1="108" x2="515" y2="200"/><line x1="405" y1="108" x2="585" y2="200"/><line x1="405" y1="108" x2="650" y2="200"/>
+<line x1="490" y1="108" x2="375" y2="200"/><line x1="490" y1="108" x2="445" y2="200"/><line x1="490" y1="108" x2="515" y2="200"/><line x1="490" y1="108" x2="585" y2="200"/><line x1="490" y1="108" x2="650" y2="200"/>
+<line x1="575" y1="108" x2="375" y2="200"/><line x1="575" y1="108" x2="445" y2="200"/><line x1="575" y1="108" x2="515" y2="200"/><line x1="575" y1="108" x2="585" y2="200"/><line x1="575" y1="108" x2="650" y2="200"/></g>
+<g text-anchor="middle" font-size="11"><text x="405" y="98">Spine</text><text x="490" y="98">Spine</text><text x="575" y="98">Spine</text><text x="375" y="217">Leaf</text><text x="445" y="217">Leaf</text><text x="515" y="217">Leaf</text><text x="585" y="217">Leaf</text><text x="650" y="217" fill="#b3261e">Border</text></g>
+<g stroke="#b3261e" stroke-width="2" stroke-dasharray="5 3"><line x1="650" y1="226" x2="650" y2="290"/></g>
+<text x="650" y="305" text-anchor="middle" font-size="11" fill="#b3261e">통신사·IX</text><text x="650" y="320" text-anchor="middle" font-size="11" fill="#b3261e">온램프·DCI</text>
+<text x="480" y="275" text-anchor="middle" font-size="11" fill="#2a7d4f">모든 Leaf↔Spine 연결 · ECMP · eBGP 언더레이</text>
+<text x="480" y="292" text-anchor="middle" font-size="11" fill="#2a7d4f">VXLAN/EVPN 오버레이</text>
+</svg>

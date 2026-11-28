@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Pretendard" font-size="12">
+<rect width="640" height="300" fill="#fff"/>
+<text x="320" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">애니캐스트: 같은 프리픽스 104.16.0.0/13 을 모든 PoP가 광고</text>
+<g fill="#eef4fb" stroke="#1f5fa8">
+<rect x="40" y="60" width="130" height="50" rx="6"/><rect x="255" y="60" width="130" height="50" rx="6"/><rect x="470" y="60" width="130" height="50" rx="6"/></g>
+<g text-anchor="middle" fill="#1f5fa8"><text x="105" y="82">PoP 서울(ICN)</text><text x="320" y="82">PoP 도쿄(NRT)</text><text x="535" y="82">PoP 프랑크푸르트</text>
+<text x="105" y="100" font-size="11">AS13335</text><text x="320" y="100" font-size="11">AS13335</text><text x="535" y="100" font-size="11">AS13335</text></g>
+<g fill="#fff" stroke="#2a7d4f"><rect x="40" y="200" width="130" height="44" rx="6"/><rect x="255" y="200" width="130" height="44" rx="6"/><rect x="470" y="200" width="130" height="44" rx="6"/></g>
+<g text-anchor="middle" fill="#2a7d4f"><text x="105" y="227">한국 사용자</text><text x="320" y="227">일본 사용자</text><text x="535" y="227">독일 사용자</text></g>
+<g stroke="#2a7d4f" stroke-width="2"><line x1="105" y1="200" x2="105" y2="110"/><line x1="320" y1="200" x2="320" y2="110"/><line x1="535" y1="200" x2="535" y2="110"/></g>
+<line x1="170" y1="222" x2="255" y2="95" stroke="#b3261e" stroke-dasharray="5 4"/>
+<text x="150" y="160" fill="#b3261e" font-size="11">서울 PoP 철수 시</text><text x="150" y="174" fill="#b3261e" font-size="11">BGP가 도쿄로 재수렴</text>
+<text x="320" y="285" text-anchor="middle" font-size="11" fill="#333">BGP 최단 경로(AS-PATH·로컬 정책)가 사용자를 "가장 가까운" PoP로 보낸다</text>
+</svg>

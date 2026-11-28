@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Pretendard" font-size="12">
+<rect width="640" height="300" fill="#fff"/>
+<text x="20" y="24" font-weight="700" fill="#1f5fa8" font-size="13">Valley-free 규칙과 경로 유출(route leak)</text>
+<g fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5">
+<rect x="250" y="50" width="140" height="36" rx="6"/><rect x="60" y="140" width="140" height="36" rx="6"/><rect x="440" y="140" width="140" height="36" rx="6"/><rect x="250" y="230" width="140" height="36" rx="6"/></g>
+<g text-anchor="middle"><text x="320" y="73">Tier-1 X</text><text x="130" y="163">제공자 P1</text><text x="510" y="163">제공자 P2</text><text x="320" y="253">멀티홈 고객 C</text></g>
+<g stroke="#2a7d4f" stroke-width="2.5" fill="none"><path d="M130 140 L280 86"/><path d="M360 86 L510 140"/></g>
+<text x="150" y="105" fill="#2a7d4f">정상: 위로 → 아래로</text>
+<g stroke="#b3261e" stroke-width="2.5" fill="none" stroke-dasharray="6 3"><path d="M180 176 L280 230"/><path d="M360 230 L460 176"/></g>
+<text x="390" y="220" fill="#b3261e">유출: P1 경로를 P2로 재광고</text>
+<text x="390" y="236" fill="#b3261e">→ 계곡(valley) 발생</text>
+<text x="20" y="290" font-size="11" fill="#555">고객은 제공자에게서 받은 경로를 다른 제공자·피어에게 광고하면 안 된다 (RFC 7908 Type 1).</text>
+</svg>

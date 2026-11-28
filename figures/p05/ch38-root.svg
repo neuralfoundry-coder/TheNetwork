@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" font-family="Pretendard" font-size="12">
+<rect width="640" height="260" fill="#fff"/>
+<text x="320" y="24" text-anchor="middle" font-size="13" font-weight="700">13개 루트 서버 문자와 12개 운영 기관</text>
+<g text-anchor="middle" font-size="11">
+<g fill="#eef4fb" stroke="#1f5fa8">
+<rect x="20" y="45" width="140" height="34" rx="4"/><rect x="170" y="45" width="140" height="34" rx="4"/><rect x="320" y="45" width="140" height="34" rx="4"/><rect x="470" y="45" width="150" height="34" rx="4"/>
+<rect x="20" y="90" width="140" height="34" rx="4"/><rect x="170" y="90" width="140" height="34" rx="4"/><rect x="320" y="90" width="140" height="34" rx="4"/><rect x="470" y="90" width="150" height="34" rx="4"/>
+<rect x="20" y="135" width="140" height="34" rx="4"/><rect x="170" y="135" width="140" height="34" rx="4"/><rect x="320" y="135" width="140" height="34" rx="4"/><rect x="470" y="135" width="150" height="34" rx="4"/></g>
+<text x="90" y="67">A·J — Verisign</text><text x="240" y="67">B — USC-ISI</text><text x="390" y="67">C — Cogent</text><text x="545" y="67">D — 메릴랜드대</text>
+<text x="90" y="112">E — NASA Ames</text><text x="240" y="112">F — ISC</text><text x="390" y="112">G — 미 국방부(DISA)</text><text x="545" y="112">H — 미 육군연구소</text>
+<text x="90" y="157">I — Netnod(스웨덴)</text><text x="240" y="157">K — RIPE NCC</text><text x="390" y="157">L — ICANN</text><text x="545" y="157">M — WIDE(일본)</text>
+</g>
+<rect x="20" y="190" width="600" height="50" rx="6" fill="#fff" stroke="#2a7d4f"/>
+<text x="320" y="210" text-anchor="middle">애니캐스트로 전 세계 약 1,900여 인스턴스 (root-servers.org, 2025–2026)</text>
+<text x="320" y="228" text-anchor="middle" font-size="11" fill="#2a7d4f">국내: F·I·J·K·L·M 등 여러 문자의 사본(인스턴스)이 서울에 있음 — 문자 수 13은 고정, 인스턴스는 증가</text>
+</svg>
