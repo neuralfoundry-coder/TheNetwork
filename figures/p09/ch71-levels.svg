@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="Pretendard" font-size="12">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#444"/></marker></defs>
+<rect width="760" height="310" fill="white"/>
+<text x="360" y="24" text-anchor="middle" font-size="13" fill="#222" font-weight="700">TM Forum 자율 네트워크 레벨</text>
+<rect x="20" y="220" width="108" height="40" rx="5" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5"/><text x="74.0" y="244.0" text-anchor="middle" font-size="11" fill="#222">L0 수동</text>
+<rect x="140" y="190" width="108" height="70" rx="5" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5"/><text x="194.0" y="229.0" text-anchor="middle" font-size="11" fill="#222">L1 보조</text>
+<rect x="260" y="160" width="108" height="100" rx="5" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5"/><text x="314.0" y="214.0" text-anchor="middle" font-size="11" fill="#222">L2 부분 자율</text>
+<rect x="380" y="130" width="108" height="130" rx="5" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5"/><text x="434.0" y="199.0" text-anchor="middle" font-size="11" fill="#222">L3 조건부 자율</text>
+<rect x="500" y="100" width="108" height="160" rx="5" fill="#eef4fb" stroke="#b3261e" stroke-width="1.5"/><text x="554.0" y="184.0" text-anchor="middle" font-size="11" fill="#222">L4 고도 자율</text>
+<rect x="620" y="70" width="108" height="190" rx="5" fill="#eef4fb" stroke="#b3261e" stroke-width="1.5"/><text x="674.0" y="169.0" text-anchor="middle" font-size="11" fill="#222">L5 완전 자율</text>
+<text x="370" y="290" text-anchor="middle" font-size="11" fill="#222">레벨↑: 사람의 역할이 실행 → 승인 → 감독 → 의도 제시로 이동</text>
+</svg>

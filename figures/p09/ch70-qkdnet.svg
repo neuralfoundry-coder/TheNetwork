@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Pretendard" font-size="12">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#444"/></marker></defs>
+<rect width="760" height="270" fill="white"/>
+<text x="360" y="24" text-anchor="middle" font-size="13" fill="#222" font-weight="700">신뢰 노드 기반 QKD 네트워크와 키 전달</text>
+<rect x="30" y="70" width="150" height="50" rx="5" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5"/><text x="105.0" y="99.0" text-anchor="middle" font-size="12" fill="#222">사이트 A</text>
+<line x1="180" y1="95" x2="210" y2="95" stroke="#2a7d4f" stroke-width="1.4" marker-end="url(#a)" />
+<rect x="210" y="70" width="150" height="50" rx="5" fill="#eef4fb" stroke="#b3261e" stroke-width="1.5"/><text x="285.0" y="99.0" text-anchor="middle" font-size="12" fill="#222">신뢰 노드 1</text>
+<line x1="360" y1="95" x2="390" y2="95" stroke="#2a7d4f" stroke-width="1.4" marker-end="url(#a)" />
+<rect x="390" y="70" width="150" height="50" rx="5" fill="#eef4fb" stroke="#b3261e" stroke-width="1.5"/><text x="465.0" y="99.0" text-anchor="middle" font-size="12" fill="#222">신뢰 노드 2</text>
+<line x1="540" y1="95" x2="570" y2="95" stroke="#2a7d4f" stroke-width="1.4" marker-end="url(#a)" />
+<rect x="570" y="70" width="150" height="50" rx="5" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5"/><text x="645.0" y="99.0" text-anchor="middle" font-size="12" fill="#222">사이트 B</text>
+<text x="370" y="60" text-anchor="middle" font-size="11" fill="#2a7d4f">QKD 링크(~100km 이내/구간)</text>
+<rect x="30" y="170" width="150" height="44" rx="5" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5"/><text x="105.0" y="196.0" text-anchor="middle" font-size="12" fill="#222">KMS / 암호장비</text>
+<rect x="570" y="170" width="150" height="44" rx="5" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5"/><text x="645.0" y="196.0" text-anchor="middle" font-size="12" fill="#222">KMS / 암호장비</text>
+<line x1="105" y1="120" x2="105" y2="170" stroke="#444" stroke-width="1.4" marker-end="url(#a)" />
+<line x1="645" y1="120" x2="645" y2="170" stroke="#444" stroke-width="1.4" marker-end="url(#a)" />
+<text x="375" y="200" text-anchor="middle" font-size="11" fill="#222">ETSI GS QKD 014 API로 키 공급 → IPsec/MACsec 키 갱신</text>
+<text x="375" y="250" text-anchor="middle" font-size="11" fill="#b3261e">신뢰 노드에서 키가 평문으로 존재: 노드 물리 보안이 전체 보안을 좌우</text>
+</svg>
