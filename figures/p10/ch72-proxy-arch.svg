@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" font-family="Pretendard, sans-serif" font-size="13">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <rect x="10" y="90" width="120" height="70" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="70" y="122" text-anchor="middle" font-weight="700">클라이언트</text><text x="70" y="142" text-anchor="middle" font-size="11">curl / 브라우저</text>
+  <rect x="200" y="30" width="240" height="200" rx="10" fill="#fff" stroke="#1f5fa8" stroke-width="2"/>
+  <text x="320" y="55" text-anchor="middle" font-weight="800" fill="#1f5fa8">tnproxy (tokio 런타임)</text>
+  <rect x="220" y="70" width="200" height="34" rx="5" fill="#1f5fa8"/><text x="320" y="92" fill="#fff" text-anchor="middle">TcpListener::accept 루프</text>
+  <rect x="220" y="116" width="95" height="50" rx="5" fill="#eef4fb" stroke="#1f5fa8"/><text x="267" y="137" text-anchor="middle" font-size="11">task #1</text><text x="267" y="154" text-anchor="middle" font-size="11">copy_bidirectional</text>
+  <rect x="325" y="116" width="95" height="50" rx="5" fill="#eef4fb" stroke="#1f5fa8"/><text x="372" y="137" text-anchor="middle" font-size="11">task #N</text><text x="372" y="154" text-anchor="middle" font-size="11">copy_bidirectional</text>
+  <rect x="220" y="178" width="200" height="36" rx="5" fill="#fdf1f0" stroke="#b3261e"/><text x="320" y="201" text-anchor="middle" font-size="11" fill="#b3261e">허용 목록 · 연결 제한 · 타임아웃 · 로그</text>
+  <rect x="510" y="90" width="120" height="70" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="570" y="122" text-anchor="middle" font-weight="700">업스트림</text><text x="570" y="142" text-anchor="middle" font-size="11">웹/DB 서버</text>
+  <g stroke="#1f5fa8" stroke-width="2" marker-end="url(#a)">
+    <line x1="130" y1="115" x2="198" y2="105"/><line x1="198" y1="145" x2="132" y2="140"/>
+    <line x1="440" y1="105" x2="508" y2="115"/><line x1="508" y1="140" x2="442" y2="145"/>
+  </g>
+</svg>
