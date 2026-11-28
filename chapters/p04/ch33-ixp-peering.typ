@@ -103,7 +103,7 @@ IXP 스위치 포트에는 엄격한 *포트 위생 규칙* 이 있다. 참여�
 #table(
   columns: (auto, auto, 1fr),
   [IXP], [소재], [특징(공개 통계·보도 기준)],
-  [DE-CIX Frankfurt], [독일], [세계 최대급. 피크 트래픽 수십 Tbps 범위의 기록을 여러 차례 발표],
+  [DE-CIX Frankfurt], [독일], [세계 최대급. 피크 트래픽 10 Tbps를 넘는 기록을 여러 차례 발표],
   [AMS-IX], [네덜란드], [회원 소유 비영리 협회 모델의 원형],
   [LINX], [영국 런던], [회원제 비영리, 여러 지역 IXP 운영],
   [IX.br (São Paulo)], [브라질], [참여자 수 기준 세계 최대급, NIC.br 운영],
@@ -373,7 +373,7 @@ route-map TO-TRANSIT permit 20
 route-map TO-TRANSIT deny 100
 ```
 
-마지막 `deny 100` 이 중요하다. IX에서 배운 경로를 트랜짓으로 내보내면 *경로 누출(route leak)* 이 된다. 자신이 IX 피어 사이의 무료 중계자가 되는 셈이고, 대량 트래픽이 자기 망으로 쏠려 장애가 난다. RFC 9234는 BGP OPEN 메시지에 역할(Provider, Customer, Peer, RS, RS-Client)을 협상하고 경로에 OTC(Only to Customer) 속성을 붙여 이런 누출을 프로토콜 수준에서 막는 방법을 정의했다. BIRD 2.0.8 이상, FRR 8.4 이상 등이 지원한다.
+마지막 `deny 100` 이 중요하다. IX에서 배운 경로를 트랜짓으로 내보내면 *경로 누출(route leak)* 이 된다. 자신이 IX 피어 사이의 무료 중계자가 되는 셈이고, 대량 트래픽이 자기 망으로 쏠려 장애가 난다. RFC 9234는 BGP OPEN 메시지에 역할(Provider, Customer, Peer, RS, RS-Client)을 협상하고 경로에 OTC(Only to Customer) 속성을 붙여 이런 누출을 프로토콜 수준에서 막는 방법을 정의했다. BIRD는 2.0.11(2022년)부터 지원하며, FRRouting 등 다른 구현도 최신판에서 지원한다.
 
 ```text
 # BIRD 2: RFC 9234 역할 기반 누출 방지
@@ -420,7 +420,7 @@ $ bgpq4 -S RPKI,APNIC,RADB -4 AS64496   # 소스를 제한해 위조 객체 영�
   columns: (auto, auto, 1fr),
   [사건(공개 보도)], [시점], [원인과 교훈],
   [AMS-IX 패브릭 루프], [2015년 5월], [유지 보수 중 생긴 L2 루프가 플러딩을 일으켜 약 7분간 트래픽이 블랙홀되고 라우트 서버 세션 약 600개 중 500개가 끊김. 공유 L2의 폭발 반경을 보여 준 사례],
-  [DE-CIX Frankfurt 전원 장애], [2018년 4월], [한 데이터센터의 전원 장애로 해당 사이트 포트들이 수 시간 영향. 한 IXP 안에서도 *사이트 다중화* 가 필요함을 상기],
+  [DE-CIX Frankfurt 전원 장애], [2018년 4월], [입주 데이터센터(Interxion FRA5)의 전원 장애로 해당 사이트 포트들이 약 4시간 영향. 한 IXP 안에서도 *사이트 다중화* 가 필요함을 상기],
   [다수 IXP의 라우트 서버 설정 오류], [반복], [RS 필터 누락으로 잘못된 경로가 전파. 그래서 RS는 두 대 이상을 다른 구현(BIRD + OpenBGPD 등)으로 운영하는 관행이 있다],
 )
 
