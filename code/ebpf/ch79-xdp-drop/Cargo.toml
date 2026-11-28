@@ -1,0 +1,6 @@
+[workspace]
+resolver = "2"
+members = ["xdp-drop", "xdp-drop-ebpf"]
+
+[profile.release]
+panic = "abort"

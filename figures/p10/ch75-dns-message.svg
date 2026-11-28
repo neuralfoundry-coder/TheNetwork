@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" font-family="Pretendard, sans-serif" font-size="12">
+  <text x="320" y="22" text-anchor="middle" font-weight="700" font-size="13">DNS 메시지 구조와 이름 압축</text>
+  <g stroke="#1f5fa8" fill="#eef4fb">
+    <rect x="20" y="40" width="100" height="40"/><rect x="120" y="40" width="100" height="40"/><rect x="220" y="40" width="100" height="40"/>
+    <rect x="320" y="40" width="100" height="40"/><rect x="420" y="40" width="100" height="40"/><rect x="520" y="40" width="100" height="40"/>
+  </g>
+  <g text-anchor="middle"><text x="70" y="65">ID (2)</text><text x="170" y="65">FLAGS (2)</text><text x="270" y="65">QDCOUNT</text><text x="370" y="65">ANCOUNT</text><text x="470" y="65">NSCOUNT</text><text x="570" y="65">ARCOUNT</text></g>
+  <rect x="20" y="95" width="600" height="40" fill="#fff" stroke="#1f5fa8"/>
+  <text x="30" y="120">질문: 7 e x a m p l e 3 c o m 0 | QTYPE | QCLASS   (오프셋 12에서 시작)</text>
+  <rect x="20" y="150" width="600" height="40" fill="#fff" stroke="#2a7d4f"/>
+  <text x="30" y="175">답: C0 0C | TYPE A | CLASS IN | TTL | RDLEN=4 | 192.0.2.1</text>
+  <path d="M60,150 C60,140 50,140 50,135" stroke="#2a7d4f" stroke-width="2" fill="none"/>
+  <text x="70" y="146" fill="#2a7d4f" font-size="11">포인터 0xC00C → 오프셋 12의 이름 재사용</text>
+  <rect x="20" y="210" width="600" height="50" rx="6" fill="#fdf1f0" stroke="#b3261e"/>
+  <text x="30" y="232" fill="#b3261e">방어 규칙: 포인터는 현재 위치보다 앞(target &lt; pos)만, 홉 16회 이하,</text>
+  <text x="30" y="250" fill="#b3261e">이름 253자 이하, 레이블 63자 이하, 모든 읽기는 경계 검사(get) 후</text>
+</svg>

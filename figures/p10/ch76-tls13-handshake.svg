@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker>
+  <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker></defs>
+  <text x="320" y="22" text-anchor="middle" font-weight="700" font-size="13">TLS 1.3 전체 핸드셰이크 (1-RTT)</text>
+  <text x="110" y="48" text-anchor="middle" font-weight="700">클라이언트</text><text x="530" y="48" text-anchor="middle" font-weight="700">프록시(서버)</text>
+  <line x1="110" y1="56" x2="110" y2="305" stroke="#1f5fa8"/><line x1="530" y1="56" x2="530" y2="305" stroke="#1f5fa8"/>
+  <line x1="110" y1="80" x2="528" y2="100" stroke="#1f5fa8" stroke-width="2" marker-end="url(#a)"/>
+  <text x="320" y="80" text-anchor="middle">ClientHello: key_share, SNI(평문!), ALPN, 암호군</text>
+  <line x1="530" y1="125" x2="112" y2="145" stroke="#1f5fa8" stroke-width="2" marker-end="url(#a)"/>
+  <text x="320" y="125" text-anchor="middle">ServerHello: key_share</text>
+  <rect x="150" y="155" width="340" height="66" rx="4" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="320" y="174" text-anchor="middle">{EncryptedExtensions} {Certificate}</text>
+  <text x="320" y="192" text-anchor="middle">{CertificateVerify} {Finished}</text>
+  <text x="320" y="210" text-anchor="middle" font-size="11">← 핸드셰이크 키로 암호화됨</text>
+  <line x1="530" y1="222" x2="112" y2="232" stroke="#1f5fa8" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="110" y1="255" x2="528" y2="265" stroke="#1f5fa8" stroke-width="2" marker-end="url(#a)"/>
+  <text x="320" y="252" text-anchor="middle">{Finished}</text>
+  <line x1="110" y1="290" x2="528" y2="290" stroke="#2a7d4f" stroke-width="3" marker-end="url(#g)"/>
+  <text x="320" y="284" text-anchor="middle" fill="#2a7d4f">[애플리케이션 데이터] → 프록시가 복호화해 백엔드로</text>
+  <rect x="545" y="70" width="90" height="40" rx="4" fill="#fdf1f0" stroke="#b3261e"/>
+  <text x="590" y="88" text-anchor="middle" font-size="11" fill="#b3261e">SNI로</text><text x="590" y="103" text-anchor="middle" font-size="11" fill="#b3261e">인증서 선택</text>
+</svg>

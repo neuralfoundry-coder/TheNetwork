@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker>
+  <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b3261e"/></marker></defs>
+  <g font-weight="700" text-anchor="middle">
+    <rect x="20" y="60" width="100" height="44" rx="22" fill="#eef4fb" stroke="#1f5fa8"/><text x="70" y="87">Idle</text>
+    <rect x="170" y="60" width="110" height="44" rx="22" fill="#eef4fb" stroke="#1f5fa8"/><text x="225" y="87">OpenSent</text>
+    <rect x="330" y="60" width="120" height="44" rx="22" fill="#eef4fb" stroke="#1f5fa8"/><text x="390" y="87">OpenConfirm</text>
+    <rect x="500" y="60" width="120" height="44" rx="22" fill="#e6f3ec" stroke="#2a7d4f" stroke-width="2"/><text x="560" y="87" fill="#2a7d4f">Established</text>
+  </g>
+  <g stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#a)" fill="none">
+    <line x1="120" y1="82" x2="168" y2="82"/><line x1="280" y1="82" x2="328" y2="82"/><line x1="450" y1="82" x2="498" y2="82"/>
+    <path d="M590,60 C620,20 520,20 545,58"/>
+  </g>
+  <g font-size="11" text-anchor="middle">
+    <text x="144" y="48">TCP 연결</text><text x="144" y="62">→ OPEN 송신</text>
+    <text x="304" y="48">OPEN 수신·검증</text><text x="304" y="62">→ KEEPALIVE</text>
+    <text x="474" y="48">KEEPALIVE</text><text x="474" y="62">수신</text>
+    <text x="570" y="16">KEEPALIVE/UPDATE → hold 재설정</text>
+  </g>
+  <g stroke="#b3261e" stroke-width="1.4" marker-end="url(#r)" fill="none" stroke-dasharray="5 3">
+    <path d="M225,104 C225,180 70,180 70,106"/><path d="M390,104 C390,220 70,220 70,106"/><path d="M560,104 C560,260 70,260 70,106"/>
+  </g>
+  <g font-size="11" fill="#b3261e">
+    <text x="110" y="168">Bad Peer AS(2/2), 잘못된 BGP ID(2/3)</text>
+    <text x="200" y="212">Hold Timer 만료(4/0), NOTIFICATION 수신</text>
+    <text x="230" y="254">FSM 오류(5/0), Stop=Cease(6/2), maximum-prefix(6/1)</text>
+  </g>
+  <text x="320" y="290" text-anchor="middle" font-size="11">Fsm::handle(Event) → Vec&lt;Action&gt; : 입출력 없는 순수 함수로 상태 전이를 표현</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <text x="320" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">aya 프로젝트의 빌드·적재 흐름</text>
+  <rect x="20" y="40" width="170" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="105" y="64" text-anchor="middle" font-weight="700">xdp-drop-ebpf</text><text x="105" y="84" text-anchor="middle" font-size="11">no_std, aya-ebpf</text>
+  <rect x="235" y="40" width="170" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="320" y="64" text-anchor="middle" font-weight="700">rustc + bpf-linker</text><text x="320" y="84" text-anchor="middle" font-size="11">bpfel-unknown-none</text>
+  <rect x="450" y="40" width="170" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="535" y="64" text-anchor="middle" font-weight="700">ELF 오브젝트</text><text x="535" y="84" text-anchor="middle" font-size="11">프로그램 + 맵 + BTF</text>
+  <rect x="450" y="140" width="170" height="60" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="535" y="164" text-anchor="middle" font-weight="700">xdp-drop (사용자 공간)</text><text x="535" y="184" text-anchor="middle" font-size="11">include_bytes_aligned!</text>
+  <rect x="235" y="140" width="170" height="60" rx="6" fill="#2a7d4f"/><text x="320" y="164" text-anchor="middle" fill="#fff" font-weight="700">bpf() 시스템 호출</text><text x="320" y="184" text-anchor="middle" fill="#fff" font-size="11">맵 생성 · 프로그램 적재</text>
+  <rect x="20" y="140" width="170" height="60" rx="6" fill="#fdf1f0" stroke="#b3261e"/><text x="105" y="164" text-anchor="middle" font-weight="700" fill="#b3261e">검증기 (verifier)</text><text x="105" y="184" text-anchor="middle" font-size="11">경계·루프·타입 검사</text>
+  <rect x="20" y="230" width="600" height="50" rx="6" fill="#fff" stroke="#1f5fa8"/>
+  <text x="320" y="252" text-anchor="middle" font-weight="700">JIT → 인터페이스에 부착(attach) → 패킷마다 실행</text>
+  <text x="320" y="270" text-anchor="middle" font-size="11">사용자 공간은 맵(BLOCKLIST, COUNTERS)을 읽고 쓰며 정책을 바꾼다 — 재적재 불필요</text>
+  <g stroke="#1f5fa8" stroke-width="2" marker-end="url(#a)">
+    <line x1="190" y1="70" x2="233" y2="70"/><line x1="405" y1="70" x2="448" y2="70"/>
+    <line x1="535" y1="100" x2="535" y2="138"/><line x1="450" y1="170" x2="407" y2="170"/><line x1="235" y1="170" x2="192" y2="170"/>
+    <line x1="105" y1="200" x2="105" y2="228"/>
+  </g>
+</svg>

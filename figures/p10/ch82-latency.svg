@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" font-family="Pretendard, sans-serif" font-size="12">
+  <text x="320" y="22" text-anchor="middle" font-size="13" font-weight="700">조정된 누락(coordinated omission): 닫힌 루프 측정이 숨기는 지연</text>
+  <line x1="40" y1="70" x2="620" y2="70" stroke="#999"/><text x="40" y="58" font-weight="700">계획된 요청 시각 (10ms 간격)</text>
+  <g fill="#1f5fa8"><circle cx="60" cy="70" r="4"/><circle cx="120" cy="70" r="4"/><circle cx="180" cy="70" r="4"/><circle cx="240" cy="70" r="4"/><circle cx="300" cy="70" r="4"/><circle cx="360" cy="70" r="4"/><circle cx="420" cy="70" r="4"/><circle cx="480" cy="70" r="4"/><circle cx="540" cy="70" r="4"/></g>
+  <line x1="40" y1="140" x2="620" y2="140" stroke="#999"/><text x="40" y="118" font-weight="700">닫힌 루프 클라이언트가 실제로 보낸 시각</text>
+  <rect x="60" y="130" width="8" height="20" fill="#2a7d4f"/><rect x="120" y="130" width="8" height="20" fill="#2a7d4f"/>
+  <rect x="180" y="130" width="300" height="20" fill="#b3261e"/><text x="330" y="145" text-anchor="middle" fill="#fff" font-size="11">서버 멈춤 50ms — 요청 1건만 느림으로 기록</text>
+  <rect x="480" y="130" width="8" height="20" fill="#2a7d4f"/><rect x="540" y="130" width="8" height="20" fill="#2a7d4f"/>
+  <rect x="40" y="180" width="580" height="86" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="54" y="202" font-size="12">닫힌 루프: 멈춤 동안 요청을 "보내지 않았으므로" 기록된 표본 9개 중 느린 것 1개 → p90 정상</text>
+  <text x="54" y="224" font-size="12">열린 루프: 240·300·360·420ms 에 보냈어야 할 요청 4건도 각각 40·30·20·10ms 대기</text>
+  <text x="54" y="246" font-size="12" fill="#b3261e">→ 실제 사용자 경험은 5/9 가 느림. 보정: 계획 시각 기준으로 지연을 잰다(wrk2, HdrHistogram)</text>
+</svg>

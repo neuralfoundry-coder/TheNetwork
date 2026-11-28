@@ -1,0 +1,12 @@
+[package]
+name = "xdp-drop-ebpf"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+aya-ebpf = "0.3"
+ch79-xdpcommon = { path = "../../../crates/ch79-xdpcommon" }
+
+[[bin]]
+name = "xdp-drop-ebpf"
+path = "src/main.rs"

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <text x="320" y="22" text-anchor="middle" font-size="13" font-weight="700">체이닝 키 C 와 해시 H 의 진화</text>
+  <g font-size="11" text-anchor="middle">
+    <rect x="10" y="50" width="90" height="40" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="55" y="68">C0=HASH</text><text x="55" y="82">(CONSTRUCTION)</text>
+    <rect x="115" y="50" width="80" height="40" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="155" y="68">KDF1</text><text x="155" y="82">E_i pub</text>
+    <rect x="210" y="50" width="80" height="40" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="250" y="68">KDF2</text><text x="250" y="82">DH(es)</text>
+    <rect x="305" y="50" width="80" height="40" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="345" y="68">KDF2</text><text x="345" y="82">DH(ss)</text>
+    <rect x="400" y="50" width="70" height="40" rx="6" fill="#eef4fb" stroke="#2a7d4f"/><text x="435" y="68">KDF1</text><text x="435" y="82">ee, se</text>
+    <rect x="485" y="50" width="70" height="40" rx="6" fill="#fdf1f0" stroke="#b3261e"/><text x="520" y="68">KDF3</text><text x="520" y="82">psk</text>
+    <rect x="565" y="50" width="70" height="40" rx="6" fill="#2a7d4f"/><text x="600" y="68" fill="#fff">KDF2(ε)</text><text x="600" y="82" fill="#fff">전송 키</text>
+  </g>
+  <g stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#a)"><line x1="100" y1="70" x2="113" y2="70"/><line x1="195" y1="70" x2="208" y2="70"/><line x1="290" y1="70" x2="303" y2="70"/><line x1="385" y1="70" x2="398" y2="70"/><line x1="470" y1="70" x2="483" y2="70"/><line x1="555" y1="70" x2="563" y2="70"/></g>
+  <g font-size="11"><text x="250" y="112" text-anchor="middle">→ k: s 암호화</text><text x="345" y="112" text-anchor="middle">→ k: 시각 암호화</text><text x="520" y="112" text-anchor="middle">→ t→H, k: empty</text></g>
+  <rect x="10" y="140" width="620" height="40" rx="6" fill="#fff" stroke="#1f5fa8"/>
+  <text x="320" y="165" text-anchor="middle" font-size="12">H = HASH(H ‖ 보낸 모든 공개값·암호문) — 각 AEAD 의 연관 데이터(AD)로 쓰여 대본 전체를 묶는다</text>
+  <rect x="10" y="200" width="300" height="86" rx="6" fill="#eef4fb" stroke="#2a7d4f"/>
+  <text x="24" y="222" font-weight="700" fill="#2a7d4f">보장되는 성질</text>
+  <text x="24" y="242" font-size="11">상호 인증 (ss, se, es)</text>
+  <text x="24" y="258" font-size="11">순방향 비밀성 (ee: 임시 키)</text>
+  <text x="24" y="274" font-size="11">신원 은닉 (개시자 S_i 는 암호화되어 전송)</text>
+  <rect x="330" y="200" width="300" height="86" rx="6" fill="#fdf1f0" stroke="#b3261e"/>
+  <text x="344" y="222" font-weight="700" fill="#b3261e">psk 의 역할</text>
+  <text x="344" y="242" font-size="11">마지막 단계에 대칭키를 섞는다</text>
+  <text x="344" y="258" font-size="11">X25519 가 양자컴퓨터로 깨져도</text>
+  <text x="344" y="274" font-size="11">psk 를 모르면 세션 키 복원 불가</text>
+</svg>

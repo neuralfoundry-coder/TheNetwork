@@ -1,0 +1,13 @@
+[package]
+name = "ch76-tlsproxy"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tokio = { version = "1.51", features = ["net", "io-util", "time", "rt-multi-thread", "macros"] }
+rustls = { version = "0.23.46", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+tokio-rustls = { version = "0.26.4", default-features = false, features = ["ring", "tls12", "logging"] }
+
+[dev-dependencies]
+rcgen = "0.13.2"

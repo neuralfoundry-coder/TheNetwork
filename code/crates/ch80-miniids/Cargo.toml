@@ -1,0 +1,11 @@
+[package]
+name = "ch80-miniids"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ch74-pktparse = { path = "../ch74-pktparse" }
+
+[dev-dependencies]
+etherparse = "0.21"

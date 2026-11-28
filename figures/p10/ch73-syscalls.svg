@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <text x="160" y="22" text-anchor="middle" font-weight="800" fill="#1f5fa8" font-size="13">서버</text>
+  <text x="480" y="22" text-anchor="middle" font-weight="800" fill="#1f5fa8" font-size="13">클라이언트</text>
+  <g fill="#eef4fb" stroke="#1f5fa8">
+    <rect x="90" y="35" width="140" height="28" rx="5"/><rect x="90" y="75" width="140" height="28" rx="5"/>
+    <rect x="90" y="115" width="140" height="28" rx="5"/><rect x="90" y="175" width="140" height="28" rx="5"/>
+    <rect x="90" y="215" width="140" height="28" rx="5"/><rect x="90" y="255" width="140" height="28" rx="5"/>
+    <rect x="410" y="115" width="140" height="28" rx="5"/><rect x="410" y="175" width="140" height="28" rx="5"/>
+    <rect x="410" y="215" width="140" height="28" rx="5"/><rect x="410" y="255" width="140" height="28" rx="5"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="160" y="54">socket()</text><text x="160" y="94">bind() / listen()</text>
+    <text x="160" y="134" fill="#b3261e" font-weight="700">accept() ⏸ 블록</text>
+    <text x="160" y="194" fill="#b3261e">read() ⏸ 블록</text><text x="160" y="234">write()</text><text x="160" y="274">close()</text>
+    <text x="480" y="134">connect() ⏸</text><text x="480" y="194">write()</text>
+    <text x="480" y="234" fill="#b3261e">read() ⏸ 블록</text><text x="480" y="274">close()</text>
+  </g>
+  <g stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#a)" fill="none">
+    <line x1="408" y1="129" x2="232" y2="129"/><line x1="408" y1="189" x2="232" y2="189"/>
+    <line x1="232" y1="229" x2="408" y2="229"/><line x1="408" y1="269" x2="232" y2="269"/>
+  </g>
+  <g font-size="11" fill="#2a7d4f" text-anchor="middle">
+    <text x="320" y="122">3방향 핸드셰이크 (SYN, SYN/ACK, ACK)</text>
+    <text x="320" y="182">요청 바이트</text><text x="320" y="222">응답 바이트</text><text x="320" y="262">FIN → read()가 0 반환</text>
+  </g>
+  <text x="20" y="160" font-size="11" fill="#b3261e" transform="rotate(-90 20 160)">⏸ = 스레드가 커널에서 잠듦</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" font-family="Pretendard, sans-serif" font-size="12">
+  <text x="20" y="22" font-weight="800" fill="#1f5fa8" font-size="13">pcap 파일 구조 (libpcap 2.4)</text>
+  <rect x="20" y="36" width="160" height="60" fill="#1f5fa8"/>
+  <text x="100" y="60" fill="#fff" text-anchor="middle" font-weight="700">글로벌 헤더 24B</text>
+  <text x="100" y="80" fill="#fff" text-anchor="middle" font-size="11">magic·버전·snaplen·linktype</text>
+  <g stroke="#2a7d4f"><rect x="180" y="36" width="80" height="60" fill="#e6f2ea"/><rect x="260" y="36" width="110" height="60" fill="#fff"/>
+  <rect x="370" y="36" width="80" height="60" fill="#e6f2ea"/><rect x="450" y="36" width="170" height="60" fill="#fff"/></g>
+  <g text-anchor="middle" font-size="11"><text x="220" y="62">레코드 헤더</text><text x="220" y="78">16B</text>
+  <text x="315" y="70">프레임 #1</text><text x="410" y="62">레코드 헤더</text><text x="410" y="78">16B</text><text x="535" y="70">프레임 #2 …</text></g>
+  <rect x="20" y="120" width="290" height="115" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="35" y="142" font-weight="700" fill="#1f5fa8">magic 으로 판별</text>
+  <g font-size="11"><text x="35" y="162">a1 b2 c3 d4 : µs, 쓴 기계와 같은 순서</text>
+  <text x="35" y="180">d4 c3 b2 a1 : µs, 바이트 순서 반대</text>
+  <text x="35" y="198">a1 b2 3c 4d : ns 타임스탬프</text>
+  <text x="35" y="216">0a 0d 0d 0a : pcapng (별도 형식)</text></g>
+  <rect x="330" y="120" width="290" height="115" rx="6" fill="#fff" stroke="#b3261e"/>
+  <text x="345" y="142" font-weight="700" fill="#b3261e">레코드 헤더 필드</text>
+  <g font-size="11"><text x="345" y="162">ts_sec(4) · ts_usec/nsec(4)</text>
+  <text x="345" y="180">incl_len(4): 파일에 저장된 길이</text>
+  <text x="345" y="198">orig_len(4): 회선상 원래 길이</text>
+  <text x="345" y="216" fill="#b3261e">incl_len 은 신뢰 불가 → 상한 검사</text></g>
+</svg>

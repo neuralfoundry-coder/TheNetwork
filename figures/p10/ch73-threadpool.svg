@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <rect x="10" y="100" width="120" height="60" rx="8" fill="#1f5fa8"/>
+  <text x="70" y="126" fill="#fff" text-anchor="middle" font-weight="700">메인 스레드</text>
+  <text x="70" y="145" fill="#fff" text-anchor="middle" font-size="11">incoming() 루프</text>
+  <rect x="180" y="95" width="170" height="70" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="265" y="118" text-anchor="middle" font-weight="700">mpsc 채널 (Job 큐)</text>
+  <g fill="#fff" stroke="#1f5fa8"><rect x="192" y="130" width="28" height="24"/><rect x="224" y="130" width="28" height="24"/><rect x="256" y="130" width="28" height="24"/><rect x="288" y="130" width="28" height="24"/></g>
+  <text x="265" y="185" text-anchor="middle" font-size="11">Arc&lt;Mutex&lt;Receiver&gt;&gt;</text>
+  <g fill="#eef4fb" stroke="#2a7d4f">
+    <rect x="420" y="20" width="200" height="44" rx="6"/><rect x="420" y="78" width="200" height="44" rx="6"/>
+    <rect x="420" y="136" width="200" height="44" rx="6"/><rect x="420" y="194" width="200" height="44" rx="6"/>
+  </g>
+  <g text-anchor="middle"><text x="520" y="47">worker-0 : handle_client</text><text x="520" y="105">worker-1 : handle_client</text>
+  <text x="520" y="163">worker-2 : recv() 대기</text><text x="520" y="221">worker-3 : recv() 대기</text></g>
+  <g stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#b)" fill="none">
+    <line x1="130" y1="130" x2="178" y2="130"/>
+    <path d="M350 120 C380 100 390 50 418 42"/><path d="M350 125 C385 115 395 100 418 100"/>
+    <path d="M350 135 C385 145 395 158 418 158"/><path d="M350 140 C380 165 390 210 418 216"/>
+  </g>
+  <text x="70" y="200" text-anchor="middle" font-size="11" fill="#b3261e">스레드 수 = 동시 처리 상한</text>
+  <text x="70" y="216" text-anchor="middle" font-size="11" fill="#b3261e">초과분은 큐에서 대기</text>
+</svg>

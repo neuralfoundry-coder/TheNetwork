@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Pretendard, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <text x="320" y="22" text-anchor="middle" font-weight="700" font-size="13">SNI 기반 라우팅: 종단 모드와 패스스루 모드</text>
+  <rect x="10" y="110" width="110" height="70" rx="8" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="65" y="140" text-anchor="middle" font-weight="700">클라이언트</text><text x="65" y="160" text-anchor="middle" font-size="11">SNI=a.test</text>
+  <rect x="180" y="40" width="220" height="100" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="2"/>
+  <text x="290" y="62" text-anchor="middle" font-weight="700" fill="#1f5fa8">종단(termination)</text>
+  <text x="290" y="84" text-anchor="middle">rustls 핸드셰이크</text>
+  <text x="290" y="102" text-anchor="middle">ResolvesServerCertUsingSni</text>
+  <text x="290" y="120" text-anchor="middle" font-size="11">평문을 볼 수 있음 (L7 정책 가능)</text>
+  <rect x="180" y="160" width="220" height="100" rx="8" fill="#fff" stroke="#2a7d4f" stroke-width="2"/>
+  <text x="290" y="182" text-anchor="middle" font-weight="700" fill="#2a7d4f">패스스루(passthrough)</text>
+  <text x="290" y="204" text-anchor="middle">peek → parse_sni</text>
+  <text x="290" y="222" text-anchor="middle">ClientHello만 엿봄</text>
+  <text x="290" y="240" text-anchor="middle" font-size="11">암호문 그대로 전달 (키 없음)</text>
+  <rect x="470" y="40" width="160" height="50" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="550" y="70" text-anchor="middle">백엔드 A (평문)</text>
+  <rect x="470" y="105" width="160" height="50" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="550" y="135" text-anchor="middle">백엔드 B (평문)</text>
+  <rect x="470" y="190" width="160" height="50" rx="6" fill="#eef4fb" stroke="#2a7d4f"/><text x="550" y="212" text-anchor="middle">TLS 서버</text><text x="550" y="228" text-anchor="middle" font-size="11">(인증서·키 보유)</text>
+  <g stroke="#1f5fa8" stroke-width="2" marker-end="url(#a)" fill="none">
+    <line x1="120" y1="135" x2="178" y2="95"/><line x1="120" y1="155" x2="178" y2="205"/>
+    <line x1="400" y1="80" x2="468" y2="66"/><line x1="400" y1="110" x2="468" y2="128"/>
+    <line x1="400" y1="212" x2="468" y2="214"/>
+  </g>
+  <rect x="180" y="270" width="450" height="24" rx="4" fill="#fdf1f0" stroke="#b3261e"/>
+  <text x="405" y="287" text-anchor="middle" fill="#b3261e">모르는 SNI → 핸드셰이크 실패 / 연결 거부 (기본 거부)</text>
+</svg>

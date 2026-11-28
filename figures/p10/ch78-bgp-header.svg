@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Pretendard, sans-serif" font-size="12">
+  <text x="320" y="22" text-anchor="middle" font-weight="800" fill="#1f5fa8" font-size="13">BGP 공통 헤더(19B)와 OPEN 본문</text>
+  <rect x="20" y="36" width="380" height="36" fill="#eef4fb" stroke="#1f5fa8"/><text x="210" y="59" text-anchor="middle">Marker 16B (모두 0xFF)</text>
+  <rect x="400" y="36" width="140" height="36" fill="#eef4fb" stroke="#1f5fa8"/><text x="470" y="59" text-anchor="middle">Length 2B (19–4096)</text>
+  <rect x="540" y="36" width="80" height="36" fill="#eef4fb" stroke="#1f5fa8"/><text x="580" y="59" text-anchor="middle">Type 1B</text>
+  <text x="20" y="92" font-size="11">Type: 1 OPEN · 2 UPDATE · 3 NOTIFICATION · 4 KEEPALIVE(본문 없음 → 19B)</text>
+  <rect x="20" y="110" width="60" height="36" fill="#fff" stroke="#2a7d4f"/><text x="50" y="133" text-anchor="middle" font-size="11">Ver=4</text>
+  <rect x="80" y="110" width="110" height="36" fill="#fff" stroke="#2a7d4f"/><text x="135" y="133" text-anchor="middle" font-size="11">My AS 2B</text>
+  <rect x="190" y="110" width="110" height="36" fill="#fff" stroke="#2a7d4f"/><text x="245" y="133" text-anchor="middle" font-size="11">Hold Time 2B</text>
+  <rect x="300" y="110" width="160" height="36" fill="#fff" stroke="#2a7d4f"/><text x="380" y="133" text-anchor="middle" font-size="11">BGP Identifier 4B</text>
+  <rect x="460" y="110" width="80" height="36" fill="#fff" stroke="#2a7d4f"/><text x="500" y="133" text-anchor="middle" font-size="11">OptLen 1B</text>
+  <rect x="540" y="110" width="80" height="36" fill="#fff" stroke="#2a7d4f"/><text x="580" y="133" text-anchor="middle" font-size="11">Opt…</text>
+  <text x="20" y="176" font-size="12" font-weight="700">선택 파라미터 = Capability(2) · 4옥텟 AS 능력(RFC 6793)</text>
+  <rect x="20" y="190" width="80" height="34" fill="#eef4fb" stroke="#1f5fa8"/><text x="60" y="212" text-anchor="middle" font-size="11">PType=2</text>
+  <rect x="100" y="190" width="80" height="34" fill="#eef4fb" stroke="#1f5fa8"/><text x="140" y="212" text-anchor="middle" font-size="11">PLen=6</text>
+  <rect x="180" y="190" width="80" height="34" fill="#eef4fb" stroke="#1f5fa8"/><text x="220" y="212" text-anchor="middle" font-size="11">Code=65</text>
+  <rect x="260" y="190" width="80" height="34" fill="#eef4fb" stroke="#1f5fa8"/><text x="300" y="212" text-anchor="middle" font-size="11">CLen=4</text>
+  <rect x="340" y="190" width="280" height="34" fill="#eef4fb" stroke="#1f5fa8"/><text x="480" y="212" text-anchor="middle" font-size="11">실제 AS 번호 4B (예: 4200000001)</text>
+  <text x="20" y="256" font-size="11" fill="#b3261e">AS가 65535보다 크면 My AS 칸에는 AS_TRANS(23456)를 넣고, 진짜 값은 능력에만 싣는다.</text>
+  <text x="20" y="278" font-size="11">헤더 Length 를 먼저 읽어야 TCP 바이트 스트림에서 메시지 경계를 찾을 수 있다(frame_len).</text>
+</svg>
