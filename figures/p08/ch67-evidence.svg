@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" font-family="Pretendard, sans-serif" font-size="12">
+  <rect width="640" height="330" fill="#fff"/>
+  <defs><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f5fa8"/></marker></defs>
+  <text x="90" y="22" text-anchor="middle" font-weight="700" fill="#1f5fa8" font-size="13">수집 지점</text>
+  <g fill="#eef4fb" stroke="#1f5fa8">
+    <rect x="20" y="34" width="140" height="34" rx="5"/><rect x="20" y="78" width="140" height="34" rx="5"/>
+    <rect x="20" y="122" width="140" height="34" rx="5"/><rect x="20" y="166" width="140" height="34" rx="5"/>
+    <rect x="20" y="210" width="140" height="34" rx="5"/>
+  </g>
+  <g text-anchor="middle" fill="#1f5fa8"><text x="90" y="56">AI 게이트웨이</text><text x="90" y="100">에이전트 런타임</text>
+    <text x="90" y="144">프록시·DNS·방화벽</text><text x="90" y="188">ID 공급자</text><text x="90" y="232">모델 레지스트리·CI</text></g>
+  <rect x="210" y="100" width="130" height="80" rx="6" fill="#1f5fa8"/>
+  <text x="275" y="132" text-anchor="middle" fill="#fff" font-weight="700">정규화·분리</text>
+  <text x="275" y="150" text-anchor="middle" fill="#fff" font-size="11">trace_id 상관</text>
+  <text x="275" y="166" text-anchor="middle" fill="#fff" font-size="11">원문→content_ref</text>
+  <g stroke="#1f5fa8" stroke-width="1.3" marker-end="url(#b)">
+    <line x1="160" y1="51" x2="208" y2="115"/><line x1="160" y1="95" x2="208" y2="128"/><line x1="160" y1="139" x2="208" y2="140"/>
+    <line x1="160" y1="183" x2="208" y2="152"/><line x1="160" y1="227" x2="208" y2="166"/>
+    <line x1="340" y1="120" x2="388" y2="58"/><line x1="340" y1="140" x2="388" y2="128"/><line x1="340" y1="160" x2="388" y2="198"/>
+  </g>
+  <text x="490" y="22" text-anchor="middle" font-weight="700" fill="#1f5fa8" font-size="13">계층화 저장</text>
+  <rect x="390" y="36" width="200" height="44" rx="5" fill="#eef4fb" stroke="#2a7d4f"/><text x="490" y="55" text-anchor="middle" fill="#2a7d4f" font-weight="700">메타데이터 (SIEM)</text><text x="490" y="71" text-anchor="middle" font-size="11">1–3년 · SOC·감사</text>
+  <rect x="390" y="106" width="200" height="44" rx="5" fill="#eef4fb" stroke="#1f5fa8"/><text x="490" y="125" text-anchor="middle" fill="#1f5fa8" font-weight="700">마스킹본</text><text x="490" y="141" text-anchor="middle" font-size="11">6–12개월 · 승인 필요</text>
+  <rect x="390" y="176" width="200" height="44" rx="5" fill="#fff" stroke="#b3261e" stroke-width="1.5"/><text x="490" y="195" text-anchor="middle" fill="#b3261e" font-weight="700">원문 (WORM)</text><text x="490" y="211" text-anchor="middle" font-size="11">30–90일 · 법무 승인 + 2인 통제</text>
+  <rect x="210" y="262" width="380" height="50" rx="6" fill="#2a7d4f"/>
+  <text x="400" y="283" text-anchor="middle" fill="#fff" font-weight="700">무결성: 시간 단위 해시 체인 → RFC 3161 타임스탬프</text>
+  <text x="400" y="300" text-anchor="middle" fill="#fff" font-size="11">객체 잠금(규정 준수 모드) · legal hold 시 삭제 중단</text>
+  <line x1="490" y1="220" x2="490" y2="260" stroke="#2a7d4f" stroke-width="1.5" marker-end="url(#b)"/>
+  <text x="90" y="285" text-anchor="middle" fill="#555" font-size="11">조회: 준수 매트릭스의</text><text x="90" y="300" text-anchor="middle" fill="#555" font-size="11">증거 쿼리 → 감사 응답</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" font-family="Pretendard, sans-serif" font-size="12">
+  <rect width="640" height="260" fill="#fff"/>
+  <text x="320" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">무작위 분할과 시간 분할</text>
+  <text x="20" y="56" font-weight="700" fill="#b3261e">무작위 분할 (누수)</text>
+  <g>
+    <rect x="160" y="40" width="40" height="26" fill="#1f5fa8"/><rect x="200" y="40" width="40" height="26" fill="#b3261e"/><rect x="240" y="40" width="40" height="26" fill="#1f5fa8"/><rect x="280" y="40" width="40" height="26" fill="#1f5fa8"/><rect x="320" y="40" width="40" height="26" fill="#b3261e"/><rect x="360" y="40" width="40" height="26" fill="#1f5fa8"/><rect x="400" y="40" width="40" height="26" fill="#b3261e"/><rect x="440" y="40" width="40" height="26" fill="#1f5fa8"/><rect x="480" y="40" width="40" height="26" fill="#1f5fa8"/><rect x="520" y="40" width="40" height="26" fill="#b3261e"/>
+  </g>
+  <text x="160" y="86" font-size="11" fill="#222">같은 캠페인·같은 호스트의 플로가 학습과 평가 양쪽에 섞인다 → 모델이 IP·시간을 외워도 높은 점수</text>
+  <text x="20" y="136" font-weight="700" fill="#2a7d4f">시간 분할 (권장)</text>
+  <rect x="160" y="120" width="240" height="26" fill="#1f5fa8"/><rect x="400" y="120" width="20" height="26" fill="#eef4fb" stroke="#999"/><rect x="420" y="120" width="140" height="26" fill="#b3261e"/>
+  <g fill="#fff" text-anchor="middle"><text x="280" y="138">학습: 1~8주</text><text x="490" y="138">평가: 10~12주</text></g>
+  <text x="410" y="164" text-anchor="middle" font-size="11" fill="#222">완충 구간</text>
+  <text x="20" y="206" font-weight="700" fill="#1f5fa8">그룹 분할 (보완)</text>
+  <text x="160" y="206" font-size="11" fill="#222">호스트·캠페인·악성코드 패밀리 단위로 묶어 한쪽에만 배정 → 미지의 패밀리에 대한 일반화 측정</text>
+  <rect x="160" y="222" width="12" height="12" fill="#1f5fa8"/><text x="178" y="233" font-size="11">학습</text>
+  <rect x="220" y="222" width="12" height="12" fill="#b3261e"/><text x="238" y="233" font-size="11">평가</text>
+</svg>

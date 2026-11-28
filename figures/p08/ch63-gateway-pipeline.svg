@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" font-family="Pretendard, sans-serif" font-size="12">
+  <rect width="680" height="330" fill="#fff"/>
+  <text x="340" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">AI 게이트웨이 요청·응답 파이프라인</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker>
+  <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7d4f"/></marker></defs>
+  <rect x="10" y="60" width="70" height="44" rx="6" fill="#eef4fb" stroke="#1f5fa8"/>
+  <text x="45" y="80" text-anchor="middle">클라이언트</text><text x="45" y="96" text-anchor="middle" font-size="11">앱·에이전트</text>
+  <g fill="#eef4fb" stroke="#1f5fa8">
+    <rect x="100" y="50" width="88" height="64" rx="6"/><rect x="198" y="50" width="88" height="64" rx="6"/>
+    <rect x="296" y="50" width="88" height="64" rx="6"/><rect x="394" y="50" width="88" height="64" rx="6"/>
+  </g>
+  <g text-anchor="middle"><text x="144" y="74" font-weight="700">① 인증</text><text x="144" y="92" font-size="11">IdP·mTLS</text><text x="144" y="106" font-size="11">가상 키</text>
+  <text x="242" y="74" font-weight="700">② 한도</text><text x="242" y="92" font-size="11">TPM·예산</text><text x="242" y="106" font-size="11">동시 스트림</text>
+  <text x="340" y="74" font-weight="700">③ 입력 검사</text><text x="340" y="92" font-size="11">PII·비밀 마스킹</text><text x="340" y="106" font-size="11">인젝션 분류</text>
+  <text x="438" y="74" font-weight="700">④ 라우팅</text><text x="438" y="92" font-size="11">데이터 등급</text><text x="438" y="106" font-size="11">비용·페일오버</text></g>
+  <rect x="510" y="40" width="160" height="34" rx="6" fill="#1f5fa8"/><text x="590" y="62" text-anchor="middle" fill="#fff">사내 모델 (등급 C/S)</text>
+  <rect x="510" y="90" width="160" height="34" rx="6" fill="#1f5fa8"/><text x="590" y="112" text-anchor="middle" fill="#fff">외부 API (등급 P)</text>
+  <g stroke="#1f5fa8" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <line x1="80" y1="82" x2="98" y2="82"/><line x1="188" y1="82" x2="196" y2="82"/><line x1="286" y1="82" x2="294" y2="82"/><line x1="384" y1="82" x2="392" y2="82"/>
+    <line x1="482" y1="76" x2="508" y2="58"/><line x1="482" y1="90" x2="508" y2="106"/></g>
+  <g fill="#eef4fb" stroke="#2a7d4f">
+    <rect x="394" y="170" width="88" height="64" rx="6"/><rect x="296" y="170" width="88" height="64" rx="6"/><rect x="198" y="170" width="88" height="64" rx="6"/></g>
+  <g text-anchor="middle"><text x="438" y="194" font-weight="700">⑤ 스트림 계량</text><text x="438" y="212" font-size="11">누적 토큰</text><text x="438" y="226" font-size="11">상한 시 절단</text>
+  <text x="340" y="194" font-weight="700">⑥ 출력 검사</text><text x="340" y="212" font-size="11">PII 재검사</text><text x="340" y="226" font-size="11">URL·이미지 정제</text>
+  <text x="242" y="194" font-weight="700">⑦ 감사 기록</text><text x="242" y="212" font-size="11">gen_ai.* 속성</text><text x="242" y="226" font-size="11">판정·툴 호출</text></g>
+  <g stroke="#2a7d4f" stroke-width="1.5" fill="none" marker-end="url(#r)">
+    <path d="M590,124 L590,202 L484,202"/><line x1="394" y1="202" x2="386" y2="202"/><line x1="296" y1="202" x2="288" y2="202"/><path d="M198,202 L45,202 L45,106"/></g>
+  <rect x="100" y="262" width="382" height="50" rx="6" fill="#fff" stroke="#b3261e" stroke-dasharray="4 3"/>
+  <text x="291" y="282" text-anchor="middle" fill="#b3261e" font-weight="700">결정론적 통제(①②④⑤)는 경계, 확률적 검사(③⑥)는 센서</text>
+  <text x="291" y="300" text-anchor="middle" fill="#b3261e" font-size="11">검사기가 장애 나면 fail-closed(등급 C/S) 또는 fail-open+경보(등급 P)</text>
+  <text x="590" y="150" text-anchor="middle" font-size="11" fill="#2a7d4f">응답 경로</text>
+</svg>

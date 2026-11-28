@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220" font-family="Pretendard, sans-serif" font-size="12">
+<rect width="680" height="220" fill="#fff"/>
+<defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fa8"/></marker></defs>
+<rect x="15" y="50" width="96" height="60" rx="6" fill="#1f5fa8"/><text x="63" y="76" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">가설</text><text x="63" y="96" text-anchor="middle" fill="#fff" font-size="11">위협 보고서·헌팅</text>
+<line x1="111" y1="80" x2="127" y2="80" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#b)"/>
+<rect x="127" y="50" width="96" height="60" rx="6" fill="#1f5fa8"/><text x="175" y="76" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">작성</text><text x="175" y="96" text-anchor="middle" fill="#fff" font-size="11">Sigma·Suricata·Zeek</text>
+<line x1="223" y1="80" x2="239" y2="80" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#b)"/>
+<rect x="239" y="50" width="96" height="60" rx="6" fill="#1f5fa8"/><text x="287" y="76" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">테스트</text><text x="287" y="96" text-anchor="middle" fill="#fff" font-size="11">양성/음성 표본</text>
+<line x1="335" y1="80" x2="351" y2="80" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#b)"/>
+<rect x="351" y="50" width="96" height="60" rx="6" fill="#1f5fa8"/><text x="399" y="76" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">기록 모드</text><text x="399" y="96" text-anchor="middle" fill="#fff" font-size="11">1–2주 경보량 측정</text>
+<line x1="447" y1="80" x2="463" y2="80" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#b)"/>
+<rect x="463" y="50" width="96" height="60" rx="6" fill="#2a7d4f"/><text x="511" y="76" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">경보 모드</text><text x="511" y="96" text-anchor="middle" fill="#fff" font-size="11">사례 단위 판단</text>
+<line x1="559" y1="80" x2="575" y2="80" stroke="#1f5fa8" stroke-width="1.5" marker-end="url(#b)"/>
+<rect x="575" y="50" width="96" height="60" rx="6" fill="#1f5fa8"/><text x="623" y="76" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">튜닝·폐기</text><text x="623" y="96" text-anchor="middle" fill="#fff" font-size="11">오탐 피드백</text>
+<path d="M631 110 V170 H63 V112" fill="none" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#b)"/>
+<text x="340" y="190" text-anchor="middle" fill="#b3261e">분석가 판정(참 양성/무해/오탐)과 새 위협 보고서가 다음 가설이 된다</text>
+<text x="340" y="30" text-anchor="middle" fill="#1f5fa8" font-weight="700" font-size="13">탐지 규칙의 수명 주기 (Detection as Code)</text></svg>

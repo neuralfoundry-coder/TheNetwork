@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Pretendard, sans-serif" font-size="12">
+  <rect width="640" height="300" fill="#fff"/>
+  <text x="320" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">UET 전송 계층의 하위 계층 구성</text>
+  <g stroke="#1f5fa8" fill="#eef4fb">
+    <rect x="60" y="40" width="380" height="40" rx="5"/><rect x="60" y="90" width="380" height="40" rx="5"/>
+    <rect x="60" y="140" width="380" height="40" rx="5"/><rect x="60" y="190" width="380" height="40" rx="5"/>
+  </g>
+  <rect x="455" y="40" width="130" height="190" rx="5" fill="#b3261e" opacity="0.12" stroke="#b3261e"/>
+  <g text-anchor="middle" fill="#1f5fa8">
+    <text x="250" y="65">libfabric API (fi_send, fi_write, 집합 통신)</text>
+    <text x="250" y="115">SES: 의미 계층 — 메시지·RMA·태그 매칭</text>
+    <text x="250" y="165">PDS: 패킷 전달 — ROD / RUD / RUDI / UUD</text>
+    <text x="250" y="215">CMS: 혼잡 관리 — NSCC + RCCC</text>
+  </g>
+  <g text-anchor="middle" fill="#b3261e"><text x="520" y="120">TSS</text><text x="520" y="138" font-size="11">작업 단위 키로</text><text x="520" y="153" font-size="11">암호화·인증</text></g>
+  <rect x="60" y="245" width="525" height="35" rx="5" fill="#2a7d4f" opacity="0.15" stroke="#2a7d4f"/>
+  <text x="322" y="267" text-anchor="middle" fill="#2a7d4f">IP / 이더넷 (선택: 패킷 트리밍, LLR, CBFC)</text>
+</svg>

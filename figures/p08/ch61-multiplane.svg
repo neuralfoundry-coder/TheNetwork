@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" font-family="Pretendard, sans-serif" font-size="12">
+  <rect width="640" height="320" fill="#fff"/>
+  <text x="320" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">멀티 플레인: 800G NIC → 4 × 200G, 플레인별 독립 패브릭</text>
+  <g fill="#eef4fb" stroke="#1f5fa8">
+    <rect x="30" y="50" width="130" height="200" rx="6"/><rect x="480" y="50" width="130" height="200" rx="6"/>
+  </g>
+  <g text-anchor="middle" fill="#1f5fa8"><text x="95" y="72">GPU 서버 A</text><text x="545" y="72">GPU 서버 B</text><text x="95" y="240" font-size="11">NIC 800G</text><text x="545" y="240" font-size="11">NIC 800G</text></g>
+  <g fill="#1f5fa8"><rect x="135" y="90" width="20" height="18"/><rect x="135" y="130" width="20" height="18"/><rect x="135" y="170" width="20" height="18"/><rect x="135" y="210" width="20" height="18"/>
+  <rect x="485" y="90" width="20" height="18"/><rect x="485" y="130" width="20" height="18"/><rect x="485" y="170" width="20" height="18"/><rect x="485" y="210" width="20" height="18"/></g>
+  <g fill="#2a7d4f"><rect x="270" y="84" width="100" height="28" rx="4"/><rect x="270" y="124" width="100" height="28" rx="4"/><rect x="270" y="164" width="100" height="28" rx="4"/></g>
+  <rect x="270" y="204" width="100" height="28" rx="4" fill="#b3261e"/>
+  <g fill="#fff" text-anchor="middle"><text x="320" y="103">플레인 0</text><text x="320" y="143">플레인 1</text><text x="320" y="183">플레인 2</text><text x="320" y="223">플레인 3 (장애)</text></g>
+  <g stroke="#2a7d4f" stroke-width="2"><line x1="155" y1="99" x2="270" y2="98"/><line x1="370" y1="98" x2="485" y2="99"/><line x1="155" y1="139" x2="270" y2="138"/><line x1="370" y1="138" x2="485" y2="139"/><line x1="155" y1="179" x2="270" y2="178"/><line x1="370" y1="178" x2="485" y2="179"/></g>
+  <g stroke="#b3261e" stroke-width="2" stroke-dasharray="5 4"><line x1="155" y1="219" x2="270" y2="218"/><line x1="370" y1="218" x2="485" y2="219"/></g>
+  <text x="320" y="275" text-anchor="middle" fill="#333">플레인 3이 죽어도 나머지 세 플레인으로 600G 유지 — 장애 반경은 패브릭의 1/4</text>
+  <text x="320" y="297" text-anchor="middle" fill="#333" font-size="11">각 플레인은 별도 리프·스파인 계층(그림에서는 한 상자로 축약)</text>
+</svg>

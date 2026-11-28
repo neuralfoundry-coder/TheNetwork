@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" font-family="Pretendard, sans-serif" font-size="12">
+  <rect width="660" height="300" fill="#fff"/>
+  <text x="330" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">능력 분리 패턴: 계획 모델과 격리 모델</text>
+  <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fa8"/></marker></defs>
+  <rect x="20" y="50" width="110" height="44" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="75" y="70" text-anchor="middle">사용자 요청</text><text x="75" y="86" text-anchor="middle" font-size="11">(신뢰)</text>
+  <rect x="170" y="40" width="150" height="64" rx="6" fill="#1f5fa8"/><text x="245" y="66" text-anchor="middle" fill="#fff" font-weight="700">계획 모델 (P-LLM)</text><text x="245" y="86" text-anchor="middle" fill="#fff" font-size="11">비신뢰 데이터를 보지 않음</text>
+  <rect x="360" y="40" width="150" height="64" rx="6" fill="#eef4fb" stroke="#1f5fa8"/><text x="435" y="66" text-anchor="middle" font-weight="700">실행기(인터프리터)</text><text x="435" y="86" text-anchor="middle" font-size="11">출처 태그·정책 검사</text>
+  <rect x="540" y="40" width="100" height="64" rx="6" fill="#2a7d4f"/><text x="590" y="66" text-anchor="middle" fill="#fff">툴 호출</text><text x="590" y="86" text-anchor="middle" fill="#fff" font-size="11">메일·DB·웹</text>
+  <rect x="360" y="170" width="150" height="64" rx="6" fill="#fff" stroke="#b3261e"/><text x="435" y="196" text-anchor="middle" fill="#b3261e" font-weight="700">격리 모델 (Q-LLM)</text><text x="435" y="216" text-anchor="middle" fill="#b3261e" font-size="11">툴 권한 없음, 값만 추출</text>
+  <rect x="540" y="170" width="100" height="64" rx="6" fill="#fff" stroke="#b3261e"/><text x="590" y="196" text-anchor="middle" fill="#b3261e">비신뢰 데이터</text><text x="590" y="216" text-anchor="middle" fill="#b3261e" font-size="11">메일 본문·웹</text>
+  <g stroke="#1f5fa8" stroke-width="1.5" fill="none" marker-end="url(#b)">
+    <line x1="130" y1="72" x2="168" y2="72"/><line x1="320" y1="72" x2="358" y2="72"/><line x1="510" y1="72" x2="538" y2="72"/>
+    <line x1="590" y1="104" x2="590" y2="168"/><line x1="538" y1="202" x2="512" y2="202"/><path d="M420,168 L420,106"/><path d="M450,106 L450,168"/></g>
+  <text x="330" y="140" font-size="11" fill="#1f5fa8">계획 = 코드(데이터 흐름 고정)</text>
+  <text x="458" y="140" font-size="11" fill="#555">추출 요청 / 태그된 값</text>
+  <rect x="20" y="248" width="620" height="44" rx="6" fill="#eef4fb"/>
+  <text x="330" y="266" text-anchor="middle">비신뢰 데이터는 값으로만 흐르고 제어 흐름을 바꾸지 못한다.</text>
+  <text x="330" y="284" text-anchor="middle">외부 전송 인자에 비신뢰 태그가 붙어 있으면 정책이 차단하거나 인간 승인을 요구한다.</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" font-family="Pretendard, sans-serif" font-size="12">
+<rect width="700" height="300" fill="#fff"/>
+<text x="350" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#b3261e">공격 단계 (에이전트 루프가 수행)</text>
+<text x="350" y="282" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5fa8">관측 센서 (방어자)</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker></defs>
+<rect x="20" y="40" width="84" height="40" rx="5" fill="#b3261e"/><text x="62" y="64" text-anchor="middle" fill="#fff">정찰</text>
+<line x1="104" y1="60" x2="116" y2="60" stroke="#b3261e" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="62" y1="80" x2="62" y2="200" stroke="#1f5fa8" stroke-dasharray="4 3"/>
+<rect x="20" y="200" width="84" height="40" rx="5" fill="#eef4fb" stroke="#1f5fa8"/><text x="62" y="224" text-anchor="middle" fill="#1f5fa8">WAF·CDN</text>
+<rect x="116" y="40" width="84" height="40" rx="5" fill="#b3261e"/><text x="158" y="64" text-anchor="middle" fill="#fff">취약점 확인</text>
+<line x1="200" y1="60" x2="212" y2="60" stroke="#b3261e" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="158" y1="80" x2="158" y2="200" stroke="#1f5fa8" stroke-dasharray="4 3"/>
+<rect x="116" y="200" width="84" height="40" rx="5" fill="#eef4fb" stroke="#1f5fa8"/><text x="158" y="224" text-anchor="middle" fill="#1f5fa8">WAF·IDS</text>
+<rect x="212" y="40" width="84" height="40" rx="5" fill="#b3261e"/><text x="254" y="64" text-anchor="middle" fill="#fff">초기 접근</text>
+<line x1="296" y1="60" x2="308" y2="60" stroke="#b3261e" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="254" y1="80" x2="254" y2="200" stroke="#1f5fa8" stroke-dasharray="4 3"/>
+<rect x="212" y="200" width="84" height="40" rx="5" fill="#2a7d4f" stroke="#1f5fa8"/><text x="254" y="224" text-anchor="middle" fill="#fff">VPN·IdP</text>
+<rect x="308" y="40" width="84" height="40" rx="5" fill="#b3261e"/><text x="350" y="64" text-anchor="middle" fill="#fff">자격증명</text>
+<line x1="392" y1="60" x2="404" y2="60" stroke="#b3261e" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="350" y1="80" x2="350" y2="200" stroke="#1f5fa8" stroke-dasharray="4 3"/>
+<rect x="308" y="200" width="84" height="40" rx="5" fill="#eef4fb" stroke="#1f5fa8"/><text x="350" y="224" text-anchor="middle" fill="#1f5fa8">EDR·LDAP</text>
+<rect x="404" y="40" width="84" height="40" rx="5" fill="#b3261e"/><text x="446" y="64" text-anchor="middle" fill="#fff">내부 이동</text>
+<line x1="488" y1="60" x2="500" y2="60" stroke="#b3261e" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="446" y1="80" x2="446" y2="200" stroke="#1f5fa8" stroke-dasharray="4 3"/>
+<rect x="404" y="200" width="84" height="40" rx="5" fill="#2a7d4f" stroke="#1f5fa8"/><text x="446" y="224" text-anchor="middle" fill="#fff">Zeek·IdP</text>
+<rect x="500" y="40" width="84" height="40" rx="5" fill="#b3261e"/><text x="542" y="64" text-anchor="middle" fill="#fff">수집·분류</text>
+<line x1="584" y1="60" x2="596" y2="60" stroke="#b3261e" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="542" y1="80" x2="542" y2="200" stroke="#1f5fa8" stroke-dasharray="4 3"/>
+<rect x="500" y="200" width="84" height="40" rx="5" fill="#eef4fb" stroke="#1f5fa8"/><text x="542" y="224" text-anchor="middle" fill="#1f5fa8">DB 감사</text>
+<rect x="596" y="40" width="84" height="40" rx="5" fill="#b3261e"/><text x="638" y="64" text-anchor="middle" fill="#fff">반출</text>
+<line x1="638" y1="80" x2="638" y2="200" stroke="#1f5fa8" stroke-dasharray="4 3"/>
+<rect x="596" y="200" width="84" height="40" rx="5" fill="#2a7d4f" stroke="#1f5fa8"/><text x="638" y="224" text-anchor="middle" fill="#fff">프록시·FW</text>
+<rect x="20" y="110" width="660" height="60" rx="6" fill="#eef4fb"/>
+<text x="350" y="134" text-anchor="middle" fill="#1f5fa8" font-weight="700">SIEM 상관: 같은 호스트·계정을 10분 창으로 묶어 점수화</text>
+<text x="350" y="155" text-anchor="middle" fill="#1f5fa8" font-size="11">요청 간격 · 팬아웃 · 성공 직후 전환 · 허니토큰 · 반출 바이트</text></svg>
