@@ -49,7 +49,7 @@
   [시기], [사례], [자동화된 것],
   [1988], [모리스 웜], [취약 서비스 탐색과 자기 전파. 인터넷 초기 호스트 상당수를 마비],
   [2000년대 초], [Code Red, SQL Slammer], [단일 취약점의 인터넷 규모 고속 확산. Slammer는 수 분 만에 확산],
-  [2010년대], [자동 스캐너·익스플로잇 프레임워크], [알려진 취약점 검증의 도구화],
+  [2000–2010년대], [자동 스캐너·익스플로잇 프레임워크(Metasploit 등)], [알려진 취약점 검증의 도구화],
   [2016], [Mirai 봇넷], [IoT 기본 자격증명 대입의 자동화, 대규모 DDoS],
   [2016], [DARPA Cyber Grand Challenge], [기계 간 자동 공방. 카네기멜런 기반 팀의 Mayhem 우승],
   [2025], [AI 오케스트레이션 공격, AIxCC], [*판단* 의 일부 자동화: 표적 해석, 다음 단계 선택, 결과 정리],
@@ -428,13 +428,13 @@ alert tls $SERVER_NET any -> $EXTERNAL_NET 443 (
 alert tls $SERVER_NET any -> $EXTERNAL_NET 443 (
   msg:"POLICY server segment TLS to generative AI API";
   tls.sni; dotprefix; content:".googleapis.com"; endswith; nocase;
-  pcre:"/^generativelanguage\./";
+  pcre:"/^\.generativelanguage\./";
   flow:to_server,established;
   threshold:type limit, track by_src, count 1, seconds 3600;
   classtype:policy-violation; sid:6500002; rev:1;)
 ```
 
-`threshold` 는 같은 출발지에서 한 시간에 한 번만 경보를 내도록 한다. 장기 실행 프로세스가 수천 번 접속해도 경보는 하나여서, 분석가는 "어느 호스트가 새로 이런 연결을 시작했는가"에 집중할 수 있다. ECH(Encrypted Client Hello)가 확산되면 SNI가 보이지 않으므로, 이 규칙은 DNS 로그 규칙과 프록시 로그 규칙으로 보완해야 한다(제62장).
+지면 때문에 규칙을 여러 줄로 나눴지만, 실제 규칙 파일에서는 한 줄로 쓰거나 줄 끝에 `\`를 붙여 잇는다. `dotprefix` 는 버퍼 앞에 점을 붙이므로 `pcre` 도 점으로 시작하는 문자열에 맞춘다. `threshold` 는 같은 출발지에서 한 시간에 한 번만 경보를 내도록 한다. 장기 실행 프로세스가 수천 번 접속해도 경보는 하나여서, 분석가는 "어느 호스트가 새로 이런 연결을 시작했는가"에 집중할 수 있다. ECH(Encrypted Client Hello)가 확산되면 SNI가 보이지 않으므로, 이 규칙은 DNS 로그 규칙과 프록시 로그 규칙으로 보완해야 한다(제62장).
 
 === Zeek: 인증 성공 직후의 팬아웃
 
