@@ -1,14 +1,23 @@
 #import "style/theme.typ": *
 #show: book.with(title: "The Network — 네트워크 바이블")
 
-// 표지
-#page(header: none, footer: none, fill: rgb("#0d2747"))[
-  #v(70mm)
-  #text(36pt, weight: 800, fill: white)[The Network]
-  #v(2mm)
-  #text(20pt, fill: white)[네트워크 바이블]
-  #v(8mm)
-  #text(11pt, fill: rgb("#a9c6ea"))[고전에서 미래까지 · 글로벌 망 설계 · 보안과 AI · Rust 실전]
+// 표지 (원본 생성 벡터 아트: figures/cover/cover-art.svg, 외부 이미지·폰트 라이선스 문제 없음)
+#page(header: none, footer: none, margin: 0pt)[
+  #place(image("figures/cover/cover-art.svg", width: 100%, height: 100%))
+  #place(top + left, dx: 18mm, dy: 26mm)[
+    #text(10pt, fill: rgb("#7fd4ff"), tracking: 3pt, weight: 600)[THE COMPLETE NETWORK REFERENCE]
+    #v(4mm)
+    #text(46pt, weight: 900, fill: white)[The Network]
+    #v(-2mm)
+    #text(26pt, weight: 700, fill: rgb("#d8f1ff"))[네트워크 바이블]
+    #v(5mm)
+    #box(width: 40mm, height: 1.5mm, fill: rgb("#ffcf5a"))
+    #v(5mm)
+    #text(11pt, fill: white)[고전에서 미래까지 · 글로벌 망 설계 · 국내 금융·기관 망 \ 네트워크 보안 · AI 보안 · Rust 실전]
+  ]
+  #place(bottom + left, dx: 18mm, dy: -18mm)[
+    #text(9pt, fill: rgb("#a9c6ea"), tracking: 2pt)[CLASSIC · MODERN · FUTURE · SECURITY · AI · RUST]
+  ]
 ]
 
 #page(header: none, footer: none)[
