@@ -197,7 +197,7 @@ RFC 9370의 추가 키 교환은 IKE_SA_INIT에서 고전 DH를 먼저 수행하
 SKEYSEED(n) = prf(SK_d(n-1), SK(n) | Ni | Nr)
 ```
 
-strongSwan 6.x에서 위 설정의 `ke1_mlkem768` 이 이 추가 교환을 뜻한다. 숫자는 추가 교환 순번(1\~7)이며, `ke2_` 를 더하면 두 번째 PQ 알고리즘도 섞을 수 있다. 구현은 strongSwan의 `ml` 플러그인 또는 ML-KEM을 지원하는 OpenSSL(3.5 이상)·AWS-LC 백엔드에 의존하므로, 배포판 패키지가 어떤 플러그인으로 빌드되었는지 먼저 확인한다.
+strongSwan 6.x에서 위 설정의 `ke1_mlkem768` 이 이 추가 교환을 뜻한다. 숫자는 추가 교환 순번(1\~7)이며, `ke2_` 를 더하면 두 번째 PQ 알고리즘도 섞을 수 있다. 구현은 strongSwan의 `ml` 플러그인이나 ML-KEM을 지원하는 암호 백엔드(6.0.0 출시 시점 기준 Botan 3.6 이상의 `botan`, wolfSSL 5.7.4 이상의 `wolfssl`, AWS-LC 1.37 이상과 묶인 `openssl` 플러그인)에 의존하므로, 배포판 패키지가 어떤 플러그인으로 빌드되었는지 먼저 확인한다.
 
 ```
 # 지원 여부와 협상 결과 확인
